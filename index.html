@@ -2729,22 +2729,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
           </div>`;
       });
 
-      if (lastWeakTopics.length) {
-        const weakItems = lastWeakTopics
-          .sort((a,b) => a.pct - b.pct)
-          .slice(0, 6)
-          .map(t => `
-            <div class="weak-item">
-              <span>${t.label} · ${t.pct}%</span>
-              <button class="btn-practice-topic" onclick="showWeakList()">ไปฝึก</button>
-            </div>`).join("");
-        htmlOut += `
-          <div class="weak-box">
-            <h3>หัวข้อที่ควรเร่ง</h3>
-            ${weakItems}
-            <button class="btn-practice-topic" style="width:100%;margin-top:10px;padding:10px" onclick="showWeakList()">ดูรายการหัวข้ออ่อนทั้งหมด</button>
-          </div>`;
-      }
+
 
       const failSecs = sectionOrder.filter(sec => {
         const s = bySection[sec];
@@ -2900,22 +2885,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
           </div>`;
       });
 
-      if (lastWeakTopics.length) {
-        const weakItems = lastWeakTopics
-          .sort((a, b) => a.pct - b.pct)
-          .slice(0, 8)
-          .map(t => `
-            <div class="weak-item">
-              <span>${t.label} · ${t.pct}%</span>
-              <button class="btn-practice-topic" onclick="showWeakList()">ไปฝึก</button>
-            </div>`).join("");
-        htmlOut += `
-          <div class="weak-box">
-            <h3>หัวข้อที่ควรเร่ง</h3>
-            ${weakItems}
-            <button class="btn-practice-topic" style="width:100%;margin-top:10px;padding:10px" onclick="showWeakList()">ดูรายการหัวข้ออ่อนทั้งหมด</button>
-          </div>`;
-      }
+
 
       htmlOut += `<div class="plan-box"><h3>แผนถัดไป</h3>
         1) ฝึกหัวข้อที่ติดแดง/เหลืองก่อน<br>
