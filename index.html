@@ -410,13 +410,35 @@
     .ep-embed {
       position: relative;
       width: 100%;
-      max-width: 420px;
+      max-width: 340px;
       margin: 0 auto 12px;
       aspect-ratio: 9/16;
       border-radius: 14px;
       overflow: hidden;
       background: #000;
       box-shadow: 0 4px 18px rgba(0,0,0,.18);
+      cursor: pointer;
+    }
+    .ep-poster {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ep-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform .15s ease;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,.4));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .ep-embed:hover .ep-play-btn {
+      transform: translate(-50%, -50%) scale(1.1);
     }
     .ep-embed iframe {
       position: absolute;
@@ -425,11 +447,10 @@
       height: 100%;
       border: 0;
     }
-    /* มือถือ: ให้กว้างเต็มจอมากที่สุด */
+    /* มือถือ: ปรับขนาดให้พอดีจอ */
     @media (max-width: 480px) {
       .ep-embed {
         max-width: 100%;
-        width: 100%;
         border-radius: 12px;
       }
       .ep-card {
@@ -1112,6 +1133,132 @@
       .topic-bar { flex: 0 0 72px; width: 72px; }
     }
 
+    /* ===== Featured Calendar Short Card (Home) ===== */
+    .home-short-card {
+      background: linear-gradient(135deg, #FFF5F5 0%, #FFFFFF 60%, #FFFBEB 100%);
+      border: 1.5px solid #FECACA;
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 12px rgba(220, 38, 38, .08);
+      transition: box-shadow .2s;
+    }
+    .home-short-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .home-short-thumb {
+      position: relative;
+      width: 54px;
+      height: 92px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #0F172A;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+    }
+    .home-short-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .home-short-thumb .mini-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, .18);
+    }
+    .home-short-info { flex: 1; min-width: 0; }
+    .home-short-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: .7rem;
+      font-weight: 700;
+      color: #DC2626;
+      background: #FEE2E2;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .home-short-info h3 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+    .home-short-info p {
+      font-size: .78rem;
+      color: #64748B;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+    .home-short-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .78rem;
+      font-weight: 700;
+      color: #fff;
+      background: #DC2626;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .home-short-player-wrap {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #FECACA;
+    }
+    .home-short-player-wrap.open { display: block; }
+    .home-short-frame {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto 10px;
+      aspect-ratio: 9/16;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+    }
+    .home-short-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .home-short-actions {
+      display: flex;
+      gap: 8px;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    .home-short-actions a,
+    .home-short-actions button {
+      flex: 1;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: .8rem;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-home-close {
+      background: #F1F5F9;
+      color: #475569;
+      border: 1px solid #CBD5E1;
+    }
+
   </style>
 </head>
 <body>
@@ -1144,6 +1291,34 @@
       <div class="notice" id="mode-notice">Guest · 4 วิชา วิชาละ 100 ข้อ · Mock Test 20 ชุด · ล็อกอินเพื่อบันทึกสถิติ</div>
 
       <button class="guide-btn" onclick="showGuide()">📖 คำแนะนำการใช้งาน</button>
+
+      <!-- Featured Calendar YouTube Short -->
+      <div class="home-short-card" id="home-short-card">
+        <div class="home-short-header" onclick="toggleHomeShort()">
+          <div class="home-short-thumb">
+            <img src="https://i.ytimg.com/vi/dGPynN1QG3Y/oar2.jpg" onerror="this.src='https://i.ytimg.com/vi/dGPynN1QG3Y/frame0.jpg'" alt="ปฏิทินสอบ ก.พ. 2570" />
+            <div class="mini-play">
+              <svg viewBox="0 0 68 48" width="28" height="20">
+                <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#FF0000"></path>
+                <path d="M 45,24 27,14 27,34" fill="#FFFFFF"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="home-short-info">
+            <span class="home-short-badge">🔥 อัปเดต 2570 · YouTube Shorts</span>
+            <h3>📅 ปฏิทินสอบ ก.พ. 2570 ภาค ก.</h3>
+            <p>วันสมัครสอบ e-Exam และรอบกระดาษ</p>
+            <span class="home-short-cta" id="home-short-cta">▶ กดเพื่อดูคลิป</span>
+          </div>
+        </div>
+        <div class="home-short-player-wrap" id="home-short-player-wrap">
+          <div class="home-short-frame" id="home-short-frame"></div>
+          <div class="home-short-actions">
+            <a class="btn-yt" href="https://www.youtube.com/shorts/dGPynN1QG3Y" target="_blank" rel="noopener">เปิดใน YouTube</a>
+            <button class="btn-home-close" type="button" onclick="closeHomeShort()">✕ ปิดคลิป</button>
+          </div>
+        </div>
+      </div>
 
       <div class="mock-card" onclick="showMockSelect()">
         <h2>⏱️ ทำข้อสอบจับเวลาเหมือนจริง (Mock Test)</h2>
@@ -1186,7 +1361,7 @@
       <div class="solutions-card" onclick="showSolutions()">
         <h2>🎬 เฉลยตัวอย่างข้อสอบคณิตศาสตร์</h2>
         <p>100 ข้อ · แบ่งเป็น Ep. · ดูคลิป Short เฉลยทีละชุด</p>
-        <span class="tag">Ep.1–5, 8 พร้อมแล้ว · เพิ่มต่อได้</span>
+        <span class="tag" id="solutions-card-tag">Ep.1–12 พร้อมแล้ว · กำลังเพิ่มต่อ</span>
       </div>
 
       <div class="stats-preview-card" id="stats-preview-card">
@@ -1596,10 +1771,22 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       return result;
     }
 
+    function updateSolutionsCardTag() {
+      const tag = $("solutions-card-tag");
+      if (!tag || !Array.isArray(MATH_EPS)) return;
+      const readyEps = MATH_EPS.filter(e => e.ready && e.videoId).map(e => e.ep);
+      if (!readyEps.length) return;
+      const first = readyEps[0], last = readyEps[readyEps.length - 1];
+      const isContiguous = readyEps.length === (last - first + 1);
+      const label = isContiguous ? `Ep.${first}–${last}` : `Ep.${readyEps.join(", ")}`;
+      tag.textContent = `${label} พร้อมแล้ว · กำลังเพิ่มต่อ`;
+    }
+
     function init() {
       allQuestions = window.QUESTIONS_DATA || {};
       renderCategories();
       renderSetGrid();
+      updateSolutionsCardTag();
       updateAuthUI();
       updateScoreBar();
       if (firebaseReady) {
@@ -2069,16 +2256,16 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       // player content
       let playerHtml = "";
       if (ep.ready && ep.videoId) {
+        const safeDesc = (ep.desc || "").replace(/'/g, "\\'");
         playerHtml = `
-          <div class="ep-embed">
-            <iframe
-              src="https://www.youtube.com/embed/${ep.videoId}?rel=0&playsinline=1"
-              title="${ep.desc}"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-              playsinline
-              loading="lazy">
-            </iframe>
+          <div class="ep-embed" id="ep-embed-box" onclick="playCurrentEp('${ep.videoId}', '${safeDesc}')" title="กดเพื่อเล่นคลิป">
+            <img class="ep-poster" src="https://i.ytimg.com/vi/${ep.videoId}/oar2.jpg" onerror="this.src='https://i.ytimg.com/vi/${ep.videoId}/frame0.jpg'" alt="${ep.desc}" />
+            <div class="ep-play-btn">
+              <svg viewBox="0 0 68 48" width="60" height="42">
+                <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#FF0000"></path>
+                <path d="M 45,24 27,14 27,34" fill="#FFFFFF"></path>
+              </svg>
+            </div>
           </div>
           <div class="ep-actions">
             <a class="btn-yt" href="https://www.youtube.com/shorts/${ep.videoId}" target="_blank" rel="noopener">ดูบน YouTube Shorts</a>
@@ -2120,6 +2307,22 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
         const active = document.querySelector(".ep-chip.active");
         if (active) active.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }, 50);
+    }
+
+    function playCurrentEp(videoId, desc) {
+      const box = $("ep-embed-box");
+      if (!box) return;
+      box.onclick = null;
+      box.style.cursor = "default";
+      box.innerHTML = `
+        <iframe
+          src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1"
+          title="${desc || 'YouTube video'}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+          playsinline>
+        </iframe>
+      `;
     }
 
     function showGuide() { showScreen("guide"); }
@@ -2744,7 +2947,38 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       updateScoreBar();
     }
 
+    function toggleHomeShort() {
+      const wrap = $("home-short-player-wrap");
+      const frame = $("home-short-frame");
+      const cta = $("home-short-cta");
+      if (!wrap || !frame) return;
+      if (wrap.classList.contains("open")) {
+        closeHomeShort();
+      } else {
+        wrap.classList.add("open");
+        frame.innerHTML = `
+          <iframe
+            src="https://www.youtube.com/embed/dGPynN1QG3Y?autoplay=1&rel=0&playsinline=1"
+            title="ปฏิทินสอบ ก.พ. 2570 ภาค ก. วันสมัครสอบ e-Exam และรอบกระดาษ"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            playsinline>
+          </iframe>`;
+        if (cta) cta.textContent = "▲ ซ่อนคลิป";
+      }
+    }
+
+    function closeHomeShort() {
+      const wrap = $("home-short-player-wrap");
+      const frame = $("home-short-frame");
+      const cta = $("home-short-cta");
+      if (wrap) wrap.classList.remove("open");
+      if (frame) frame.innerHTML = "";
+      if (cta) cta.textContent = "▶ กดเพื่อดูคลิป";
+    }
+
     function showScreen(name) {
+      if (name !== "home") closeHomeShort();
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       const bar = document.querySelector(".score-bar");
       if (bar) bar.style.display = (name === "stats" || name === "guide" || name === "solutions") ? "none" : "";
