@@ -23,6 +23,9 @@
       min-height: 100vh; padding-bottom: 64px;
     }
     .container { max-width: 480px; margin: 0 auto; padding: 16px; }
+    @media (min-width: 900px) {
+      .container { max-width: min(1200px, 94vw); padding: 24px 32px; }
+    }
     .header { display: flex; align-items: center; justify-content: space-between; padding: 8px 0 16px; }
     .header h1 { font-size: 1.2rem; font-weight: 700; }
     .badge { background: #DBEAFE; color: var(--primary-dark); font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; font-weight: 600; }

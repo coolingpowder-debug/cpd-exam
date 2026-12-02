@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://coolingpowder-debug.github.io/cpd-exam/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep1.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep2.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep3.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep4.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep5.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep6.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep7.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep8.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep9.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep10.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep11.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep12.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep13.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep14.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep15.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep16.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep17.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep18.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep19.html</loc></url>
+  <url><loc>https://coolingpowder-debug.github.io/cpd-exam/ep20.html</loc></url>
 </urlset>
