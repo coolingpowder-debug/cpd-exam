@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>เตรียมสอบ ก.พ. — Mock Test</title>
+  <title>ข้อสอบ ก.พ. 2570 Mock Test 400 ข้อ ฟรี | ก้าวแรกสู่ ก.พ.</title>
+  <meta name="description" content="ฝึกทำข้อสอบ ก.พ. ภาค ก 2570 ฟรี 400 ข้อ 4 วิชา Mock Test 100 ข้อ 180 นาที พร้อมเฉลยวิดีโอและสถิติรายบุคคล" />
+  <meta property="og:title" content="ข้อสอบ ก.พ. 2570 Mock Test ฟรี 400 ข้อ" />
+  <meta property="og:description" content="ทำได้กี่ข้อ? ลอง Mock Test จับเวลา 180 นาที พร้อมเฉลยและสถิติ" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://coolingpowder-debug.github.io/cpd-exam/" />
+  <link rel="canonical" href="https://coolingpowder-debug.github.io/cpd-exam/" />
   <style>
     :root {
       --primary: #2563EB; --primary-dark: #1E40AF; --success: #059669;
@@ -1260,6 +1266,23 @@
     }
 
   </style>
+
+  <!-- GA4: ใส่ Measurement ID จริงแทน G-XXXXXXXXXX (ถ้ายังไม่ใส่ สคริปต์จะไม่โหลด ไม่กระทบเว็บ) -->
+  <script>
+    window.GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
+    (function () {
+      var id = window.GA_MEASUREMENT_ID;
+      if (!/^G-[A-Z0-9]{6,}$/.test(id) || /X{4,}/.test(id)) return;
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", id, { send_page_view: true });
+    })();
+  </script>
 </head>
 <body>
   <div class="container">
@@ -1319,6 +1342,16 @@
           </div>
         </div>
       </div>
+
+      <!-- Subscribe CTA -->
+      <a href="https://www.youtube.com/@ก้าวแรกสู่ก.พ?sub_confirmation=1" target="_blank" rel="noopener"
+         style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-left:4px solid #FF0000;border-radius:12px;padding:12px 14px;margin-bottom:12px;text-decoration:none;color:var(--text)">
+        <span style="width:34px;height:34px;border-radius:50%;background:#FF0000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex:0 0 34px">▶</span>
+        <span style="display:flex;flex-direction:column;line-height:1.35">
+          <b style="font-size:.92rem">กดติดตามช่อง ก้าวแรกสู่ ก.พ.</b>
+          <small style="color:var(--muted);font-size:.78rem">เฉลยข้อสอบใหม่ทุกวัน · ฟรี</small>
+        </span>
+      </a>
 
       <div class="mock-card" onclick="showMockSelect()">
         <h2>⏱️ ทำข้อสอบจับเวลาเหมือนจริง (Mock Test)</h2>
@@ -1514,7 +1547,7 @@
       <div class="header"><h1>เฉลยคณิตศาสตร์</h1></div>
       <p style="font-size:.9rem;color:var(--muted);margin-bottom:14px">
         ตัวอย่างข้อสอบคณิตศาสตร์ 100 ข้อ แบ่งเป็น Ep. ดูคลิป Short เฉลยจากช่อง
-        <a href="https://www.youtube.com/@ก้าวแรกสู่ก.พ" target="_blank" rel="noopener" style="color:var(--primary)">ก้าวแรกสู่ ก.พ.</a>
+        <a href="https://www.youtube.com/@ก้าวแรกสู่ก.พ?sub_confirmation=1" target="_blank" rel="noopener" style="color:var(--primary)">ก้าวแรกสู่ ก.พ.</a>
       </p>
       <div id="ep-list"></div>
       <p style="font-size:.8rem;color:var(--muted);text-align:center;margin-top:12px">เลือก Ep. ด้านบนเพื่อดูคลิป · Ep. เพิ่มเติมจะอัปเดตภายหลัง</p>
@@ -1601,6 +1634,7 @@
         <button id="result-stats" class="btn-outline" onclick="showStats()" hidden>สถิติของฉัน</button>
         <button id="btn-share-fb" class="btn-outline" onclick="shareScoreToFacebook()" style="display:none;background:#1877F2;color:#fff;border-color:#1877F2;">แชร์คะแนนลง Facebook</button>
         <button class="btn btn-primary" style="width:100%;margin-bottom:8px" onclick="reviewAnswers()">ดูเฉลย</button>
+        <a class="btn btn-primary" style="width:100%;margin-bottom:8px;background:#FF0000;border-color:#FF0000;color:#fff;text-align:center;display:block;text-decoration:none" href="https://www.youtube.com/@ก้าวแรกสู่ก.พ?sub_confirmation=1" target="_blank" rel="noopener">▶ กดติดตามช่องเพื่อดูเฉลยใหม่</a>
         <button class="btn btn-outline" style="width:100%;margin-bottom:8px" onclick="restartCurrent()">เริ่มใหม่</button>
         <button class="btn btn-outline" style="width:100%" onclick="goHome()">กลับหน้าหลัก</button>
       </div>
@@ -2025,15 +2059,14 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
 
     
     function shareScoreToFacebook() {
-      if (!user) {
-        alert("กรุณาล็อกอินก่อนแชร์คะแนน");
-        return;
-      }
-      const scoreText = $("result-score") ? $("result-score").textContent : "";
-      const title = $("result-title") ? $("result-title").textContent : "Mock Test";
+      const rawScore = $("result-score") ? $("result-score").textContent.trim() : "";
+      const title = $("result-title") ? $("result-title").textContent.trim() : "Mock Test";
       const pctMatch = ($("result-sub") || {}).textContent || "";
       const appUrl = location.origin + location.pathname;
-      const text = `ฉันทำ ${title} ได้ ${scoreText}\n${pctMatch}\nมาฝึกสอบ ก.พ. ด้วยกันได้ที่ ${appUrl}`;
+      const channelUrl = "https://www.youtube.com/@ก้าวแรกสู่ก.พ?sub_confirmation=1";
+      const hasScore = /^\d+\/\d+$/.test(rawScore) && rawScore !== "0/0";
+      const head = hasScore ? `ฉันทำ ${title} ได้ ${rawScore}\n${pctMatch}` : `ฉันกำลังฝึกทำ ${title} ข้อสอบ ก.พ. 2570`;
+      const text = `${head}\nข้อสอบชุดนี้ฟรีที่ ${appUrl}\nเฉลยทุกข้อในช่อง: ${channelUrl}`;
       // ใช้ Facebook Share Dialog แบบง่าย (ไม่ต้อง SDK)
       const shareUrl = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(appUrl) +
         "&quote=" + encodeURIComponent(text);
@@ -2153,47 +2186,47 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       {
         ep: 13,
         range: "ข้อ 61-65",
-        title: "เร็ว ๆ นี้",
-        videoId: "",
-        views: "–",
-        desc: "กำลังอัปโหลด",
-        ready: false
+        title: "เงื่อนไขสัญลักษณ์ เทคนิคจับคู่ตัวเชื่อม",
+        videoId: "dIw4ieMDwIw",
+        views: "24+",
+        desc: "แนวข้อสอบ ก.พ. 2570 คณิตศาสตร์ Ep.13 เงื่อนไขสัญลักษณ์ จับคู่ตัวเชื่อม ข้อ 61-65",
+        ready: true
       },
       {
         ep: 14,
         range: "ข้อ 66-70",
-        title: "เร็ว ๆ นี้",
-        videoId: "",
-        views: "–",
-        desc: "กำลังอัปโหลด",
-        ready: false
+        title: "เงื่อนไขสัญลักษณ์ สมบัติการถ่ายทอด",
+        videoId: "Uxk7QTSk4xQ",
+        views: "23+",
+        desc: "แนวข้อสอบ ก.พ. 2570 คณิตศาสตร์ Ep.14 เงื่อนไขสัญลักษณ์ สมบัติการถ่ายทอด ข้อ 66-70",
+        ready: true
       },
       {
         ep: 15,
         range: "ข้อ 71-75",
-        title: "เร็ว ๆ นี้",
-        videoId: "",
-        views: "–",
-        desc: "กำลังอัปโหลด",
-        ready: false
+        title: "อุปมาอุปไมย จับคู่ความสัมพันธ์",
+        videoId: "_MMgwi5y2tI",
+        views: "64+",
+        desc: "แนวข้อสอบ ก.พ. 2570 ภาษาและการคิด Ep.15 อุปมาอุปไมย จับคู่ความสัมพันธ์ ข้อ 71-75",
+        ready: true
       },
       {
         ep: 16,
         range: "ข้อ 76-80",
-        title: "เร็ว ๆ นี้",
-        videoId: "",
-        views: "–",
-        desc: "กำลังอัปโหลด",
-        ready: false
+        title: "อุปมาอุปไมย เทคนิคตัดช้อยส์หลอก",
+        videoId: "HaEwog1BHV4",
+        views: "7+",
+        desc: "แนวข้อสอบ ก.พ. 2570 ภาษาและการคิด Ep.16 อุปมาอุปไมย ตัดช้อยส์หลอก ข้อ 76-80",
+        ready: true
       },
       {
         ep: 17,
         range: "ข้อ 81-85",
-        title: "เร็ว ๆ นี้",
-        videoId: "",
+        title: "ตรรกศาสตร์ & การสรุปความ",
+        videoId: "Fffqppi8AHs",
         views: "–",
-        desc: "กำลังอัปโหลด",
-        ready: false
+        desc: "แนวข้อสอบ ก.พ. 2570 ตรรกศาสตร์ & การสรุปความ ข้อ 81-85",
+        ready: true
       },
       {
         ep: 18,
@@ -2269,6 +2302,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
           </div>
           <div class="ep-actions">
             <a class="btn-yt" href="https://www.youtube.com/shorts/${ep.videoId}" target="_blank" rel="noopener">ดูบน YouTube Shorts</a>
+            <a class="btn-yt" href="https://www.youtube.com/@ก้าวแรกสู่ก.พ?sub_confirmation=1" target="_blank" rel="noopener" style="background:#FF0000;color:#fff;border-color:#FF0000">▶ กดติดตามช่อง</a>
           </div>`;
       } else {
         playerHtml = `
@@ -2582,7 +2616,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       const backWeak = $("btn-back-weak");
       if (backWeak) backWeak.hidden = !(mode === "practice" && practiceReturnScreen === "weak-list");
       const shareBtn = $("btn-share-fb");
-      if (shareBtn) shareBtn.style.display = user ? "block" : "none";
+      if (shareBtn) shareBtn.style.display = "block";
       if (mode === "practice") {
         saveProgress();
       } else if (user && firebaseReady) {
@@ -2984,6 +3018,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       if (bar) bar.style.display = (name === "stats" || name === "guide" || name === "solutions") ? "none" : "";
       const el = $("screen-" + name);
       if (el) el.classList.add("active");
+      if (typeof window.gtag === "function") window.gtag("event", "screen_view", { screen_name: name });
     }
 
     function updateScoreBar() {

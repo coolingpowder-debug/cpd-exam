@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coolingpowder-debug.github.io/cpd-exam/sitemap.xml
