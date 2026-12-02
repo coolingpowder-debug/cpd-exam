@@ -1269,7 +1269,14 @@
 
   <!-- GA4: ใส่ Measurement ID จริงแทน G-XXXXXXXXXX (ถ้ายังไม่ใส่ สคริปต์จะไม่โหลด ไม่กระทบเว็บ) -->
   <script>
-    window.GA_MEASUREMENT_ID = "G-Z3X203QZ1B";
+    window.GA_MEASUREMENT_ID = "G-CBEGKE8QFW";
+    window.trackEvent = function (name, params) {
+      if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+    };
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="sub_confirmation=1"]') : null;
+      if (a) window.trackEvent("click_subscribe", { link_url: a.href });
+    });
     (function () {
       var id = window.GA_MEASUREMENT_ID;
       if (!/^G-[A-Z0-9]{6,}$/.test(id) || /X{4,}/.test(id)) return;
@@ -2371,6 +2378,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
         alert("ชุดข้อสอบสร้างได้ไม่ครบ (มี " + questions.length + " ข้อ) ตรวจคลังข้อมูล");
       }
       currentCategory = "MOCK_" + setNo;
+      window.trackEvent && window.trackEvent("start_exam", { exam_type: "mock", set_no: setNo });
       currentIndex = 0; answers = {}; checked = {}; score = 0;
       $("q-cat").textContent = "Mock ชุด " + setNo;
       $("btn-shuffle").style.display = "none";
@@ -2564,6 +2572,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
     function finishQuiz(fromMock) {
       if (mode === "mock" && mockSubmitted) return;
       if (mode === "mock") mockSubmitted = true;
+      setTimeout(function () { window.trackEvent && window.trackEvent("submit_exam", { exam_type: mode, category: currentCategory, score: score, total: questions.length }); }, 0);
       const finishedAt = Date.now();
       stopTimer();
       score = 0;
