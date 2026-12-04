@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ข้อสอบ ก.พ. 2570 Mock Test 400 ข้อ ฟรี | ก้าวแรกสู่ ก.พ.</title>
   <meta name="description" content="ฝึกทำข้อสอบ ก.พ. ภาค ก 2570 ฟรี 400 ข้อ 4 วิชา Mock Test 100 ข้อ 180 นาที พร้อมเฉลยวิดีโอคณิต Ep.1–20 ครบ 100 ข้อ ภาษาไทย Ep.1–3 ปฏิทินและไทม์ไลน์สมัครสอบ 2570" />
   <meta name="keywords" content="ข้อสอบ ก.พ. 2570, แนวข้อสอบ ก.พ. ภาค ก, Mock Test ก.พ. ฟรี, ฝึกทำข้อสอบ ก.พ. ออนไลน์, เฉลยคณิตศาสตร์ ก.พ., เฉลยภาษาไทย ก.พ., ปฏิทินสอบ ก.พ. 2570, ไทม์ไลน์สมัครสอบ ก.พ. 2570, สรุปสูตรคณิต ก.พ., ก้าวแรกสู่ ก.พ." />
@@ -1619,6 +1619,52 @@
       .brand-sub { font-size: .85rem; }
     }
 
+    /* Responsive viewport: full app shell, readable quiz width, no forced full-screen. */
+    body { min-height: 100dvh; }
+    #screen-quiz #q-text, #screen-quiz #explanation,
+    #screen-quiz .choice > :last-child, #screen-result .topic-name {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    #screen-quiz .progress-text { flex-wrap: wrap; gap: 4px 10px; }
+
+    @media (min-width: 1024px) {
+      .container { width: 100%; max-width: none; padding-inline: clamp(24px, 3vw, 56px); }
+      #screen-quiz, .result-box { width: 100%; max-width: 1280px; }
+    }
+
+    @media (max-width: 767px) {
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+      .container {
+        width: 100%;
+        max-width: none;
+        padding-inline-start: max(12px, env(safe-area-inset-left, 0px));
+        padding-inline-end: max(12px, env(safe-area-inset-right, 0px));
+      }
+      .score-bar {
+        gap: clamp(8px, 3vw, 20px);
+        padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        padding-left: max(12px, env(safe-area-inset-left, 0px));
+        padding-right: max(12px, env(safe-area-inset-right, 0px));
+      }
+      #screen-quiz .btn-row > button { min-width: 0; white-space: normal; }
+    }
+
+    @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+      .container {
+        padding-top: max(8px, env(safe-area-inset-top, 0px));
+        padding-inline-start: max(12px, env(safe-area-inset-left, 0px));
+        padding-inline-end: max(12px, env(safe-area-inset-right, 0px));
+      }
+      #screen-quiz { padding-top: 12px; padding-bottom: 12px; }
+      .score-bar {
+        padding-top: 6px;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        gap: 12px;
+      }
+    }
+
   </style>
 
   <!-- GA4 Analytics (G-CBEGKE8QFW) + Custom Events -->
@@ -1965,6 +2011,12 @@
         <li>ความรู้ข้าราชการ / กฎหมาย 25 ข้อ</li>
         <li>เวลา 180 นาที นับถอยหลังอัตโนมัติ</li>
       </ul>
+      <label for="mock-education" style="display:block;font-weight:700;margin:12px 0 4px">เกณฑ์จำลองตามวุฒิที่สมัคร</label>
+      <select id="mock-education" style="width:100%;min-height:44px;margin-bottom:8px;padding:8px;font:inherit;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:#172554">
+        <option value="standard">ต่ำกว่าปริญญาตรี / ปริญญาตรี (คิดวิเคราะห์ 60%)</option>
+        <option value="masters">ปริญญาโท (คิดวิเคราะห์ 65%)</option>
+      </select>
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:12px">ใช้ประเมินผลซ้อมเท่านั้น ไม่ใช่ผลสอบจริงจากสำนักงาน ก.พ.</p>
       <div class="set-grid" id="set-grid"></div>
     </div>
 
@@ -2120,6 +2172,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
     let score = 0;
     let mode = "practice"; // practice | mock
     let mockSetNo = 1;
+    let mockEducation = "standard";
     let timerSec = 0;
     let timerId = null;
     let mockSubmitted = false;
@@ -2264,9 +2317,11 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
           }
         });
         auth.onAuthStateChanged(u => {
-          user = u;
+          const previousUid = user?.uid;
+          user = u && !u.isAnonymous ? u : null;
+          if (previousUid !== user?.uid) window._userProgress = {};
           updateAuthUI();
-          if (u) loadUserProgress();
+          if (user) loadUserProgress();
         });
       } else {
         $("login-area").insertAdjacentHTML("beforeend",
@@ -2431,10 +2486,13 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
 
     async function loadUserProgress() {
       if (!user || !firebaseReady) return;
+      const uid = user.uid;
       try {
-        const doc = await db.collection("users").doc(user.uid).get();
-        window._userProgress = doc.exists ? (doc.data().progress || {}) : {};
-      } catch (e) { window._userProgress = {}; }
+        const doc = await db.collection("users").doc(uid).get();
+        if (user?.uid === uid) window._userProgress = doc.exists ? (doc.data().progress || {}) : {};
+      } catch (e) {
+        if (user?.uid === uid) window._userProgress = {};
+      }
     }
 
     
@@ -2863,7 +2921,9 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
     function showMockSelect() { showScreen("mock-select"); }
 
     function startMock(setNo) {
+      setReviewMode(false);
       mockSetNo = setNo;
+      mockEducation = $("mock-education")?.value === "masters" ? "masters" : "standard";
       mode = "mock";
       mockSubmitted = false;
       questions = buildMockSet(setNo);
@@ -2884,6 +2944,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
     }
 
     function startPractice(key, doShuffle) {
+      setReviewMode(false);
       mode = "practice";
       if (typeof resetHelpersForQuiz === "function") resetHelpersForQuiz();
       stopTimer();
@@ -2938,7 +2999,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
     }
 
     function shuffleNow() {
-      if (!user || mode !== "practice") return;
+      if (window._reviewMode || !user || mode !== "practice") return;
       if (!confirm("สลับลำดับข้อและตัวเลือกใหม่?")) return;
       startPractice(currentCategory, true);
     }
@@ -2985,7 +3046,8 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       const box = $("choices");
       box.innerHTML = "";
       const already = answers[currentIndex] !== undefined;
-      const showAnswer = mode === "practice" && already;
+      const reviewing = !!window._reviewMode;
+      const showAnswer = reviewing || (mode === "practice" && already);
 
       q.choices.forEach((text, i) => {
         const div = document.createElement("div");
@@ -2996,13 +3058,20 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
           if (i === q.answerIndex) div.classList.add("correct");
         }
         div.innerHTML = `<span class="choice-letter">${letters[i]}</span><span>${text}</span>`;
-        div.onclick = () => selectChoice(i);
+        if (reviewing) {
+          div.style.cursor = "default";
+        } else {
+          div.onclick = () => selectChoice(i);
+        }
         box.appendChild(div);
       });
 
       const exp = $("explanation");
-      if (showAnswer && q.explanation) {
-        exp.textContent = "เฉลย: " + q.explanation;
+      if (showAnswer && (reviewing || q.explanation)) {
+        const correct = "คำตอบที่ถูก: " + (letters[q.answerIndex] || "") + ". " + (q.choices[q.answerIndex] || "");
+        exp.textContent = (reviewing && !already ? "ไม่ได้ตอบข้อนี้ · " : "")
+          + (reviewing ? correct + (q.explanation ? " · " : "") : "")
+          + (q.explanation ? "เฉลย: " + q.explanation : "");
         exp.classList.add("show");
       } else {
         exp.classList.remove("show");
@@ -3010,7 +3079,10 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       }
 
       $("btn-prev").disabled = currentIndex === 0;
-      if (mode === "mock") {
+      if (reviewing) {
+        $("btn-next").disabled = false;
+        $("btn-next").textContent = currentIndex === questions.length - 1 ? "กลับผลคะแนน" : "ถัดไป";
+      } else if (mode === "mock") {
         $("btn-next").disabled = false;
         $("btn-next").textContent = currentIndex === questions.length - 1 ? "ไปสรุป / ส่งคำตอบ" : "ถัดไป";
       } else {
@@ -3022,6 +3094,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
     }
 
     function selectChoice(i) {
+      if (window._reviewMode || (mode === "mock" && mockSubmitted)) return;
       if (mode === "practice" && checked[currentIndex]) return;
       const prev = answers[currentIndex];
       answers[currentIndex] = i;
@@ -3046,8 +3119,10 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
         currentIndex++;
         renderQuestion();
       } else {
-        if (mode === "mock") {
-          if (confirm("ถึงข้อสุดท้ายแล้ว ส่งคำตอบทั้งหมดเลยหรือไม่?")) submitMock();
+        if (window._reviewMode) {
+          returnFromReview();
+        } else if (mode === "mock") {
+          submitMock();
         } else {
           finishQuiz(false);
         }
@@ -3058,12 +3133,13 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
     }
 
     function submitMock() {
-      if (mockSubmitted) return;
+      if (window._reviewMode || mode !== "mock" || mockSubmitted) return;
       if (!confirm("ยืนยันส่งคำตอบ Mock Test?")) return;
       finishQuiz(true);
     }
 
     function finishQuiz(fromMock) {
+      if (window._reviewMode) return;
       if (mode === "mock" && mockSubmitted) return;
       if (mode === "mock") mockSubmitted = true;
       setTimeout(function () { window.trackEvent && window.trackEvent("submit_exam", { exam_type: mode, category: currentCategory, score: score, total: questions.length }); }, 0);
@@ -3098,7 +3174,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       }
       $("result-title").textContent = catTitle;
       $("result-sub").textContent = mode === "mock" 
-        ? `รายงานผลการทำข้อสอบ Mock Test ก.พ. 100 ข้อ` 
+        ? `Mock Test ก.พ. ${questions.length} ข้อ · เกณฑ์จำลองคิดวิเคราะห์ ${mockEducation === "masters" ? "65% (ปริญญาโท)" : "60% (ต่ำกว่าปริญญาตรี / ปริญญาตรี)"}`
         : `รายงานผลการฝึกทำข้อสอบ ก.พ. ${currentCategory || ""}`;
       if (mode === "mock") {
         $("result-breakdown").innerHTML = buildDetailedMockReport(bySection, byTopic);
@@ -3437,26 +3513,29 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       }
     }
 
+    function setReviewMode(active) {
+      window._reviewMode = active;
+      $("btn-back-quiz").textContent = active ? "← กลับผลคะแนน" : "← ออก";
+    }
+
     function reviewAnswers() {
-      // show answers for both modes in review
+      if (!questions.length || (mode === "mock" && !mockSubmitted)) return;
+      setReviewMode(true);
       currentIndex = 0;
-      // temporarily treat as practice for reveal
-      const was = mode;
-      if (mode === "mock") {
-        // mark all answered slots for reveal
-        questions.forEach((_, i) => { if (answers[i] !== undefined) checked[i] = true; });
-      }
-      mode = "practice"; // force reveal colors
       showScreen("quiz");
       $("btn-submit-mock").style.display = "none";
+      $("btn-shuffle").style.display = "none";
       $("timer").style.display = "none";
       renderQuestion();
-      // restore mode flag for restart logic but keep reveal
-      window._reviewMode = true;
+    }
+
+    function returnFromReview() {
+      setReviewMode(false);
+      showScreen("result");
     }
 
     function restartCurrent() {
-      window._reviewMode = false;
+      setReviewMode(false);
       if (currentCategory && String(currentCategory).startsWith("MOCK_")) {
         startMock(mockSetNo);
       } else if (currentCategory) {
@@ -3465,6 +3544,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
     }
 
     function confirmLeaveQuiz() {
+      if (window._reviewMode) { returnFromReview(); return; }
       if (mode === "mock" && !mockSubmitted) {
         if (!confirm("กำลังทำ Mock Test อยู่ ต้องการออกหรือไม่? (ความคืบหน้าชุดนี้ไม่บันทึก)")) return;
         stopTimer();
@@ -3479,7 +3559,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
 
     function goHome() {
       stopTimer();
-      window._reviewMode = false;
+      setReviewMode(false);
       showScreen("home");
       updateScoreBar();
     }
@@ -3786,6 +3866,13 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
     </svg>`;
 
     function buildDetailedMockReport(bySection, byTopic) {
+      const passBySection = {
+        ...SECTION_PASS,
+        "คิดวิเคราะห์": {
+          ...SECTION_PASS["คิดวิเคราะห์"],
+          min: mockEducation === "masters" ? 33 : 30
+        }
+      };
       lastMockTopicStats = [];
       lastWeakTopics = [];
       const sectionOrder = ["คิดวิเคราะห์", "ความรู้ข้าราชการ", "ภาษาอังกฤษ"];
@@ -3794,7 +3881,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       sectionOrder.forEach(sec => {
         const s = bySection[sec];
         if (!s) return;
-        const passInfo = SECTION_PASS[sec] || { min: 0, label: sec, max: s.total };
+        const passInfo = passBySection[sec] || { min: 0, label: sec, max: s.total };
         const passed = s.ok >= passInfo.min;
         const secPct = s.total ? Math.round(s.ok / s.total * 100) : 0;
 
@@ -3870,9 +3957,9 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
 
       const failSecs = sectionOrder.filter(sec => {
         const s = bySection[sec];
-        const p = SECTION_PASS[sec];
+        const p = passBySection[sec];
         return s && p && s.ok < p.min;
-      }).map(sec => SECTION_PASS[sec].label);
+      }).map(sec => passBySection[sec].label);
 
       let planDesc = "";
       if (failSecs.length) {
@@ -4088,7 +4175,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       const hintBox = document.getElementById("helper-hint");
       if (!bar) return;
       // เปิดเฉพาะโหมดฝึกวิชาคณิต (ไม่รบกวน Mock Test)
-      const show = isMathContext() && mode === "practice";
+      const show = isMathContext() && mode === "practice" && !window._reviewMode;
       bar.classList.toggle("show", !!show);
       if (!show) {
         if (hintBox) hintBox.classList.remove("show");
@@ -4165,3 +4252,15 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
 </script>
 </body>
 </html>
+
+<!--
+  บันทึกการแก้ไข | V12-gpt
+  แก้โดย: Dot (ChatGPT / OpenAI)
+  วันที่แก้ไข: 05/12/2569 (05/12/2026, เวลาไทย)
+  รายการแก้ไข:
+  1. ล็อกคำตอบหลังส่ง Mock และให้หน้าดูเฉลยเป็นแบบอ่านอย่างเดียว
+  2. แยก Guest จากผู้ลงชื่อเข้าใช้สำหรับการอ่านและบันทึกสถิติส่วนตัว
+  3. ให้เลือกเกณฑ์จำลองตามวุฒิ: คิดวิเคราะห์ 60% หรือ 65% โดยคงเกณฑ์วิชาอื่น
+  4. ปรับ CSS ให้ใช้ความกว้างบนคอม และรองรับพื้นที่ปลอดภัยของมือถือแนวตั้งและแนวนอน
+  ไม่มีการแก้ไขคลังข้อสอบ
+-->
