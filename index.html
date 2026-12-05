@@ -2767,6 +2767,21 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       ...Array.from({ length: 17 }, (_, idx) => {
         const epNum = idx + 4;
         const startQ = (epNum - 1) * 5 + 1;
+        // 05/12/2569: เพิ่ม Shorts ภาษาไทย EP.7–8 จากช่องก้าวแรกสู่ ก.พ.
+        const published = {
+          7: { title: "เรียงประโยคและคำเชื่อม", videoId: "yfZdOztdSm0" },
+          8: { title: "หลักการเรียงประโยค ก.พ.", videoId: "9bsInGXkcak" }
+        }[epNum];
+        if (published) {
+          return {
+            ep: epNum,
+            range: `ข้อ ${startQ}-${startQ + 4}`,
+            ...published,
+            views: "",
+            desc: `แนวข้อสอบ ก.พ. 2570 ภาษาไทย EP.${epNum}: ${published.title} ข้อ ${startQ}–${startQ + 4}`,
+            ready: true
+          };
+        }
         return {
           ep: epNum,
           range: `ข้อ ${startQ}-${startQ + 4}`,
