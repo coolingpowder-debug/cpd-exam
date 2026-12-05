@@ -2769,6 +2769,10 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
         const startQ = (epNum - 1) * 5 + 1;
         // 05/12/2569: เพิ่ม Shorts ภาษาไทย EP.7–8 จากช่องก้าวแรกสู่ ก.พ.
         const published = {
+          // 06/12/2569: ผูก Shorts ภาษาไทย EP.4–6 ที่เผยแพร่แล้ว
+          4: { title: "คำศัพท์ ความหมาย และคำสุภาพ", videoId: "gBs9Fvow-jg" },
+          5: { title: "การสะกดคำและสำนวนไทย", videoId: "Dxc_6Qh9a1k" },
+          6: { title: "คำเชื่อมและสำนวนไทย", videoId: "5UvdYin0AM8" },
           7: { title: "เรียงประโยคและคำเชื่อม", videoId: "yfZdOztdSm0" },
           8: { title: "หลักการเรียงประโยค ก.พ.", videoId: "9bsInGXkcak" }
         }[epNum];
@@ -2854,10 +2858,9 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       // player content
       let playerHtml = "";
       if (ep.ready && ep.videoId) {
-        const safeDesc = (ep.desc || "").replace(/'/g, "\\'");
         playerHtml = `
-          <div class="ep-embed" id="ep-embed-box" onclick="playCurrentEp('${ep.videoId}', '${safeDesc}')" title="กดเพื่อเล่นคลิป">
-            <img class="ep-poster" src="https://i.ytimg.com/vi/${ep.videoId}/oar2.jpg" onerror="this.src='https://i.ytimg.com/vi/${ep.videoId}/frame0.jpg'" alt="${ep.desc}" />
+          <div class="ep-embed" id="ep-embed-box" role="button" tabindex="0" aria-label="กดเพื่อเล่นคลิป" title="กดเพื่อเล่นคลิป">
+            <img class="ep-poster" src="https://i.ytimg.com/vi/${ep.videoId}/oar2.jpg" onerror="this.src='https://i.ytimg.com/vi/${ep.videoId}/frame0.jpg'" alt="" />
             <div class="ep-play-btn">
               <svg viewBox="0 0 68 48" width="60" height="42">
                 <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#FF0000"></path>
@@ -2900,6 +2903,17 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
           ${playerHtml}
         </div>
       `;
+      // 06/12/2569: ผูกปุ่มเล่นหลังเลย์เอาต์ถูกสร้าง ไม่ส่งชื่อคลิปผ่าน inline JS
+      const playBox = $("ep-embed-box");
+      if (playBox) {
+        playBox.onclick = () => playCurrentEp(ep.videoId, ep.desc);
+        playBox.onkeydown = (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            playCurrentEp(ep.videoId, ep.desc);
+          }
+        };
+      }
     }
 
     function selectEp(index) {
@@ -2917,19 +2931,23 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
 
     function playCurrentEp(videoId, desc) {
       const box = $("ep-embed-box");
-      if (!box) return;
-      window.trackEvent && window.trackEvent("play_solution_short", { subject: currentSolSubject, video_id: videoId });
+      if (!box || box.querySelector("iframe") || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) return;
+
+      const player = document.createElement("iframe");
+      player.src = "https://www.youtube.com/embed/" + videoId + "?autoplay=1&playsinline=1&rel=0";
+      player.title = desc || "YouTube video";
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      player.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      player.allowFullscreen = true;
       box.onclick = null;
+      box.onkeydown = null;
+      box.removeAttribute("role");
+      box.removeAttribute("tabindex");
+      box.removeAttribute("aria-label");
+      box.removeAttribute("title");
       box.style.cursor = "default";
-      box.innerHTML = `
-        <iframe
-          src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1"
-          title="${desc || 'YouTube video'}"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-          playsinline>
-        </iframe>
-      `;
+      box.replaceChildren(player);
+      window.trackEvent && window.trackEvent("play_solution_short", { subject: currentSolSubject, video_id: videoId });
     }
 
     function showGuide() { showScreen("guide"); }
