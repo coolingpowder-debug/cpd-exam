@@ -209,16 +209,19 @@
     }
     .result-top-nav {
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 6px; padding: 0 2px;
+      gap: 8px; margin-bottom: 6px; padding: 0 2px;
     }
     .nav-back-icon, .nav-share-icon {
       background: none; border: none; font-size: 1.25rem; color: #64748B;
-      cursor: pointer; padding: 6px 10px; border-radius: 10px; line-height: 1;
+      cursor: pointer; padding: 0; width: 36px; height: 36px; flex: 0 0 36px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 10px; line-height: 1; margin-top: 0;
     }
     .nav-back-icon:hover, .nav-share-icon:hover {
       background: #F1F5F9; color: #1E293B;
     }
     .result-badge-title {
+      flex: 1; min-width: 0; text-align: center;
       font-size: 1.15rem; font-weight: 800; color: #5B21B6;
       display: flex; align-items: center; justify-content: center; gap: 6px;
     }
@@ -1165,9 +1168,9 @@
       width: 100%;
       box-sizing: border-box;
     }
-    .result-box .btn-outline,
-    .result-box .btn-primary,
-    .result-box button {
+    .result-box > .btn-outline,
+    .result-box > .btn-primary,
+    .result-box > button {
       width: 100%;
       box-sizing: border-box;
       margin-top: 8px;
@@ -2097,7 +2100,7 @@
     </div>
   </div>
 
-  <div class="score-bar" id="score-bar">
+  <div class="score-bar" id="score-bar" style="display:none">
     <span>ถูก <b id="bar-correct">0</b></span>
     <span>ทำแล้ว <b id="bar-done">0</b></span>
     <span>คงเหลือ <b id="bar-left">0</b></span>
@@ -2166,6 +2169,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
     const MOCK_SET_COUNT = 20;
 
     let user = null;
+    let guestMode = false;
     let allQuestions = {};
     let currentCategory = null;
     let questions = [];
@@ -2321,7 +2325,13 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
         });
         auth.onAuthStateChanged(u => {
           const previousUid = user?.uid;
-          user = u && !u.isAnonymous ? u : null;
+          if (u && u.isAnonymous) {
+            user = null;
+            guestMode = true;
+          } else {
+            user = u || null;
+            if (user) guestMode = false;
+          }
           if (previousUid !== user?.uid) window._userProgress = {};
           updateAuthUI();
           if (user) loadUserProgress();
@@ -2380,6 +2390,18 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
           </div>`;
         notice.className = "notice ok";
         notice.textContent = "ล็อกอินแล้ว · สลับข้อ/ตัวเลือกได้ · บันทึกคะแนน + สถิติบนเซิร์ฟเวอร์";
+        updateStatsPreviewCard();
+      } else if (guestMode) {
+        loginArea.style.display = "none";
+        userArea.innerHTML = `
+          <div class="user-bar">
+            <div class="name">
+              <span>👤 Guest (ไม่บันทึกสถิติ)</span>
+            </div>
+            <button class="btn-sm" style="background:#DBEAFE;color:#1E40AF" onclick="exitGuestMode()">เข้าสู่ระบบ</button>
+          </div>`;
+        notice.className = "notice";
+        notice.textContent = "Guest · ทำข้อสอบได้ทุกชุด (ไม่บันทึกสถิติ)";
         updateStatsPreviewCard();
       } else {
         loginArea.style.display = "block";
@@ -2459,8 +2481,17 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
     }
 
     async function logout() {
+      guestMode = false;
       if (firebaseReady) await auth.signOut();
       user = null; updateAuthUI();
+    }
+
+    async function exitGuestMode() {
+      guestMode = false;
+      if (firebaseReady && auth && auth.currentUser && auth.currentUser.isAnonymous) {
+        try { await auth.signOut(); } catch (e) {}
+      }
+      updateAuthUI();
     }
 
     async function saveProgress() {
@@ -2503,6 +2534,10 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       if (user) {
         showStats();
       } else {
+        if (guestMode) {
+          guestMode = false;
+          updateAuthUI();
+        }
         // scroll to login or trigger login
         const loginArea = $("login-area");
         if (loginArea) {
@@ -3700,7 +3735,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       if (name !== "home") closeHomeShort();
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
       const bar = document.querySelector(".score-bar");
-      if (bar) bar.style.display = (name === "stats" || name === "guide" || name === "solutions") ? "none" : "";
+      if (bar) bar.style.display = (name === "quiz") ? "" : "none";
       const el = $("screen-" + name);
       if (el) el.classList.add("active");
       if (typeof window.gtag === "function") window.gtag("event", "screen_view", { screen_name: name });
@@ -3853,19 +3888,14 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
 
 
     async function loginAsGuest() {
-      if (!firebaseReady || !auth) {
-        // offline / no firebase → just hide login box
-        const area = document.getElementById("login-area");
-        if (area) area.style.display = "none";
-        const notice = document.getElementById("mode-notice");
-        if (notice) notice.textContent = "Guest · ทำข้อสอบได้ทุกชุด (ไม่บันทึกสถิติ)";
-        return;
-      }
-      try {
-        await auth.signInAnonymously();
-      } catch (e) {
-        console.warn(e);
-        alert("เข้าสู่ระบบ Guest ไม่สำเร็จ ลองใหม่อีกครั้ง");
+      guestMode = true;
+      updateAuthUI();
+      if (firebaseReady && auth) {
+        try {
+          await auth.signInAnonymously();
+        } catch (e) {
+          console.warn("Anonymous auth fallback to local guest:", e);
+        }
       }
     }
 
