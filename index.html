@@ -2045,6 +2045,9 @@
       </div>
       <div id="choices"></div>
       <div class="explanation" id="explanation"></div>
+      <div id="explanation-yt" hidden style="margin-top:8px;">
+        <a id="explanation-yt-link" class="btn-yt" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:#FF0000;color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:600;font-size:.9rem;"></a>
+      </div>
       <div class="btn-row">
         <button class="btn btn-outline" id="btn-prev" onclick="prevQ()">ก่อนหน้า</button>
         <button class="btn btn-primary" id="btn-next" onclick="nextQ()">ถัดไป</button>
@@ -3109,6 +3112,28 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       } else {
         exp.classList.remove("show");
         exp.textContent = "";
+      }
+
+      // 06/12/2569: ผูกคลิปเฉลยด้วยลำดับเดิมของข้อ ไม่ใช้ลำดับหลังสลับข้อ
+      const expYt = $("explanation-yt");
+      const expYtLink = $("explanation-yt-link");
+      let clip = null;
+      if (mode === "practice" && already && !reviewing &&
+          (currentCategory === "คณิตศาสตร์" || currentCategory === "ภาษาไทย")) {
+        const origIdx = (allQuestions[currentCategory] || []).findIndex(item => item.id === q.id);
+        if (origIdx >= 0) {
+          const epNum = Math.floor(origIdx / 5) + 1;
+          const epList = currentCategory === "ภาษาไทย" ? THAI_EPS : MATH_EPS;
+          clip = epList.find(e => e.ep === epNum && e.ready && /^[A-Za-z0-9_-]{11}$/.test(e.videoId || "")) || null;
+        }
+      }
+      expYt.hidden = !clip;
+      if (clip) {
+        expYtLink.href = "https://www.youtube.com/shorts/" + clip.videoId;
+        expYtLink.textContent = "▶ ดูคลิปเฉลยชุดนี้ (EP." + clip.ep + ")";
+      } else {
+        expYtLink.removeAttribute("href");
+        expYtLink.textContent = "";
       }
 
       $("btn-prev").disabled = currentIndex === 0;
