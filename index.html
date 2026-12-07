@@ -1559,12 +1559,17 @@
     }
     .sol-subj-tabs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
       padding: 5px;
       background: #E2E8F0;
       border-radius: 14px;
       margin-bottom: 12px;
+    }
+    @media (min-width: 600px) {
+      .sol-subj-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
     .sol-subj-tab {
       padding: 9px 8px;
@@ -1598,6 +1603,11 @@
       color: #1D4ED8;
       box-shadow: 0 2px 8px rgba(15, 23, 42, .08);
     }
+    .sol-subj-tab.active-plan {
+      background: #fff;
+      color: #B45309;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, .08);
+    }
     .ep-chip.active-thai {
       background: linear-gradient(135deg, #059669, #10B981);
       color: #fff;
@@ -1609,6 +1619,12 @@
       color: #fff;
       border-color: transparent;
       box-shadow: 0 2px 10px rgba(37, 99, 235, .35);
+    }
+    .ep-chip.active-plan {
+      background: linear-gradient(135deg, #D97706, #F59E0B);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 2px 10px rgba(217, 119, 6, .35);
     }
     .brand-wrap {
       display: flex;
@@ -1750,7 +1766,8 @@
           <div class="home-short-tabs">
             <button type="button" class="home-short-tab active" id="home-short-tab-0" onclick="selectHomeShort(0)">📅 ปฏิทินสอบ 2570</button>
             <button type="button" class="home-short-tab" id="home-short-tab-1" onclick="selectHomeShort(1)">📋 ไทม์ไลน์สมัคร 4 ขั้นตอน</button>
-            <button type="button" class="home-short-tab" id="home-short-tab-2" onclick="selectHomeShort(2)">🔤 อังกฤษ 4 พาร์ท <span class="pill-new">ใหม่</span></button>
+            <button type="button" class="home-short-tab" id="home-short-tab-2" onclick="selectHomeShort(2)">🔤 อังกฤษ 4 พาร์ท</button>
+            <button type="button" class="home-short-tab" id="home-short-tab-3" onclick="selectHomeShort(3)">⚖️ e-Exam vs กระดาษ <span class="pill-new">ใหม่</span></button>
           </div>
           <div class="home-short-header" onclick="toggleHomeShort()">
             <div class="home-short-thumb">
@@ -1828,9 +1845,9 @@
       
       <div class="home-bottom-row">
         <div class="solutions-card" onclick="showSolutions()">
-          <h2>🎬 คลิปติว &amp; เฉลยข้อสอบ (คณิต + ไทย + อังกฤษ)</h2>
-          <p>สรุป Mind Map + เฉลยทีละชุด</p>
-          <span class="tag" id="solutions-card-tag">คณิต Ep.1–20 · ไทย Ep.1–9, 12 · อังกฤษ ใหม่!</span>
+          <h2>🎬 คลิปติว &amp; เฉลยข้อสอบ (คณิต + ไทย + อังกฤษ + แผนสอบ)</h2>
+          <p>สรุป Mind Map + เฉลยทีละชุด + สูตรบริหารเวลา</p>
+          <span class="tag" id="solutions-card-tag">คณิต Ep.1–20 ครบ · ไทย Ep.1–9, 12 · อังกฤษ + แผนสอบ</span>
         </div>
 
         <div class="stats-preview-card" id="stats-preview-card">
@@ -2283,21 +2300,36 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
     function updateSolutionsCardTag() {
       const tag = $("solutions-card-tag");
       if (!tag || !Array.isArray(MATH_EPS)) return;
+      const formatRanges = (nums) => {
+        if (!nums.length) return "";
+        const sorted = [...new Set(nums)].sort((a, b) => a - b);
+        const parts = [];
+        let start = sorted[0], prev = sorted[0];
+        for (let i = 1; i <= sorted.length; i++) {
+          if (i < sorted.length && sorted[i] === prev + 1) {
+            prev = sorted[i];
+          } else {
+            parts.push(start === prev ? `${start}` : `${start}–${prev}`);
+            if (i < sorted.length) start = prev = sorted[i];
+          }
+        }
+        return `Ep.${parts.join(", ")}`;
+      };
       const getSummary = (arr) => {
         const nums = arr.filter(e => typeof e.ep === "number");
         const ready = nums.filter(e => e.ready && e.videoId).map(e => e.ep);
         if (!ready.length) return "";
-        const first = ready[0], last = ready[ready.length - 1];
-        const range = ready.length === (last - first + 1) ? `Ep.${first}–${last}` : `Ep.${ready.join(",")}`;
-        return ready.length === nums.length ? `${range} ครบ` : `${range} ใหม่!`;
+        const range = formatRanges(ready);
+        return ready.length === nums.length ? `${range} ครบ` : range;
       };
+      const parts = [];
       const mathPart = getSummary(MATH_EPS);
       const thaiPart = typeof THAI_EPS !== "undefined" ? getSummary(THAI_EPS) : "";
-      if (mathPart && thaiPart) {
-        tag.textContent = `คณิต ${mathPart} · ไทย ${thaiPart}`;
-      } else if (mathPart) {
-        tag.textContent = `คณิต ${mathPart} + สรุปสูตร`;
-      }
+      if (mathPart) parts.push(`คณิต ${mathPart}`);
+      if (thaiPart) parts.push(`ไทย ${thaiPart}`);
+      if (typeof ENG_EPS !== "undefined" && ENG_EPS.some(e => e.ready && e.videoId)) parts.push("อังกฤษ");
+      if (typeof PLAN_EPS !== "undefined" && PLAN_EPS.some(e => e.ready && e.videoId)) parts.push("แผนสอบ ใหม่!");
+      if (parts.length) tag.textContent = parts.join(" · ");
     }
 
     function init() {
@@ -2785,6 +2817,30 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
         views: "9+",
         desc: "แนวข้อสอบ ก.พ. 2570 คณิตศาสตร์ Ep.20 วิเคราะห์ตารางข้อมูล พร้อมเฉลยข้อ 96-100",
         ready: true
+      },
+      {
+        ep: null,
+        customLabel: "🎬 รวม 50 ข้อ (1–50)",
+        heading: "🎬 ติวคณิต ก.พ. 50 ข้อรวด EP.01–10",
+        range: "ข้อ 1-50 · 21 นาที",
+        title: "เฉลยละเอียดรวดเดียว 50 ข้อแรก (อนุกรม ร้อยละ สมการ ความเร็ว)",
+        videoId: "cX06IyqNmf0",
+        isLong: true,
+        views: "",
+        desc: "ติวคณิต ก.พ. 50 ข้อรวด EP.01–10 | ข้อ 1–50 เฉลยละเอียด",
+        ready: true
+      },
+      {
+        ep: null,
+        customLabel: "🎬 รวม 50 ข้อ (51–100)",
+        heading: "🎬 ติวคณิต ก.พ. 50 ข้อรวด EP.11–20",
+        range: "ข้อ 51-100 · 22 นาที",
+        title: "เฉลยละเอียดรวดเดียว 50 ข้อหลัง (ตาราง เงื่อนไขสัญลักษณ์ อุปมา ตรรกศาสตร์)",
+        videoId: "jHLXJdFsKXA",
+        isLong: true,
+        views: "",
+        desc: "ติวคณิต ก.พ. 50 ข้อรวด EP.11–20 | ข้อ 51–100 เฉลยละเอียด",
+        ready: true
       }
     ];
 
@@ -2869,23 +2925,108 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       }
     ];
 
+    const PLAN_EPS = [
+      {
+        ep: null,
+        customLabel: "⚖️ e-Exam vs กระดาษ (Short)",
+        heading: "⚖️ e-Exam vs กระดาษ ก.พ. 2570 เลือกแบบไหนคุ้มกว่า?",
+        range: "1 นาที · สรุปไว",
+        title: "เทียบค่าสมัคร ช่วงรับสมัคร และรอบสอบ e-Exam vs Paper",
+        videoId: "h4_X2r_QKSw",
+        views: "750+",
+        desc: "e-Exam vs กระดาษ ก.พ. 2570 เลือกแบบไหนคุ้มกว่า?",
+        ready: true
+      },
+      {
+        ep: null,
+        customLabel: "⏱️ สูตร 180 นาที",
+        heading: "⏱️ สูตรบริหารเวลาสอบ ก.พ. 180 นาที ทำ 100 ข้อให้ทันแบบไม่ล้า",
+        range: "6 นาที · กลยุทธ์",
+        title: "จัดลำดับทำข้อสอบไม่ให้ติดหล่ม 10 นาทีแรกและทำทันครบ 100 ข้อ",
+        videoId: "qmuGUnzyRs8",
+        isLong: true,
+        views: "",
+        desc: "สูตรบริหารเวลาสอบ ก.พ. 180 นาที ทำ 100 ข้อให้ทันแบบไม่ล้า",
+        ready: true
+      },
+      {
+        ep: null,
+        customLabel: "📅 สูตร 90 นาที/วัน",
+        heading: "📅 สอบ ก.พ. ทำงานประจำ สูตรอ่าน 90 นาที/วัน ให้ผ่านในครั้งเดียว",
+        range: "6 นาที · แผนอ่าน",
+        title: "แบ่งเวลา 30 + 40 + 20 นาที สำหรับคนทำงานประจำไม่มีเวลาอ่าน",
+        videoId: "PepbsP1BT-U",
+        isLong: true,
+        views: "",
+        desc: "สอบ ก.พ. ทำงานประจำ มีเวลา 1–2 ชม. อ่าน ก.พ. ยังไงให้ผ่านในครั้งเดียว | สูตร 90 นาที/วัน",
+        ready: true
+      },
+      {
+        ep: null,
+        customLabel: "🧭 พาดูเว็บ 400 ข้อ",
+        heading: "🧭 พาดูเว็บฝึกข้อสอบ ก.พ. 2570 ฟรี 400 ข้อ + Mock Test จับเวลา",
+        range: "3 นาที · คู่มือเว็บ",
+        title: "วิธีใช้งาน Guest, ฝึกรายวิชา, Mock Test 180 นาที และดูผลวิเคราะห์จุดอ่อน",
+        videoId: "VOyeEgJnfFU",
+        isLong: true,
+        views: "",
+        desc: "ฝึกข้อสอบ ก.พ. 2570 ฟรี 400 ข้อ | พาดูเว็บ + Mock Test จับเวลา",
+        ready: true
+      },
+      {
+        ep: null,
+        customLabel: "📊 เทียบ e-Exam vs Paper (เต็ม)",
+        heading: "📊 สอบ ก.พ. 2570 เลือก e-Exam หรือ Paper ดี? เทียบชัด 3 จุดต่าง",
+        range: "3 นาที · คลิปเต็ม",
+        title: "เปรียบเทียบช่วงรับสมัคร วันสอบ ศูนย์สอบ และสิทธิ์สมัครได้ทั้ง 2 แบบ",
+        videoId: "9yU4CyZMro8",
+        isLong: true,
+        views: "",
+        desc: "สอบ ก.พ. 2570 เลือก e-Exam หรือ Paper ดี? เทียบชัด 3 จุดต่าง ก่อนพลาดรอปีหน้า!",
+        ready: true
+      },
+      {
+        ep: null,
+        customLabel: "📅 ปฏิทินสอบ 2570 (Short)",
+        heading: "📅 ปฏิทินสอบ ก.พ. 2570 ภาค ก.",
+        range: "Short · วันสำคัญ",
+        title: "กรอกข้อมูลล่วงหน้า วันสมัคร e-Exam และรอบกระดาษ",
+        videoId: "dGPynN1QG3Y",
+        views: "860+",
+        desc: "ปฏิทินสอบ ก.พ. 2570 ภาค ก. วันสมัครสอบ e-Exam และรอบกระดาษ",
+        ready: true
+      },
+      {
+        ep: null,
+        customLabel: "📋 ไทม์ไลน์ 4 ขั้นตอน (Short)",
+        heading: "📋 สรุปไทม์ไลน์สมัครสอบ ก.พ. 2570 ครบ 4 ขั้นตอน",
+        range: "1 นาที · ขั้นตอนสมัคร",
+        title: "ลงทะเบียนล่วงหน้า สมัครสอบ ชำระเงิน เอกสาร และวันสอบ",
+        videoId: "HDJbhglCzlE",
+        views: "",
+        desc: "สรุปไทม์ไลน์สมัครสอบ ก.พ. ภาค ก. ปี 2570 ครบ 4 ขั้นตอนใน 1 นาที!",
+        ready: true
+      }
+    ];
+
     let currentSolSubject = "math";
-    let currentEpIndices = { math: 1, thai: 0, eng: 0 };
+    let currentEpIndices = { math: 1, thai: 0, eng: 0, plan: 0 };
 
     function getSolList() {
       if (currentSolSubject === "thai") return THAI_EPS;
       if (currentSolSubject === "eng") return ENG_EPS;
+      if (currentSolSubject === "plan") return PLAN_EPS;
       return MATH_EPS;
     }
 
     function selectSolSubject(subj) {
-      if (subj !== "math" && subj !== "thai" && subj !== "eng") return;
+      if (subj !== "math" && subj !== "thai" && subj !== "eng" && subj !== "plan") return;
       currentSolSubject = subj;
       renderEpList();
     }
 
     function showSolutions(subj) {
-      if (subj === "math" || subj === "thai" || subj === "eng") currentSolSubject = subj;
+      if (subj === "math" || subj === "thai" || subj === "eng" || subj === "plan") currentSolSubject = subj;
       renderEpList();
       showScreen("solutions");
     }
@@ -2907,21 +3048,24 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       const mathReadyCount = MATH_EPS.filter(e => e.ready && e.videoId).length;
       const thaiReadyCount = THAI_EPS.filter(e => e.ready && e.videoId).length;
       const engReadyCount = ENG_EPS.filter(e => e.ready && e.videoId).length;
+      const planReadyCount = PLAN_EPS.filter(e => e.ready && e.videoId).length;
       const isThai = currentSolSubject === "thai";
       const isEng = currentSolSubject === "eng";
+      const isPlan = currentSolSubject === "plan";
 
       // subject tabs
       const subjTabs = `
         <div class="sol-subj-tabs">
           <button type="button" class="sol-subj-tab ${currentSolSubject === "math" ? "active-math" : ""}" onclick="selectSolSubject('math')">🔢 คณิต (${mathReadyCount})</button>
           <button type="button" class="sol-subj-tab ${isThai ? "active-thai" : ""}" onclick="selectSolSubject('thai')">📖 ไทย (${thaiReadyCount})</button>
-          <button type="button" class="sol-subj-tab ${isEng ? "active-eng" : ""}" onclick="selectSolSubject('eng')">🔤 อังกฤษ (${engReadyCount}) <span class="pill-new">ใหม่</span></button>
+          <button type="button" class="sol-subj-tab ${isEng ? "active-eng" : ""}" onclick="selectSolSubject('eng')">🔤 อังกฤษ (${engReadyCount})</button>
+          <button type="button" class="sol-subj-tab ${isPlan ? "active-plan" : ""}" onclick="selectSolSubject('plan')">🎯 แผนสอบ (${planReadyCount}) <span class="pill-new">ใหม่</span></button>
         </div>
       `;
 
       // chips
       const chips = epArr.map((e, i) => {
-        const activeCls = isThai ? "active-thai" : (isEng ? "active-eng" : "active");
+        const activeCls = isThai ? "active-thai" : (isEng ? "active-eng" : (isPlan ? "active-plan" : "active"));
         const cls = [
           "ep-chip",
           i === idx ? activeCls : "",
@@ -2960,11 +3104,11 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
 
       const canPrev = idx > 0 && epArr[idx - 1] && epArr[idx - 1].ready;
       const canNext = idx < epArr.length - 1 && epArr[idx + 1] && epArr[idx + 1].ready;
-      const subjPrefix = isThai ? "ภาษาไทย " : (isEng ? "ภาษาอังกฤษ " : "");
+      const subjPrefix = isThai ? "ภาษาไทย " : (isEng ? "ภาษาอังกฤษ " : (isPlan ? "แผนสอบ " : ""));
       const navLabel = ep.customLabel || `${subjPrefix}Ep.${ep.ep} / ${totalNumericEps}`;
       const cardHeading = ep.heading || `${subjPrefix}Ep.${ep.ep} · ${ep.range}`;
       const viewText = ep.ready ? (ep.views ? ` · ยอดวิวประมาณ ${ep.views}` : " · คลิปใหม่ล่าสุด") : "";
-      const headColor = isThai ? "style=\"color:#047857\"" : (isEng ? "style=\"color:#1D4ED8\"" : "");
+      const headColor = isThai ? "style=\"color:#047857\"" : (isEng ? "style=\"color:#1D4ED8\"" : (isPlan ? "style=\"color:#B45309\"" : ""));
 
       list.innerHTML = `
         ${subjTabs}
@@ -3001,7 +3145,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       renderEpList();
       // scroll chips into view
       setTimeout(() => {
-        const active = document.querySelector(".ep-chip.active, .ep-chip.active-thai, .ep-chip.active-eng");
+        const active = document.querySelector(".ep-chip.active, .ep-chip.active-thai, .ep-chip.active-eng, .ep-chip.active-plan");
         if (active) active.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }, 50);
     }
@@ -3717,10 +3861,17 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       {
         videoId: "tk_-XqHkfW4",
         isLong: true,
-        badge: "🆕 คลิปใหม่ล่าสุด · ติวภาษาอังกฤษ",
+        badge: "📘 ติวภาษาอังกฤษ · คลิปเต็ม",
         title: "🔤 ติว ก.พ. อังกฤษ 2570 สรุป 4 พาร์ท + Mind Map",
         desc: "เทคนิคทำทัน 40 นาที + ตัดตัวเลือกครบทุกพาร์ท",
         iframeTitle: "ติว ก.พ. อังกฤษ 2570 สรุป 4 พาร์ท + Mind Map ทำทัน 40 นาที"
+      },
+      {
+        videoId: "h4_X2r_QKSw",
+        badge: "🆕 คลิปใหม่ล่าสุด · YouTube Shorts",
+        title: "⚖️ e-Exam vs กระดาษ ก.พ. 2570 เลือกแบบไหนคุ้มกว่า?",
+        desc: "เทียบค่าสมัคร ช่วงสมัคร และรอบสอบจบใน 1 นาที",
+        iframeTitle: "e-Exam vs กระดาษ ก.พ. 2570 เลือกแบบไหนคุ้มกว่า?"
       }
     ];
     let currentHomeShortIndex = 0;
