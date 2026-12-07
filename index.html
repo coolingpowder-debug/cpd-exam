@@ -1519,14 +1519,15 @@
       border-color: var(--primary);
     }
 
-    /* ===== Featured 2-Clip Switcher & Solution Subject Tabs ===== */
+    /* ===== Featured Clip Switcher & Solution Subject Tabs ===== */
     .home-short-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 10px;
     }
     .home-short-tab {
-      flex: 1;
+      flex: 1 1 auto;
       padding: 6px 8px;
       border-radius: 9px;
       border: 1px solid #FECACA;
@@ -1558,20 +1559,20 @@
     }
     .sol-subj-tabs {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
       padding: 5px;
       background: #E2E8F0;
       border-radius: 14px;
       margin-bottom: 12px;
     }
     .sol-subj-tab {
-      padding: 9px 10px;
+      padding: 9px 8px;
       border-radius: 10px;
       border: none;
       background: transparent;
       color: #475569;
-      font-size: .85rem;
+      font-size: .82rem;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -1579,7 +1580,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
+      flex-wrap: wrap;
     }
     .sol-subj-tab.active-math {
       background: #fff;
@@ -1591,11 +1593,22 @@
       color: #047857;
       box-shadow: 0 2px 8px rgba(15, 23, 42, .08);
     }
+    .sol-subj-tab.active-eng {
+      background: #fff;
+      color: #1D4ED8;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, .08);
+    }
     .ep-chip.active-thai {
       background: linear-gradient(135deg, #059669, #10B981);
       color: #fff;
       border-color: transparent;
       box-shadow: 0 2px 10px rgba(5, 150, 105, .35);
+    }
+    .ep-chip.active-eng {
+      background: linear-gradient(135deg, #2563EB, #3B82F6);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, .35);
     }
     .brand-wrap {
       display: flex;
@@ -1736,7 +1749,8 @@
         <div class="home-short-card" id="home-short-card">
           <div class="home-short-tabs">
             <button type="button" class="home-short-tab active" id="home-short-tab-0" onclick="selectHomeShort(0)">📅 ปฏิทินสอบ 2570</button>
-            <button type="button" class="home-short-tab" id="home-short-tab-1" onclick="selectHomeShort(1)">📋 ไทม์ไลน์สมัคร 4 ขั้นตอน <span class="pill-new">ใหม่</span></button>
+            <button type="button" class="home-short-tab" id="home-short-tab-1" onclick="selectHomeShort(1)">📋 ไทม์ไลน์สมัคร 4 ขั้นตอน</button>
+            <button type="button" class="home-short-tab" id="home-short-tab-2" onclick="selectHomeShort(2)">🔤 อังกฤษ 4 พาร์ท <span class="pill-new">ใหม่</span></button>
           </div>
           <div class="home-short-header" onclick="toggleHomeShort()">
             <div class="home-short-thumb">
@@ -1814,9 +1828,9 @@
       
       <div class="home-bottom-row">
         <div class="solutions-card" onclick="showSolutions()">
-          <h2>🎬 เฉลยตัวอย่างข้อสอบ (คณิต + ภาษาไทย)</h2>
-          <p>แบ่งเป็น Ep. · ดูคลิป Short เฉลยทีละชุด</p>
-          <span class="tag" id="solutions-card-tag">คณิต Ep.1–20 ครบ · ไทย Ep.1–9 ใหม่!</span>
+          <h2>🎬 คลิปติว &amp; เฉลยข้อสอบ (คณิต + ไทย + อังกฤษ)</h2>
+          <p>สรุป Mind Map + เฉลยทีละชุด</p>
+          <span class="tag" id="solutions-card-tag">คณิต Ep.1–20 · ไทย Ep.1–9, 12 · อังกฤษ ใหม่!</span>
         </div>
 
         <div class="stats-preview-card" id="stats-preview-card">
@@ -1991,12 +2005,12 @@
     </div>
 
     
-    <!-- SOLUTIONS / เฉลยข้อสอบ (คณิต + ภาษาไทย) -->
+    <!-- SOLUTIONS / เฉลยข้อสอบ (คณิต + ภาษาไทย + ภาษาอังกฤษ) -->
     <div id="screen-solutions" class="screen">
       <button class="back-btn" onclick="goHome()">← กลับหน้าหลัก</button>
-      <div class="header"><h1>เฉลยข้อสอบ (Shorts)</h1></div>
+      <div class="header"><h1>คลิปติว &amp; เฉลยข้อสอบ</h1></div>
       <p style="font-size:.9rem;color:var(--muted);margin-bottom:14px">
-        เลือกวิชาและ Ep. เพื่อดูคลิป Short เฉลยละเอียดพร้อมสูตรลัดจากช่อง
+        เลือกวิชาและตอนที่ต้องการ เพื่อดูคลิปสรุปและเฉลยละเอียดจากช่อง
         <a href="https://www.youtube.com/@ก้าวแรกสู่ก.พ?sub_confirmation=1" target="_blank" rel="noopener" style="color:var(--primary)">ก้าวแรกสู่ ก.พ.</a>
       </p>
       <div id="ep-list"></div>
@@ -2814,7 +2828,9 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
           7: { title: "เรียงประโยคและคำเชื่อม", videoId: "yfZdOztdSm0" },
           8: { title: "หลักการเรียงประโยค ก.พ.", videoId: "9bsInGXkcak" },
           // 06/12/2569: เพิ่ม Shorts ภาษาไทย EP.9 (ข้อ 41–45)
-          9: { title: "เรียงข้อความให้เชื่อมโยง ชุดที่ 1", videoId: "79RUWrNQIFE", isLong: true }
+          9: { title: "เรียงข้อความให้เชื่อมโยง ชุดที่ 1", videoId: "79RUWrNQIFE", isLong: true },
+          // 07/12/2569: ผูกคลิปยาว ภาษาไทย EP.12 (ข้อ 56–60) ที่เผยแพร่แล้ว
+          12: { title: "เรียงข้อความให้เชื่อมโยง ชุดที่ 4", videoId: "Me6GhtrKAiQ", isLong: true }
         }[epNum];
         if (published) {
           return {
@@ -2838,21 +2854,38 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       })
     ];
 
+    const ENG_EPS = [
+      {
+        ep: null,
+        customLabel: "🧠 สรุป 4 พาร์ท + Mind Map",
+        heading: "🔤 ติว ก.พ. อังกฤษ 2570 · สรุป 4 พาร์ท + Mind Map",
+        range: "25 ข้อ · 40 นาที",
+        title: "Conversation, Structure, Vocabulary & Reading + เทคนิคตัดตัวเลือก",
+        videoId: "tk_-XqHkfW4",
+        isLong: true,
+        views: "",
+        desc: "ติว ก.พ. อังกฤษ 2570 สรุป 4 พาร์ท + Mind Map ทำทัน 40 นาที",
+        ready: true
+      }
+    ];
+
     let currentSolSubject = "math";
-    let currentEpIndices = { math: 1, thai: 0 };
+    let currentEpIndices = { math: 1, thai: 0, eng: 0 };
 
     function getSolList() {
-      return currentSolSubject === "thai" ? THAI_EPS : MATH_EPS;
+      if (currentSolSubject === "thai") return THAI_EPS;
+      if (currentSolSubject === "eng") return ENG_EPS;
+      return MATH_EPS;
     }
 
     function selectSolSubject(subj) {
-      if (subj !== "math" && subj !== "thai") return;
+      if (subj !== "math" && subj !== "thai" && subj !== "eng") return;
       currentSolSubject = subj;
       renderEpList();
     }
 
     function showSolutions(subj) {
-      if (subj === "math" || subj === "thai") currentSolSubject = subj;
+      if (subj === "math" || subj === "thai" || subj === "eng") currentSolSubject = subj;
       renderEpList();
       showScreen("solutions");
     }
@@ -2873,21 +2906,25 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       const totalNumericEps = epArr.filter(e => typeof e.ep === "number").length;
       const mathReadyCount = MATH_EPS.filter(e => e.ready && e.videoId).length;
       const thaiReadyCount = THAI_EPS.filter(e => e.ready && e.videoId).length;
+      const engReadyCount = ENG_EPS.filter(e => e.ready && e.videoId).length;
       const isThai = currentSolSubject === "thai";
+      const isEng = currentSolSubject === "eng";
 
       // subject tabs
       const subjTabs = `
         <div class="sol-subj-tabs">
-          <button type="button" class="sol-subj-tab ${!isThai ? "active-math" : ""}" onclick="selectSolSubject('math')">🔢 คณิตศาสตร์ (${mathReadyCount})</button>
-          <button type="button" class="sol-subj-tab ${isThai ? "active-thai" : ""}" onclick="selectSolSubject('thai')">📖 ภาษาไทย (${thaiReadyCount}) <span class="pill-new">ใหม่</span></button>
+          <button type="button" class="sol-subj-tab ${currentSolSubject === "math" ? "active-math" : ""}" onclick="selectSolSubject('math')">🔢 คณิต (${mathReadyCount})</button>
+          <button type="button" class="sol-subj-tab ${isThai ? "active-thai" : ""}" onclick="selectSolSubject('thai')">📖 ไทย (${thaiReadyCount})</button>
+          <button type="button" class="sol-subj-tab ${isEng ? "active-eng" : ""}" onclick="selectSolSubject('eng')">🔤 อังกฤษ (${engReadyCount}) <span class="pill-new">ใหม่</span></button>
         </div>
       `;
 
       // chips
       const chips = epArr.map((e, i) => {
+        const activeCls = isThai ? "active-thai" : (isEng ? "active-eng" : "active");
         const cls = [
           "ep-chip",
-          i === idx ? (isThai ? "active-thai" : "active") : "",
+          i === idx ? activeCls : "",
           !e.ready ? "disabled" : ""
         ].filter(Boolean).join(" ");
         const baseLabel = e.customLabel || `Ep.${e.ep}`;
@@ -2923,11 +2960,11 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
 
       const canPrev = idx > 0 && epArr[idx - 1] && epArr[idx - 1].ready;
       const canNext = idx < epArr.length - 1 && epArr[idx + 1] && epArr[idx + 1].ready;
-      const subjPrefix = isThai ? "ภาษาไทย " : "";
+      const subjPrefix = isThai ? "ภาษาไทย " : (isEng ? "ภาษาอังกฤษ " : "");
       const navLabel = ep.customLabel || `${subjPrefix}Ep.${ep.ep} / ${totalNumericEps}`;
       const cardHeading = ep.heading || `${subjPrefix}Ep.${ep.ep} · ${ep.range}`;
       const viewText = ep.ready ? (ep.views ? ` · ยอดวิวประมาณ ${ep.views}` : " · คลิปใหม่ล่าสุด") : "";
-      const headColor = isThai ? "style=\"color:#047857\"" : "";
+      const headColor = isThai ? "style=\"color:#047857\"" : (isEng ? "style=\"color:#1D4ED8\"" : "");
 
       list.innerHTML = `
         ${subjTabs}
@@ -2964,7 +3001,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       renderEpList();
       // scroll chips into view
       setTimeout(() => {
-        const active = document.querySelector(".ep-chip.active, .ep-chip.active-thai");
+        const active = document.querySelector(".ep-chip.active, .ep-chip.active-thai, .ep-chip.active-eng");
         if (active) active.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }, 50);
     }
@@ -3155,19 +3192,22 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       const expYt = $("explanation-yt");
       const expYtLink = $("explanation-yt-link");
       let clip = null;
-      if (mode === "practice" && already && !reviewing &&
-          (currentCategory === "คณิตศาสตร์" || currentCategory === "ภาษาไทย")) {
-        const origIdx = (allQuestions[currentCategory] || []).findIndex(item => item.id === q.id);
-        if (origIdx >= 0) {
-          const epNum = Math.floor(origIdx / 5) + 1;
-          const epList = currentCategory === "ภาษาไทย" ? THAI_EPS : MATH_EPS;
-          clip = epList.find(e => e.ep === epNum && e.ready && /^[A-Za-z0-9_-]{11}$/.test(e.videoId || "")) || null;
+      if (mode === "practice" && already && !reviewing) {
+        if (currentCategory === "คณิตศาสตร์" || currentCategory === "ภาษาไทย") {
+          const origIdx = (allQuestions[currentCategory] || []).findIndex(item => item.id === q.id);
+          if (origIdx >= 0) {
+            const epNum = Math.floor(origIdx / 5) + 1;
+            const epList = currentCategory === "ภาษาไทย" ? THAI_EPS : MATH_EPS;
+            clip = epList.find(e => e.ep === epNum && e.ready && /^[A-Za-z0-9_-]{11}$/.test(e.videoId || "")) || null;
+          }
+        } else if (currentCategory === "ภาษาอังกฤษ") {
+          clip = ENG_EPS.find(e => e.ready && /^[A-Za-z0-9_-]{11}$/.test(e.videoId || "")) || null;
         }
       }
       expYt.hidden = !clip;
       if (clip) {
         expYtLink.href = (clip.isLong ? "https://www.youtube.com/watch?v=" : "https://www.youtube.com/shorts/") + clip.videoId;
-        expYtLink.textContent = "▶ ดูคลิปเฉลยชุดนี้ (EP." + clip.ep + ")";
+        expYtLink.textContent = clip.ep ? ("▶ ดูคลิปเฉลยชุดนี้ (EP." + clip.ep + ")") : "▶ ดูคลิปสรุปอังกฤษ 4 พาร์ท + Mind Map";
       } else {
         expYtLink.removeAttribute("href");
         expYtLink.textContent = "";
@@ -3669,10 +3709,18 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       },
       {
         videoId: "HDJbhglCzlE",
-        badge: "🆕 คลิปใหม่ล่าสุด · YouTube Shorts",
+        badge: "📋 สรุปขั้นตอนสมัคร · YouTube Shorts",
         title: "📋 ไทม์ไลน์สมัครสอบ ก.พ. 2570",
         desc: "สรุปครบ 4 ขั้นตอนใน 1 นาที!",
         iframeTitle: "สรุปไทม์ไลน์สมัครสอบ ก.พ. ภาค ก. ปี 2570 ครบ 4 ขั้นตอนใน 1 นาที!"
+      },
+      {
+        videoId: "tk_-XqHkfW4",
+        isLong: true,
+        badge: "🆕 คลิปใหม่ล่าสุด · ติวภาษาอังกฤษ",
+        title: "🔤 ติว ก.พ. อังกฤษ 2570 สรุป 4 พาร์ท + Mind Map",
+        desc: "เทคนิคทำทัน 40 นาที + ตัดตัวเลือกครบทุกพาร์ท",
+        iframeTitle: "ติว ก.พ. อังกฤษ 2570 สรุป 4 พาร์ท + Mind Map ทำทัน 40 นาที"
       }
     ];
     let currentHomeShortIndex = 0;
@@ -3689,14 +3737,14 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       const img = $("home-short-thumb-img");
       if (img) {
         img.onerror = function () { this.onerror = null; this.src = `https://i.ytimg.com/vi/${item.videoId}/frame0.jpg`; };
-        img.src = `https://i.ytimg.com/vi/${item.videoId}/oar2.jpg`;
+        img.src = `https://i.ytimg.com/vi/${item.videoId}/${item.isLong ? "hqdefault.jpg" : "oar2.jpg"}`;
         img.alt = item.title;
       }
       if ($("home-short-badge")) $("home-short-badge").textContent = item.badge;
       if ($("home-short-title")) $("home-short-title").textContent = item.title;
       if ($("home-short-desc")) $("home-short-desc").textContent = item.desc;
       const ytLink = $("home-short-yt-link");
-      if (ytLink) ytLink.href = `https://www.youtube.com/shorts/${item.videoId}`;
+      if (ytLink) ytLink.href = (item.isLong ? "https://www.youtube.com/watch?v=" : "https://www.youtube.com/shorts/") + item.videoId;
     }
 
     function toggleHomeShort() {
