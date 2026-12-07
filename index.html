@@ -1714,6 +1714,327 @@
       }
     }
 
+    /* ===== V12.1 Layout Refresh: Exam-First Home + Thai Sub-Tabs ===== */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .guide-btn-mini {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1.5px solid #BFDBFE;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: .78rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, border-color .15s;
+    }
+    .guide-btn-mini:hover { background: #EFF6FF; border-color: var(--primary); }
+
+    .login-box.login-compact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: left;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+    }
+    .login-box.login-compact::before { height: 3px; }
+    .login-compact-info {
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+    .login-compact-info h2 {
+      font-size: .92rem;
+      margin-bottom: 2px;
+    }
+    .login-compact-info p {
+      font-size: .76rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.35;
+    }
+    .login-compact-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .login-compact .btn-login.google {
+      width: auto;
+      margin: 0;
+      padding: 8px 13px;
+      font-size: .84rem;
+      border-radius: 10px;
+    }
+    .login-compact .btn-guest {
+      width: auto;
+      padding: 8px 12px;
+      font-size: .82rem;
+      border-radius: 10px;
+    }
+    .notice.notice-slim {
+      padding: 7px 12px;
+      font-size: .78rem;
+      margin-bottom: 12px;
+    }
+
+    .home-section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .88rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin: 4px 0 8px;
+    }
+    .home-section-label span {
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .home-exam-zone,
+    .home-learn-zone {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .home-exam-zone .mock-card,
+    .home-media-hub,
+    .home-learn-zone .stats-preview-card {
+      margin: 0;
+      min-width: 0;
+    }
+    .home-exam-zone #category-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0;
+      min-width: 0;
+    }
+    .home-exam-zone .cat-card {
+      margin-bottom: 0;
+      min-width: 0;
+      overflow: hidden;
+      padding: 11px 10px;
+      gap: 9px;
+    }
+    .home-exam-zone .cat-icon {
+      width: 38px;
+      height: 38px;
+      font-size: 1.15rem;
+    }
+    .home-exam-zone .cat-info { min-width: 0; }
+    .home-exam-zone .cat-info h3 {
+      font-size: .9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .home-exam-zone .cat-info p {
+      font-size: .74rem;
+      line-height: 1.25;
+      white-space: normal;
+    }
+    @media (max-width: 639px) {
+      .home-exam-zone .cat-card { padding: 10px 8px; gap: 7px; }
+      .home-exam-zone .cat-icon { width: 32px; height: 32px; font-size: 1rem; }
+      .home-exam-zone .cat-btn { display: none; }
+      .home-exam-zone .cat-info p { font-size: .7rem; }
+      .home-exam-zone .cat-info p::after {
+        content: " · เริ่ม ›";
+        color: var(--primary);
+        font-weight: 700;
+      }
+    }
+
+    .home-media-hub {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .home-media-hub .home-short-card,
+    .home-media-hub .solutions-card {
+      margin: 0;
+      min-width: 0;
+    }
+    .home-media-hub .solutions-card {
+      padding: 16px;
+    }
+    .home-media-hub .solutions-card h2 {
+      font-size: 1rem;
+    }
+
+    .home-community-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .home-community-strip .sub-cta {
+      flex: 1 1 260px;
+      margin-bottom: 0;
+      padding: 10px 12px;
+    }
+    .online-bar.online-bar-compact {
+      flex: 1 1 260px;
+      margin-bottom: 0;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .online-bar.online-bar-compact .online-bar-title {
+      margin-bottom: 0;
+      white-space: nowrap;
+    }
+    .online-bar.online-bar-compact .online-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .online-bar.online-bar-compact .online-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .online-bar.online-bar-compact .online-item .num {
+      font-size: .86rem;
+      line-height: 1;
+    }
+    .online-bar.online-bar-compact .online-item .label {
+      font-size: .68rem;
+      margin-top: 0;
+    }
+
+    .seo-ep-details summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .seo-ep-details summary::-webkit-details-marker { display: none; }
+    .seo-ep-details summary .seo-toggle-hint {
+      font-size: .76rem;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .seo-ep-details[open] summary { margin-bottom: 10px; }
+
+    @media (min-width: 860px) {
+      .home-exam-zone {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+        align-items: stretch;
+        gap: 14px;
+      }
+      .home-exam-zone .mock-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .home-exam-zone .mock-card .tag { align-self: flex-start; }
+      .home-exam-zone #category-list { gap: 12px; }
+      .home-exam-zone .cat-card { padding: 14px 13px; }
+      .home-learn-zone {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        align-items: stretch;
+        gap: 14px;
+      }
+      .home-media-hub .solutions-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .home-media-hub .solutions-card .tag { align-self: flex-start; }
+    }
+
+    /* Thai Sub-format Tabs & Direct Ep Practice Buttons */
+    .sol-format-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sol-fmt-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #fff;
+      color: #334155;
+      font-size: .82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .sol-fmt-btn.active-short {
+      background: linear-gradient(135deg, #059669, #10B981);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, .28);
+    }
+    .sol-fmt-btn.active-long {
+      background: linear-gradient(135deg, #2563EB, #3B82F6);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, .28);
+    }
+    .ep-practice-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .btn-ep-practice {
+      flex: 1 1 180px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: .86rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-ep-practice-all {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #BFDBFE;
+      background: #EFF6FF;
+      color: var(--primary-dark);
+      font-size: .82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
   </style>
 
   <!-- GA4 Analytics (G-CBEGKE8QFW) + Custom Events -->
@@ -1752,119 +2073,89 @@
             <div class="brand-sub">เตรียมสอบ ก.พ. ภาค ก 2570 · ฟรี</div>
           </div>
         </div>
-        <span class="badge">400 ข้อ</span>
+        <div class="header-actions">
+          <button type="button" class="guide-btn-mini" onclick="showGuide()">📖 คู่มือ</button>
+          <span class="badge">400 ข้อ</span>
+        </div>
       </div>
       <div id="user-area"></div>
-      <div id="login-area" class="login-box">
-        <h2>เข้าสู่ระบบ</h2>
-        <p class="login-sub">บันทึกความคืบหน้า · ดูสถิติ · รับคำแนะนำรายบุคคล</p>
-        <div class="login-benefits">
-          <span>📊 สถิติของฉัน</span>
-          <span>💾 บันทึกคะแนน</span>
-          <span>🎯 คำแนะนำส่วนตัว</span>
+      <div id="login-area" class="login-box login-compact">
+        <div class="login-compact-info">
+          <h2>🔐 บันทึกคะแนน &amp; วิเคราะห์จุดอ่อน</h2>
+          <p>ใช้งานแบบ Guest ได้เลย หรือล็อกอินด้วย Google เพื่อเก็บสถิติ</p>
         </div>
-        <button class="btn-login google" onclick="loginGoogle()">
-          <span class="g-icon">G</span>
-          เข้าสู่ระบบด้วย Google
-        </button>
-        <div class="login-divider">หรือ</div>
-        <button class="btn-guest" onclick="loginAsGuest()">
-          👤 ใช้งานแบบ Guest (ไม่บันทึก)
-        </button>
-        <p class="login-note">Guest ทำข้อสอบได้ทุกชุด แต่สถิติจะไม่ถูกบันทึก</p>
+        <div class="login-compact-actions">
+          <button class="btn-login google" onclick="loginGoogle()">
+            <span class="g-icon">G</span>
+            เข้าสู่ระบบด้วย Google
+          </button>
+          <button class="btn-guest" onclick="loginAsGuest()">
+            👤 Guest
+          </button>
+        </div>
       </div>
-      <div class="notice" id="mode-notice">Guest · 4 วิชา วิชาละ 100 ข้อ · Mock Test 20 ชุด · ล็อกอินเพื่อบันทึกสถิติ</div>
+      <div class="notice notice-slim" id="mode-notice">Guest · 4 วิชา วิชาละ 100 ข้อ · Mock Test 20 ชุด · ล็อกอินเพื่อบันทึกสถิติ</div>
 
-      <button class="guide-btn" onclick="showGuide()">📖 คำแนะนำการใช้งาน</button>
-
-      <div class="home-hero-row">
-        <!-- Featured Calendar & Timeline YouTube Shorts -->
-        <div class="home-short-card" id="home-short-card">
-          <div class="home-short-tabs">
-            <button type="button" class="home-short-tab active" id="home-short-tab-0" onclick="selectHomeShort(0)">📅 ปฏิทินสอบ 2570</button>
-            <button type="button" class="home-short-tab" id="home-short-tab-1" onclick="selectHomeShort(1)">📋 ไทม์ไลน์สมัคร 4 ขั้นตอน</button>
-            <button type="button" class="home-short-tab" id="home-short-tab-2" onclick="selectHomeShort(2)">🔤 อังกฤษ 4 พาร์ท</button>
-            <button type="button" class="home-short-tab" id="home-short-tab-3" onclick="selectHomeShort(3)">⚖️ e-Exam vs กระดาษ <span class="pill-new">ใหม่</span></button>
-          </div>
-          <div class="home-short-header" onclick="toggleHomeShort()">
-            <div class="home-short-thumb">
-              <img id="home-short-thumb-img" src="https://i.ytimg.com/vi/dGPynN1QG3Y/oar2.jpg" onerror="this.src='https://i.ytimg.com/vi/dGPynN1QG3Y/frame0.jpg'" alt="ปฏิทินสอบ ก.พ. 2570" />
-              <div class="mini-play">
-                <svg viewBox="0 0 68 48" width="28" height="20">
-                  <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#FF0000"></path>
-                  <path d="M 45,24 27,14 27,34" fill="#FFFFFF"></path>
-                </svg>
-              </div>
-            </div>
-            <div class="home-short-info">
-              <span class="home-short-badge" id="home-short-badge">🔥 อัปเดต 2570 · YouTube Shorts</span>
-              <h3 id="home-short-title">📅 ปฏิทินสอบ ก.พ. 2570 ภาค ก.</h3>
-              <p id="home-short-desc">วันสมัครสอบ e-Exam และรอบกระดาษ</p>
-              <span class="home-short-cta" id="home-short-cta">▶ กดเพื่อดูคลิป</span>
-            </div>
-          </div>
-          <div class="home-short-player-wrap" id="home-short-player-wrap">
-            <div class="home-short-frame" id="home-short-frame"></div>
-            <div class="home-short-actions">
-              <a class="btn-yt" id="home-short-yt-link" href="https://www.youtube.com/shorts/dGPynN1QG3Y" target="_blank" rel="noopener">เปิดใน YouTube</a>
-              <button class="btn-home-close" type="button" onclick="closeHomeShort()">✕ ปิดคลิป</button>
-            </div>
-          </div>
-        </div>
-
+      <div class="home-section-label">
+        <div>🎯 เริ่มฝึกทำข้อสอบทันที</div>
+        <span>อยู่บนสุด ไม่ต้องเลื่อนหา</span>
+      </div>
+      <div class="home-exam-zone">
         <div class="mock-card" onclick="showMockSelect()">
-          <h2>⏱️ ทำข้อสอบจับเวลาเหมือนจริง (Mock Test)</h2>
-          <p>100 ข้อ · 180 นาที · เรียงตามโครงสร้าง ก.พ. · 20 ชุด</p>
+          <div>
+            <h2>⏱️ ทำข้อสอบจับเวลาเหมือนจริง (Mock Test)</h2>
+            <p>100 ข้อ · 180 นาที · เรียงตามโครงสร้าง ก.พ. · 20 ชุด</p>
+          </div>
           <span class="tag">คลิกเพื่อเลือกชุด</span>
         </div>
+        <div id="category-list"></div>
       </div>
 
-      
-      
-      <!-- Subscribe CTA -->
-      <a class="sub-cta" href="https://www.youtube.com/@ก้าวแรกสู่ก.พ?sub_confirmation=1" target="_blank" rel="noopener">
-        <span style="width:34px;height:34px;border-radius:50%;background:#FF0000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;flex:0 0 34px">▶</span>
-        <span style="display:flex;flex-direction:column;line-height:1.35">
-          <b style="font-size:.92rem">กดติดตามช่อง ก้าวแรกสู่ ก.พ.</b>
-          <small style="color:var(--muted);font-size:.78rem">เฉลยข้อสอบใหม่ทุกวัน · ฟรี</small>
-        </span>
-      </a>
-
-      <!-- Online Users Counter -->
-      <div class="online-bar" id="online-bar">
-        <div class="online-bar-title">
-          <span class="online-dot"></span>
-          ผู้ใช้งานออนไลน์ตอนนี้
-        </div>
-        <div class="online-stats">
-          <div class="online-item total">
-            <div class="num" id="online-total">–</div>
-            <div class="label">รวม</div>
-          </div>
-          <div class="online-item google">
-            <div class="num" id="online-google">–</div>
-            <div class="label">Google</div>
-          </div>
-          <div class="online-item facebook">
-            <div class="num" id="online-facebook">–</div>
-            <div class="label">Facebook</div>
-          </div>
-          <div class="online-item guest">
-            <div class="num" id="online-guest">–</div>
-            <div class="label">Guest</div>
-          </div>
-        </div>
+      <div class="home-section-label">
+        <div>📺 คลิปติวเฉลย &amp; สถิติพัฒนาตนเอง</div>
+        <span>รวมเป็นโซนเดียว</span>
       </div>
+      <div class="home-learn-zone">
+        <div class="home-media-hub">
+          <!-- Featured Calendar & Timeline YouTube Shorts -->
+          <div class="home-short-card" id="home-short-card">
+            <div class="home-short-tabs">
+              <button type="button" class="home-short-tab active" id="home-short-tab-0" onclick="selectHomeShort(0)">📅 ปฏิทินสอบ 2570</button>
+              <button type="button" class="home-short-tab" id="home-short-tab-1" onclick="selectHomeShort(1)">📋 ไทม์ไลน์สมัคร 4 ขั้นตอน</button>
+              <button type="button" class="home-short-tab" id="home-short-tab-2" onclick="selectHomeShort(2)">🔤 อังกฤษ 4 พาร์ท</button>
+              <button type="button" class="home-short-tab" id="home-short-tab-3" onclick="selectHomeShort(3)">⚖️ e-Exam vs กระดาษ <span class="pill-new">ใหม่</span></button>
+            </div>
+            <div class="home-short-header" onclick="toggleHomeShort()">
+              <div class="home-short-thumb">
+                <img id="home-short-thumb-img" src="https://i.ytimg.com/vi/dGPynN1QG3Y/oar2.jpg" onerror="this.src='https://i.ytimg.com/vi/dGPynN1QG3Y/frame0.jpg'" alt="ปฏิทินสอบ ก.พ. 2570" />
+                <div class="mini-play">
+                  <svg viewBox="0 0 68 48" width="28" height="20">
+                    <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#FF0000"></path>
+                    <path d="M 45,24 27,14 27,34" fill="#FFFFFF"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="home-short-info">
+                <span class="home-short-badge" id="home-short-badge">🔥 อัปเดต 2570 · YouTube Shorts</span>
+                <h3 id="home-short-title">📅 ปฏิทินสอบ ก.พ. 2570 ภาค ก.</h3>
+                <p id="home-short-desc">วันสมัครสอบ e-Exam และรอบกระดาษ</p>
+                <span class="home-short-cta" id="home-short-cta">▶ กดเพื่อดูคลิป</span>
+              </div>
+            </div>
+            <div class="home-short-player-wrap" id="home-short-player-wrap">
+              <div class="home-short-frame" id="home-short-frame"></div>
+              <div class="home-short-actions">
+                <a class="btn-yt" id="home-short-yt-link" href="https://www.youtube.com/shorts/dGPynN1QG3Y" target="_blank" rel="noopener">เปิดใน YouTube</a>
+                <button class="btn-home-close" type="button" onclick="closeHomeShort()">✕ ปิดคลิป</button>
+              </div>
+            </div>
+          </div>
 
-      <div id="category-list"></div>
-
-      <!-- Stats Preview Card (for Guest + Login) -->
-      
-      <div class="home-bottom-row">
-        <div class="solutions-card" onclick="showSolutions()">
-          <h2>🎬 คลิปติว &amp; เฉลยข้อสอบ (คณิต + ไทย + อังกฤษ + แผนสอบ)</h2>
-          <p>สรุป Mind Map + เฉลยทีละชุด + สูตรบริหารเวลา</p>
-          <span class="tag" id="solutions-card-tag">คณิต Ep.1–20 ครบ · ไทย Ep.1–9, 12 · อังกฤษ + แผนสอบ</span>
+          <div class="solutions-card" onclick="showSolutions()">
+            <h2>🎬 คลิปติว &amp; เฉลยข้อสอบ (คณิต + ไทย + อังกฤษ + แผนสอบ)</h2>
+            <p>สรุป Mind Map + เฉลยทีละชุด + สูตรบริหารเวลา</p>
+            <span class="tag" id="solutions-card-tag">คณิต Ep.1–20 ครบ · ไทย Ep.1–9, 12 · อังกฤษ + แผนสอบ</span>
+          </div>
         </div>
 
         <div class="stats-preview-card" id="stats-preview-card">
@@ -1926,31 +2217,72 @@
         </div>
       </div>
 
-      <!-- Internal SEO Links to Ep.1-20 Landing Pages -->
-      <nav class="seo-ep-links" aria-label="บทเรียนเฉลยคณิตศาสตร์ ก.พ. Ep.1-20">
-        <h3>📚 บทเรียนเฉลยข้อสอบคณิตศาสตร์ ก.พ. 2570 (ครบ 100 ข้อ)</h3>
-        <div class="seo-ep-grid">
-          <a href="ep1.html">Ep.1 (1-5)</a>
-          <a href="ep2.html">Ep.2 (6-10)</a>
-          <a href="ep3.html">Ep.3 (11-15)</a>
-          <a href="ep4.html">Ep.4 (16-20)</a>
-          <a href="ep5.html">Ep.5 (21-25)</a>
-          <a href="ep6.html">Ep.6 (26-30)</a>
-          <a href="ep7.html">Ep.7 (31-35)</a>
-          <a href="ep8.html">Ep.8 (36-40)</a>
-          <a href="ep9.html">Ep.9 (41-45)</a>
-          <a href="ep10.html">Ep.10 (46-50)</a>
-          <a href="ep11.html">Ep.11 (51-55)</a>
-          <a href="ep12.html">Ep.12 (56-60)</a>
-          <a href="ep13.html">Ep.13 (61-65)</a>
-          <a href="ep14.html">Ep.14 (66-70)</a>
-          <a href="ep15.html">Ep.15 (71-75)</a>
-          <a href="ep16.html">Ep.16 (76-80)</a>
-          <a href="ep17.html">Ep.17 (81-85)</a>
-          <a href="ep18.html">Ep.18 (86-90)</a>
-          <a href="ep19.html">Ep.19 (91-95)</a>
-          <a href="ep20.html">Ep.20 (96-100)</a>
+      <!-- Subscribe CTA + Compact Online Users Bar -->
+      <div class="home-community-strip">
+        <a class="sub-cta" href="https://www.youtube.com/@ก้าวแรกสู่ก.พ?sub_confirmation=1" target="_blank" rel="noopener">
+          <span style="width:30px;height:30px;border-radius:50%;background:#FF0000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex:0 0 30px">▶</span>
+          <span style="display:flex;flex-direction:column;line-height:1.3">
+            <b style="font-size:.86rem">กดติดตามช่อง ก้าวแรกสู่ ก.พ.</b>
+            <small style="color:var(--muted);font-size:.73rem">เฉลยข้อสอบใหม่ทุกวัน · ฟรี</small>
+          </span>
+        </a>
+
+        <div class="online-bar online-bar-compact" id="online-bar">
+          <div class="online-bar-title">
+            <span class="online-dot"></span>
+            ออนไลน์ตอนนี้
+          </div>
+          <div class="online-stats">
+            <div class="online-item total">
+              <div class="num" id="online-total">–</div>
+              <div class="label">รวม</div>
+            </div>
+            <div class="online-item google">
+              <div class="num" id="online-google">–</div>
+              <div class="label">Google</div>
+            </div>
+            <div class="online-item facebook">
+              <div class="num" id="online-facebook">–</div>
+              <div class="label">FB</div>
+            </div>
+            <div class="online-item guest">
+              <div class="num" id="online-guest">–</div>
+              <div class="label">Guest</div>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <!-- Internal SEO Links to Ep.1-20 Landing Pages (Collapsible Accordion) -->
+      <nav class="seo-ep-links" aria-label="บทเรียนเฉลยคณิตศาสตร์ ก.พ. Ep.1-20">
+        <details class="seo-ep-details">
+          <summary>
+            <span>📚 ดัชนีบทเรียนเฉลยคณิตศาสตร์ ก.พ. 2570 (Ep.1–Ep.20 · ครบ 100 ข้อ)</span>
+            <span class="seo-toggle-hint">กดขยาย ▾</span>
+          </summary>
+          <div class="seo-ep-grid">
+            <a href="ep1.html">Ep.1 (1-5)</a>
+            <a href="ep2.html">Ep.2 (6-10)</a>
+            <a href="ep3.html">Ep.3 (11-15)</a>
+            <a href="ep4.html">Ep.4 (16-20)</a>
+            <a href="ep5.html">Ep.5 (21-25)</a>
+            <a href="ep6.html">Ep.6 (26-30)</a>
+            <a href="ep7.html">Ep.7 (31-35)</a>
+            <a href="ep8.html">Ep.8 (36-40)</a>
+            <a href="ep9.html">Ep.9 (41-45)</a>
+            <a href="ep10.html">Ep.10 (46-50)</a>
+            <a href="ep11.html">Ep.11 (51-55)</a>
+            <a href="ep12.html">Ep.12 (56-60)</a>
+            <a href="ep13.html">Ep.13 (61-65)</a>
+            <a href="ep14.html">Ep.14 (66-70)</a>
+            <a href="ep15.html">Ep.15 (71-75)</a>
+            <a href="ep16.html">Ep.16 (76-80)</a>
+            <a href="ep17.html">Ep.17 (81-85)</a>
+            <a href="ep18.html">Ep.18 (86-90)</a>
+            <a href="ep19.html">Ep.19 (91-95)</a>
+            <a href="ep20.html">Ep.20 (96-100)</a>
+          </div>
+        </details>
       </nav>
 
       <footer class="version">V12 · รวมฟีเจอร์ V9 II + V11</footer>
@@ -2541,7 +2873,7 @@ let questionsLoadPromise = null;
             </div>
             <button class="btn-sm" onclick="logout()">ออก</button>
           </div>`;
-        notice.className = "notice ok";
+        notice.className = "notice ok notice-slim";
         notice.textContent = "ล็อกอินแล้ว · สลับข้อ/ตัวเลือกได้ · บันทึกคะแนน + สถิติบนเซิร์ฟเวอร์";
         updateStatsPreviewCard();
       } else if (guestMode) {
@@ -2553,13 +2885,13 @@ let questionsLoadPromise = null;
             </div>
             <button class="btn-sm" style="background:#DBEAFE;color:#1E40AF" onclick="exitGuestMode()">เข้าสู่ระบบ</button>
           </div>`;
-        notice.className = "notice";
+        notice.className = "notice notice-slim";
         notice.textContent = "Guest · ทำข้อสอบได้ทุกชุด (ไม่บันทึกสถิติ)";
         updateStatsPreviewCard();
       } else {
-        loginArea.style.display = "block";
+        loginArea.style.display = "";
         userArea.innerHTML = "";
-        notice.className = "notice";
+        notice.className = "notice notice-slim";
         notice.textContent = "Guest · 4 วิชา วิชาละ 100 ข้อ · Mock Test 20 ชุด · ล็อกอินเพื่อบันทึกสถิติ";
         updateStatsPreviewCard();
       }
@@ -2648,7 +2980,7 @@ let questionsLoadPromise = null;
     }
 
     async function saveProgress() {
-      if (!user || !firebaseReady || mode !== "practice" || !currentCategory) return;
+      if (!user || !firebaseReady || mode !== "practice" || !currentCategory || window._epPracticeMode) return;
       try {
         const answersObj = {}, checkedObj = {};
         Object.keys(answers).forEach(k => answersObj[String(k)] = answers[k]);
@@ -3117,6 +3449,7 @@ let questionsLoadPromise = null;
     ];
 
     let currentSolSubject = "math";
+    let thaiSolFormat = "short";
     let currentEpIndices = { math: 1, thai: 0, eng: 0, plan: 0 };
 
     function getSolList() {
@@ -3124,6 +3457,28 @@ let questionsLoadPromise = null;
       if (currentSolSubject === "eng") return ENG_EPS;
       if (currentSolSubject === "plan") return PLAN_EPS;
       return MATH_EPS;
+    }
+
+    function isThaiLongEntry(e) {
+      return !!(e && (e.isLong || (typeof e.ep === "number" && e.ep >= 9)));
+    }
+
+    function getFilteredSolIndices() {
+      const epArr = getSolList();
+      if (currentSolSubject !== "thai") return epArr.map((_, i) => i);
+      return epArr
+        .map((e, i) => ({ e, i }))
+        .filter(({ e }) => thaiSolFormat === "long" ? isThaiLongEntry(e) : !isThaiLongEntry(e))
+        .map(({ i }) => i);
+    }
+
+    function selectThaiFormat(fmt) {
+      if (fmt !== "short" && fmt !== "long") return;
+      thaiSolFormat = fmt;
+      const visible = getFilteredSolIndices();
+      const firstReady = visible.find(i => THAI_EPS[i] && THAI_EPS[i].ready);
+      currentEpIndices.thai = firstReady !== undefined ? firstReady : (visible[0] || 0);
+      renderEpList();
     }
 
     function selectSolSubject(subj) {
@@ -3143,10 +3498,12 @@ let questionsLoadPromise = null;
       if (!list) return;
 
       const epArr = getSolList();
+      const isThai = currentSolSubject === "thai";
+      const visibleIndices = getFilteredSolIndices();
       let idx = currentEpIndices[currentSolSubject] || 0;
-      if (!epArr[idx] || !epArr[idx].ready) {
-        const firstReady = epArr.findIndex(e => e.ready);
-        idx = firstReady >= 0 ? firstReady : 0;
+      if (!visibleIndices.includes(idx) || !epArr[idx] || !epArr[idx].ready) {
+        const firstReady = visibleIndices.find(i => epArr[i] && epArr[i].ready);
+        idx = firstReady !== undefined ? firstReady : (visibleIndices[0] || 0);
         currentEpIndices[currentSolSubject] = idx;
       }
 
@@ -3154,9 +3511,10 @@ let questionsLoadPromise = null;
       const totalNumericEps = epArr.filter(e => typeof e.ep === "number").length;
       const mathReadyCount = MATH_EPS.filter(e => e.ready && e.videoId).length;
       const thaiReadyCount = THAI_EPS.filter(e => e.ready && e.videoId).length;
+      const thaiShortCount = THAI_EPS.filter(e => e.ready && e.videoId && !isThaiLongEntry(e)).length;
+      const thaiLongCount = THAI_EPS.filter(e => e.ready && e.videoId && isThaiLongEntry(e)).length;
       const engReadyCount = ENG_EPS.filter(e => e.ready && e.videoId).length;
       const planReadyCount = PLAN_EPS.filter(e => e.ready && e.videoId).length;
-      const isThai = currentSolSubject === "thai";
       const isEng = currentSolSubject === "eng";
       const isPlan = currentSolSubject === "plan";
 
@@ -3170,9 +3528,19 @@ let questionsLoadPromise = null;
         </div>
       `;
 
+      const formatTabs = isThai ? `
+        <div class="sol-format-tabs">
+          <button type="button" class="sol-fmt-btn ${thaiSolFormat === "short" ? "active-short" : ""}" onclick="selectThaiFormat('short')">⚡ Short เฉลยไว (${thaiShortCount})</button>
+          <button type="button" class="sol-fmt-btn ${thaiSolFormat === "long" ? "active-long" : ""}" onclick="selectThaiFormat('long')">🎬 คลิปยาวเจาะลึก (${thaiLongCount})</button>
+        </div>
+      ` : "";
+
       // chips
-      const chips = epArr.map((e, i) => {
-        const activeCls = isThai ? "active-thai" : (isEng ? "active-eng" : (isPlan ? "active-plan" : "active"));
+      const chips = visibleIndices.map(i => {
+        const e = epArr[i];
+        const activeCls = isThai
+          ? (thaiSolFormat === "long" ? "active-eng" : "active-thai")
+          : (isEng ? "active-eng" : (isPlan ? "active-plan" : "active"));
         const cls = [
           "ep-chip",
           i === idx ? activeCls : "",
@@ -3182,6 +3550,13 @@ let questionsLoadPromise = null;
         const label = e.ready ? baseLabel : `${baseLabel} 🔒`;
         return `<button class="${cls}" onclick="selectEp(${i})" ${!e.ready ? "disabled" : ""}>${label}</button>`;
       }).join("");
+
+      const practiceCatKey = isThai ? "ภาษาไทย" : (currentSolSubject === "math" ? "คณิตศาสตร์" : "");
+      const practiceHtml = (practiceCatKey && typeof ep.ep === "number") ? `
+        <div class="ep-practice-row">
+          <button type="button" class="btn-ep-practice" onclick="startEpPractice('${practiceCatKey}', ${ep.ep})">📝 ฝึกทำ 5 ข้อของ Ep.${ep.ep} (${ep.range})</button>
+          <button type="button" class="btn-ep-practice-all" onclick="startPractice('${practiceCatKey}', false)">ทำชุดเต็ม 100 ข้อ</button>
+        </div>` : "";
 
       // player content
       let playerHtml = "";
@@ -3199,31 +3574,39 @@ let questionsLoadPromise = null;
           <div class="ep-actions">
             <a class="btn-yt" href="${ep.isLong ? `https://www.youtube.com/watch?v=${ep.videoId}` : `https://www.youtube.com/shorts/${ep.videoId}`}" target="_blank" rel="noopener">${ep.isLong ? "ดูบน YouTube" : "ดูบน YouTube Shorts"}</a>
             <a class="btn-yt" href="https://www.youtube.com/@ก้าวแรกสู่ก.พ?sub_confirmation=1" target="_blank" rel="noopener" style="background:#FF0000;color:#fff;border-color:#FF0000">▶ กดติดตามช่อง</a>
-          </div>`;
+          </div>
+          ${practiceHtml}`;
       } else {
         playerHtml = `
           <div class="ep-coming">
             <span>🎬</span>
             กำลังอัปโหลด
             <small style="font-weight:500;opacity:.8">Ep.${ep.ep} · ${ep.range}</small>
-          </div>`;
+          </div>
+          ${practiceHtml}`;
       }
 
-      const canPrev = idx > 0 && epArr[idx - 1] && epArr[idx - 1].ready;
-      const canNext = idx < epArr.length - 1 && epArr[idx + 1] && epArr[idx + 1].ready;
+      const pos = visibleIndices.indexOf(idx);
+      const prevIdx = pos > 0 ? visibleIndices[pos - 1] : -1;
+      const nextIdx = pos >= 0 && pos < visibleIndices.length - 1 ? visibleIndices[pos + 1] : -1;
+      const canPrev = prevIdx >= 0 && epArr[prevIdx] && epArr[prevIdx].ready;
+      const canNext = nextIdx >= 0 && epArr[nextIdx] && epArr[nextIdx].ready;
       const subjPrefix = isThai ? "ภาษาไทย " : (isEng ? "ภาษาอังกฤษ " : (isPlan ? "แผนสอบ " : ""));
       const navLabel = ep.customLabel || `${subjPrefix}Ep.${ep.ep} / ${totalNumericEps}`;
       const cardHeading = ep.heading || `${subjPrefix}Ep.${ep.ep} · ${ep.range}`;
       const viewText = ep.ready ? (ep.views ? ` · ยอดวิวประมาณ ${ep.views}` : " · คลิปใหม่ล่าสุด") : "";
-      const headColor = isThai ? "style=\"color:#047857\"" : (isEng ? "style=\"color:#1D4ED8\"" : (isPlan ? "style=\"color:#B45309\"" : ""));
+      const headColor = isThai
+        ? (thaiSolFormat === "long" ? "style=\"color:#1D4ED8\"" : "style=\"color:#047857\"")
+        : (isEng ? "style=\"color:#1D4ED8\"" : (isPlan ? "style=\"color:#B45309\"" : ""));
 
       list.innerHTML = `
         ${subjTabs}
+        ${formatTabs}
         <div class="ep-selector">${chips}</div>
         <div class="ep-nav">
-          <button class="ep-nav-btn" onclick="selectEp(${idx - 1})" ${canPrev ? "" : "disabled"}>‹ ก่อนหน้า</button>
+          <button class="ep-nav-btn" onclick="selectEp(${prevIdx})" ${canPrev ? "" : "disabled"}>‹ ก่อนหน้า</button>
           <div class="ep-nav-info">${navLabel}</div>
-          <button class="ep-nav-btn" onclick="selectEp(${idx + 1})" ${canNext ? "" : "disabled"}>ถัดไป ›</button>
+          <button class="ep-nav-btn" onclick="selectEp(${nextIdx})" ${canNext ? "" : "disabled"}>ถัดไป ›</button>
         </div>
         <div class="ep-player-card">
           <h3 ${headColor}>${cardHeading}</h3>
@@ -3287,6 +3670,7 @@ let questionsLoadPromise = null;
         if (!ok) return;
       }
       setReviewMode(false);
+      window._epPracticeMode = false;
       mockSetNo = setNo;
       mockEducation = $("mock-education")?.value === "masters" ? "masters" : "standard";
       mode = "mock";
@@ -3308,12 +3692,43 @@ let questionsLoadPromise = null;
       updateScoreBar();
     }
 
+    async function startEpPractice(key, epNum) {
+      if (!questionsLoaded) {
+        const ok = await loadQuestionsData();
+        if (!ok) return;
+      }
+      const start = Math.max(0, (epNum - 1) * 5);
+      const pool = (allQuestions[key] || []).slice(start, start + 5).map(q => ({
+        ...q, choices: [...q.choices], answerIndex: q.answerIndex
+      }));
+      if (!pool.length) { alert("ยังไม่มีข้อสอบสำหรับตอนนี้"); return; }
+      setReviewMode(false);
+      mode = "practice";
+      window._epPracticeMode = true;
+      if (typeof resetHelpersForQuiz === "function") resetHelpersForQuiz();
+      stopTimer();
+      $("timer").style.display = "none";
+      $("btn-submit-mock").style.display = "none";
+      $("btn-shuffle").style.display = "none";
+      $("btn-shuffle").disabled = true;
+
+      currentCategory = key;
+      window.trackEvent && window.trackEvent("start_exam", { exam_type: "ep_practice", category: key, ep: epNum });
+      questions = pool;
+      currentIndex = 0; answers = {}; checked = {}; score = 0;
+      $("q-cat").textContent = `${key} · Ep.${epNum} (5 ข้อ)`;
+      showScreen("quiz");
+      renderQuestion();
+      updateScoreBar();
+    }
+
     async function startPractice(key, doShuffle) {
       if (!questionsLoaded) {
         const ok = await loadQuestionsData();
         if (!ok) return;
       }
       setReviewMode(false);
+      window._epPracticeMode = false;
       mode = "practice";
       if (typeof resetHelpersForQuiz === "function") resetHelpersForQuiz();
       stopTimer();
