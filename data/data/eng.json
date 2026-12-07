@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "E001",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "She _____ to the office every day by bus.",
+    "explanation": "Present Simple บุรุษที่ 3 เอกพจน์ +s",
+    "choices": [
+      "go",
+      "going",
+      "goes",
+      "gone"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E002",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "They _____ the project before the deadline last month.",
+    "explanation": "last month เป็นช่วงเวลาที่สิ้นสุดแล้ว ใช้ finished; ตัวเลือก have/has finished เป็น Present Perfect ซึ่งไม่ใช้กับเวลาอดีตที่ระบุจบแล้วในประโยคนี้",
+    "choices": [
+      "have finished",
+      "finished",
+      "has finished",
+      "finish"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E003",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "The room _____ every day.",
+    "explanation": "Present Simple Passive",
+    "choices": [
+      "cleaned",
+      "cleans",
+      "cleaning",
+      "is cleaned"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E004",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "My car _____ yesterday.",
+    "explanation": "Past Simple Passive",
+    "choices": [
+      "stole",
+      "was stolen",
+      "stealing",
+      "steals"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E005",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "If she _____ hard, she will pass the exam.",
+    "explanation": "First Conditional: If + V1",
+    "choices": [
+      "studying",
+      "will study",
+      "studied",
+      "studies"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E006",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "If I _____ rich, I would buy a house.",
+    "explanation": "Second Conditional: If + were",
+    "choices": [
+      "will be",
+      "were",
+      "am",
+      "been"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E007",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "He has _____ in Bangkok for 5 years.",
+    "explanation": "Present Perfect",
+    "choices": [
+      "lived",
+      "living",
+      "lives",
+      "live"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E008",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "I look forward to _____ from you.",
+    "explanation": "look forward to + V-ing",
+    "choices": [
+      "hear",
+      "heard",
+      "hearing",
+      "hears"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E009",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "Neither John nor his friends _____ present.",
+    "explanation": "nor + พหูพจน์ใกล้ → are",
+    "choices": [
+      "are",
+      "be",
+      "is",
+      "was"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E010",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "The news _____ very surprising.",
+    "explanation": "news เป็นเอกพจน์",
+    "choices": [
+      "are",
+      "is",
+      "be",
+      "were"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E011",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "Choose the present subjunctive form: She suggested that he _____ earlier.",
+    "explanation": "Present subjunctive ใช้รูปกริยาพื้นฐานไม่เติม s หลัง that: she suggested that he come earlier",
+    "choices": [
+      "comes",
+      "came",
+      "come",
+      "coming"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E012",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "By this time tomorrow, we _____ the work.",
+    "explanation": "will have finished เป็น Future Perfect เน้นว่างานเสร็จแล้วเมื่อถึงเวลาที่ระบุในอนาคต ตัวเลือกอื่นในฉบับนี้ไม่ถูกโครงสร้างหรือเวลา",
+    "choices": [
+      "will finishing",
+      "finish",
+      "finished",
+      "will have finished"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E013",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "I wish I _____ taller.",
+    "explanation": "wish + were",
+    "choices": [
+      "been",
+      "were",
+      "am",
+      "will be"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E014",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "The book _____ on the table is mine.",
+    "explanation": "present participle ขยาย",
+    "choices": [
+      "lay",
+      "lying",
+      "lain",
+      "lies"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E015",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "He is used to _____ up early.",
+    "explanation": "be used to + V-ing",
+    "choices": [
+      "getting",
+      "got",
+      "gets",
+      "get"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E016",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "Not only _____ late yesterday, but he also forgot the documents.",
+    "explanation": "Not only นำประโยคต้องกลับตำแหน่งกริยาช่วยก่อนประธาน และ yesterday กำหนดอดีต จึงใช้ was he",
+    "choices": [
+      "he is",
+      "is he",
+      "he was",
+      "was he"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E017",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "She speaks English _____ than her brother.",
+    "explanation": "adverb เปรียบเทียบ",
+    "choices": [
+      "more fluently",
+      "more fluent",
+      "fluent",
+      "fluently"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E018",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "There _____ a lot of people at the party.",
+    "explanation": "a lot of people = พหูพจน์",
+    "choices": [
+      "was",
+      "were",
+      "be",
+      "is"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E019",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "I would rather you _____ me the truth.",
+    "explanation": "would rather + ประธาน + past simple ใช้บอกความต้องการในสถานการณ์ปัจจุบันหรืออนาคต จึงเลือก told",
+    "choices": [
+      "tells",
+      "told",
+      "to tell",
+      "telling"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E020",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "The committee _____ made its decision.",
+    "explanation": "ในประโยคนี้ has made เป็นโครงสร้าง Present Perfect เอกพจน์ และ its ชี้การมองคณะกรรมการเป็นหน่วยเดียว",
+    "choices": [
+      "having",
+      "is",
+      "has",
+      "are"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E021",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "She asked me where _____.",
+    "explanation": "คำถามทางอ้อมเรียงประธานก่อนกริยา: where I lived; ไม่ใช้ did I live ภายในอนุประโยคนี้",
+    "choices": [
+      "I lived",
+      "do I live",
+      "did I live",
+      "I living"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E022",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "Despite _____ tired, he continued working.",
+    "explanation": "Despite + V-ing / noun",
+    "choices": [
+      "be",
+      "is",
+      "been",
+      "being"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E023",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "It is high time we _____ home.",
+    "explanation": "It is high time + ประธาน + past simple ใช้บอกว่าถึงเวลาควรทำแล้ว จึงเลือก went",
+    "choices": [
+      "gone",
+      "goes",
+      "going",
+      "went"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E024",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "The more you practice, _____ you become.",
+    "explanation": "the more ... the better",
+    "choices": [
+      "the better",
+      "best",
+      "better",
+      "the best"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E025",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "He denied _____ the money.",
+    "explanation": "deny + V-ing",
+    "choices": [
+      "steal",
+      "stole",
+      "to steal",
+      "stealing"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E026",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "The government plans to _____ new policies to reduce pollution.",
+    "explanation": "implement policies หมายถึงนำนโยบายไปปฏิบัติหรือบังคับใช้",
+    "choices": [
+      "impress",
+      "imply",
+      "implement",
+      "import"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E027",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "The word “sufficient” is closest in meaning to _____.",
+    "explanation": "sufficient = enough",
+    "choices": [
+      "many",
+      "little",
+      "enough",
+      "extra"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E028",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "At present the rate of growth is satisfactory, but _____ this will not be the case.",
+    "explanation": "eventually = ในที่สุด",
+    "choices": [
+      "enthusiastically",
+      "preferably",
+      "eventually",
+      "considerably"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E029",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "The study covers relevant material but does not tackle the real issues _____ enough.",
+    "explanation": "adequately = อย่างเพียงพอ",
+    "choices": [
+      "outrageously",
+      "disturbingly",
+      "adequately",
+      "vaguely"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E030",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "The new field worker will be working in close _____ with several others.",
+    "explanation": "collaboration = ความร่วมมือ",
+    "choices": [
+      "discretion",
+      "productivity",
+      "uniformity",
+      "collaboration"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E031",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "Many pictures from space are presently on _____ in the public library.",
+    "explanation": "on display = จัดแสดง",
+    "choices": [
+      "account",
+      "duty",
+      "reinforcement",
+      "display"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E032",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "I am not _____ that the proposal will lead to an improvement.",
+    "explanation": "convinced = มั่นใจ",
+    "choices": [
+      "refrained",
+      "intrusive",
+      "deterred",
+      "convinced"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E033",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "An _____ person is someone who asks many questions because they want to learn.",
+    "explanation": "inquisitive หมายถึงอยากรู้อยากเห็นหรือชอบซักถามเพื่อเรียนรู้ ส่วนคำอื่นไม่ตรงความหมายที่กำหนด",
+    "choices": [
+      "inquisitive",
+      "inactive",
+      "indifferent",
+      "illiterate"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E034",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "Please _____ the form and submit it by Friday.",
+    "explanation": "fill in the form หมายถึงกรอกแบบฟอร์ม โดย fill out ก็ใช้ได้ แต่ไม่ได้อยู่ในตัวเลือกฉบับแก้นี้",
+    "choices": [
+      "fill on",
+      "fill at",
+      "fill up",
+      "fill in"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E035",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "The opposite of “ancient” is _____.",
+    "explanation": "modern",
+    "choices": [
+      "historic",
+      "modern",
+      "old",
+      "traditional"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E036",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "She has a wide _____ of experience in teaching.",
+    "explanation": "a wide range of",
+    "choices": [
+      "amount",
+      "number",
+      "range",
+      "deal"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E037",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "The company will _____ a new product next month.",
+    "explanation": "launch = เปิดตัว",
+    "choices": [
+      "launch",
+      "lunch",
+      "latch",
+      "lurch"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E038",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "His speech had a strong _____ on the audience.",
+    "explanation": "effect = ผลกระทบ (noun)",
+    "choices": [
+      "effort",
+      "affect",
+      "afford",
+      "effect"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E039",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "The meeting was _____ until next week.",
+    "explanation": "postponed = เลื่อนออกไป",
+    "choices": [
+      "postponed",
+      "proposed",
+      "pretended",
+      "preponed"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E040",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "She is _____ of spiders.",
+    "explanation": "be afraid of หมายถึงกลัวสิ่งนั้น เช่น She is afraid of spiders.",
+    "choices": [
+      "fear",
+      "frighten",
+      "afraid",
+      "frightening"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E041",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "The word “benevolent” means _____.",
+    "explanation": "benevolent = ใจดี",
+    "choices": [
+      "angry",
+      "kind",
+      "selfish",
+      "cruel"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E042",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "Please _____ me to introduce myself.",
+    "explanation": "Please allow me to introduce myself. ใช้ allow + กรรม + to-infinitive",
+    "choices": [
+      "let",
+      "allow",
+      "allowed",
+      "permission"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E043",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "The _____ of the story is that honesty is the best policy.",
+    "explanation": "moral = ข้อคิด",
+    "choices": [
+      "morale",
+      "mural",
+      "moral",
+      "mortal"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E044",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "He gave a _____ explanation of the problem.",
+    "explanation": "detailed = ละเอียด",
+    "choices": [
+      "details",
+      "detailing",
+      "detail",
+      "detailed"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E045",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "The opposite of “expand” is _____.",
+    "explanation": "contract = หดตัว",
+    "choices": [
+      "contract",
+      "increase",
+      "grow",
+      "extend"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E046",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "She _____ her success to hard work.",
+    "explanation": "attribute something to something หมายถึงมองว่าสิ่งหนึ่งเกิดจากอีกสิ่งหนึ่ง ในที่นี้เธอมองว่าความสำเร็จเกิดจากการทำงานหนัก",
+    "choices": [
+      "attributes",
+      "retributes",
+      "contributes",
+      "distributes"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E047",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "The word “obsolete” means _____.",
+    "explanation": "obsolete = ล้าสมัย",
+    "choices": [
+      "useful",
+      "modern",
+      "out of date",
+      "new"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E048",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "He is _____ in three languages.",
+    "explanation": "fluent in",
+    "choices": [
+      "flowing",
+      "fluent",
+      "flush",
+      "fluid"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E049",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "The _____ for the job is a bachelor’s degree.",
+    "explanation": "requirement = คุณสมบัติที่ต้องการ",
+    "choices": [
+      "required",
+      "requiring",
+      "requirement",
+      "require"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E050",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Vocabulary",
+    "question": "Please keep me _____ of any changes.",
+    "explanation": "keep informed",
+    "choices": [
+      "informed",
+      "information",
+      "inform",
+      "informing"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E051",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: How are you today? B: _____",
+    "explanation": "ทักทายมาตรฐาน",
+    "choices": [
+      "It is a book.",
+      "I go to school.",
+      "Yes, I am.",
+      "I’m fine, thank you."
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E052",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: Would you like some coffee? B: _____",
+    "explanation": "ตอบรับอย่างสุภาพ",
+    "choices": [
+      "No, I am.",
+      "Yes, I like.",
+      "Yes, please.",
+      "I am coffee."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E053",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: What does your father do? B: _____",
+    "explanation": "What does your father do? ถามอาชีพ คำตอบที่สมบูรณ์และตรงคำถามในตัวเลือกนี้คือ He is a teacher.",
+    "choices": [
+      "He teaching yesterday.",
+      "He is a teacher.",
+      "He is teaching.",
+      "He do teacher."
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E054",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: Can you help me? B: _____",
+    "explanation": "Of course. เป็นการตอบรับคำขอความช่วยเหลืออย่างเป็นธรรมชาติ ตัวเลือกอื่นผิดโครงสร้างภาษา",
+    "choices": [
+      "Of course.",
+      "No, I doesn't.",
+      "I am help.",
+      "I helping."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E055",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: I’m sorry I’m late. B: _____",
+    "explanation": "ตอบรับคำขอโทษ",
+    "choices": [
+      "No.",
+      "That’s all right.",
+      "Why late?",
+      "You are late."
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E056",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "Each of the applicants _____ an identification card.",
+    "explanation": "Each เป็นประธานเอกพจน์ ใช้ needs",
+    "choices": [
+      "needs",
+      "need",
+      "are need",
+      "needing"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E057",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "There is only _____ water left in the bottle.",
+    "explanation": "water นับไม่ได้ และ a little ใช้บอกปริมาณเล็กน้อย",
+    "choices": [
+      "several",
+      "many",
+      "a little",
+      "a few"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E058",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "The woman _____ works at the front desk is my aunt.",
+    "explanation": "who เป็นประธานของอนุประโยคที่ขยายบุคคล",
+    "choices": [
+      "who",
+      "which",
+      "whose",
+      "where"
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E059",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "Please turn off the lights before _____ the office.",
+    "explanation": "หลังบุพบท before ในโครงสร้างนี้ใช้กริยาเติม ing",
+    "choices": [
+      "left",
+      "leaves",
+      "leave",
+      "leaving"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E060",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "This report must _____ by the manager.",
+    "explanation": "must be + past participle เป็น passive หลัง modal",
+    "choices": [
+      "signing",
+      "sign",
+      "be signed",
+      "signed"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E061",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "The box is too heavy for me _____ alone.",
+    "explanation": "too + adjective + for someone + to-infinitive",
+    "choices": [
+      "carry",
+      "carried",
+      "carrying",
+      "to carry"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E062",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "_____ he was tired, he completed the task.",
+    "explanation": "Although ตามด้วยประโยค he was tired ส่วนอีกสามตัวเลือกตามด้วยกลุ่มนาม",
+    "choices": [
+      "Because of",
+      "Despite",
+      "Although",
+      "In spite of"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E063",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "You have finished the form, _____?",
+    "explanation": "ประโยคหลักใช้ have finished จึงใช้ question tag haven’t you",
+    "choices": [
+      "didn’t you",
+      "don’t you",
+      "aren’t you",
+      "haven’t you"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E064",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "Neither of these two answers is _____ than the other; both are equally clear.",
+    "explanation": "than ใช้กับ comparative และคำที่ต้องการเป็นคุณศัพท์ clearer",
+    "choices": [
+      "clear",
+      "clearly",
+      "clearest",
+      "clearer"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E065",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "We have not received _____ information about the venue.",
+    "explanation": "information นับไม่ได้ ประโยคปฏิเสธใช้ any ได้",
+    "choices": [
+      "a",
+      "any",
+      "many",
+      "an"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E066",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "The documents are _____ the blue folder on your desk.",
+    "explanation": "inside ระบุตำแหน่งภายในแฟ้ม ส่วนคำอื่นไม่บอกตำแหน่งนี้",
+    "choices": [
+      "because",
+      "inside",
+      "until",
+      "during"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E067",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "I will call you as soon as the meeting _____.",
+    "explanation": "อนุประโยคเวลาที่กล่าวถึงอนาคตใช้ Present Simple; meeting เอกพจน์ใช้ ends",
+    "choices": [
+      "will ending",
+      "end",
+      "ends",
+      "to end"
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E068",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "The chairs _____ in the hall yesterday are now in storage.",
+    "explanation": "placed เป็น past participle ขยาย chairs หมายถึงเก้าอี้ที่ถูกจัดวาง",
+    "choices": [
+      "placing",
+      "places",
+      "place",
+      "placed"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E069",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "She is responsible _____ checking the inventory.",
+    "explanation": "responsible for เป็นสำนวนที่ใช้กับหน้าที่รับผิดชอบ",
+    "choices": [
+      "of",
+      "at",
+      "with",
+      "for"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E070",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Grammar",
+    "question": "He avoided _____ the same mistake again.",
+    "explanation": "avoid ตามด้วยกริยา ing",
+    "choices": [
+      "to make",
+      "making",
+      "make",
+      "made"
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E071",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: May I speak to Ms. Brown? B: _____ She is in a meeting.",
+    "explanation": "แจ้งอย่างสุภาพว่าผู้รับสายไม่สะดวกในขณะนี้",
+    "choices": [
+      "Yes, I was speak.",
+      "Meeting is brown.",
+      "She speaks yesterday.",
+      "I’m afraid she is unavailable right now."
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E072",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: Could you tell me how to get to the station? B: _____",
+    "explanation": "คำถามขอเส้นทาง จึงตอบทิศทางไปสถานี",
+    "choices": [
+      "I am a train.",
+      "It closes last night.",
+      "Go straight and turn left at the traffic lights.",
+      "You are welcome yesterday."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E073",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: Would you mind closing the door? B: _____",
+    "explanation": "Not at all เป็นการตอบรับคำขออย่างสุภาพ พร้อมบอกว่าจะทำให้",
+    "choices": [
+      "I close yesterday now.",
+      "Not at all. I’ll close it now.",
+      "The door is blue because.",
+      "Yes, it is a chair."
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E074",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: I passed the examination! B: _____",
+    "explanation": "ใช้แสดงความยินดีกับความสำเร็จ",
+    "choices": [
+      "The examination passed me yesterday tomorrow.",
+      "Congratulations!",
+      "Never speak exams.",
+      "My condolences."
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E075",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: I’m afraid I sent the wrong file. B: _____",
+    "explanation": "ตอบปัญหาโดยขอให้ส่งไฟล์ที่ถูกต้อง",
+    "choices": [
+      "Please send the correct one when you can.",
+      "You file is run.",
+      "I am not a computer yesterday.",
+      "The file sends you."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E076",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: Is this seat taken? B: _____ You can sit here.",
+    "explanation": "เมื่อเชิญให้นั่งได้ คำตอบต้องสื่อว่าที่นั่งยังว่าง",
+    "choices": [
+      "It took me tomorrow.",
+      "Yes, it is occupied.",
+      "No, I am a seat.",
+      "No, it isn’t."
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E077",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: How often do you exercise? B: _____",
+    "explanation": "How often ถามความถี่ ไม่ใช่สถานที่ ระยะทาง หรือเหตุผล",
+    "choices": [
+      "Because I bought shoes.",
+      "At the gym.",
+      "For three kilometers.",
+      "Three times a week."
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E078",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: Could we move the appointment to Friday? B: _____",
+    "explanation": "ตอบรับการเปลี่ยนวันนัดพร้อมยืนยันว่าวันศุกร์สะดวก",
+    "choices": [
+      "You Friday yesterday.",
+      "The appointment is a pencil.",
+      "Yes, Friday works for me.",
+      "I moved a chair."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E079",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: What size would you like? B: _____",
+    "explanation": "ถามขนาด จึงตอบ medium",
+    "choices": [
+      "Twice a month.",
+      "Near the bank.",
+      "A medium, please.",
+      "Because it rained."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E080",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Conversation",
+    "question": "A: I don’t understand this instruction. B: _____",
+    "explanation": "เสนออธิบายใหม่เพื่อตอบปัญหาความไม่เข้าใจ",
+    "choices": [
+      "Let me explain it another way.",
+      "It understand me yesterday.",
+      "No, the table is round.",
+      "I am instruction."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E081",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: The Green Street Library will close its main entrance from 3 to 7 June for repairs. During this period, visitors should use the side entrance on Park Road. Opening hours will remain 9 a.m. to 6 p.m. Books may still be returned through the outdoor return box at any time.\nQuestion: Why will the main entrance be closed?",
+    "explanation": "ประกาศระบุ for repairs",
+    "choices": [
+      "There are no books left.",
+      "The library is moving.",
+      "It needs repairs.",
+      "Opening hours have been cancelled."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E082",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: The Green Street Library will close its main entrance from 3 to 7 June for repairs. During this period, visitors should use the side entrance on Park Road. Opening hours will remain 9 a.m. to 6 p.m. Books may still be returned through the outdoor return box at any time.\nQuestion: Which entrance should visitors use during the closure?",
+    "explanation": "ระบุ side entrance on Park Road",
+    "choices": [
+      "The entrance on Park Road.",
+      "The closed main entrance.",
+      "An entrance on River Road.",
+      "No entrance is available."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E083",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: The Green Street Library will close its main entrance from 3 to 7 June for repairs. During this period, visitors should use the side entrance on Park Road. Opening hours will remain 9 a.m. to 6 p.m. Books may still be returned through the outdoor return box at any time.\nQuestion: What will remain unchanged?",
+    "explanation": "Opening hours will remain 9 a.m. to 6 p.m. ชี้ว่ายังใช้เวลาเดิม",
+    "choices": [
+      "The main entrance.",
+      "The location of Park Road.",
+      "The repair period.",
+      "The opening hours."
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E084",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: The Green Street Library will close its main entrance from 3 to 7 June for repairs. During this period, visitors should use the side entrance on Park Road. Opening hours will remain 9 a.m. to 6 p.m. Books may still be returned through the outdoor return box at any time.\nQuestion: How can a visitor return a book after 6 p.m.?",
+    "explanation": "return box ใช้คืนหนังสือได้ at any time",
+    "choices": [
+      "Use the outdoor return box.",
+      "Enter through the closed main entrance.",
+      "Wait until the library moves.",
+      "Give it to any person on the street."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E085",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: The Green Street Library will close its main entrance from 3 to 7 June for repairs. During this period, visitors should use the side entrance on Park Road. Opening hours will remain 9 a.m. to 6 p.m. Books may still be returned through the outdoor return box at any time.\nQuestion: What is the main purpose of the notice?",
+    "explanation": "เนื้อหามุ่งแจ้งการเข้าห้องสมุดระหว่างซ่อม",
+    "choices": [
+      "To advertise a book sale.",
+      "To recruit construction workers.",
+      "To explain access arrangements during repairs.",
+      "To announce a new library branch."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E086",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: Mina’s team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route.\nQuestion: What was one benefit of the new route?",
+    "explanation": "เวลาเฉลี่ยลดจาก 50 เป็น 40 นาที",
+    "choices": [
+      "It used no fuel.",
+      "It reduced average travel time.",
+      "It eliminated all delivery costs.",
+      "It shortened every trip to 3 minutes."
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E087",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: Mina’s team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route.\nQuestion: What disadvantage is mentioned?",
+    "explanation": "ระยะทางเพิ่ม 3 กิโลเมตร",
+    "choices": [
+      "The team stopped delivering.",
+      "The distance increased.",
+      "All vehicles broke down.",
+      "Travel time increased."
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E088",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: Mina’s team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route.\nQuestion: What will the team examine next?",
+    "explanation": "ระบุจะเปรียบเทียบ fuel costs ก่อนเลือกถาวร",
+    "choices": [
+      "Fuel costs.",
+      "Library membership.",
+      "The color of the packages only.",
+      "Employee shoe sizes."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E089",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: Mina’s team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route.\nQuestion: Which conclusion is supported by the passage?",
+    "explanation": "ยังต้องเปรียบเทียบต้นทุนก่อนตัดสินใจ",
+    "choices": [
+      "The trial lasted one year.",
+      "The route has not yet been chosen permanently.",
+      "The new route is permanently selected.",
+      "Fuel costs are known to be zero."
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E090",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: Mina’s team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route.\nQuestion: In the passage, “permanent” is closest in meaning to _____.",
+    "explanation": "permanent ตรงข้ามกับการทดลองชั่วคราว",
+    "choices": [
+      "not yet tested at all",
+      "moving every minute",
+      "temporary for a day",
+      "intended to continue for a long time"
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E091",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: To join the Saturday workshop, participants must register online by Thursday and bring a laptop. The workshop is free, but lunch is not provided. People who need to borrow a laptop should contact the organizer before registering because only five loan laptops are available.\nQuestion: What is the registration deadline?",
+    "explanation": "ต้อง register online by Thursday",
+    "choices": [
+      "The following Monday.",
+      "Saturday evening.",
+      "Sunday.",
+      "Thursday."
+    ],
+    "answerIndex": 3
+  },
+  {
+    "id": "E092",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: To join the Saturday workshop, participants must register online by Thursday and bring a laptop. The workshop is free, but lunch is not provided. People who need to borrow a laptop should contact the organizer before registering because only five loan laptops are available.\nQuestion: Which item should participants bring?",
+    "explanation": "ประกาศระบุ bring a laptop",
+    "choices": [
+      "A printer.",
+      "A library return box.",
+      "A laptop.",
+      "A delivery vehicle."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E093",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: To join the Saturday workshop, participants must register online by Thursday and bring a laptop. The workshop is free, but lunch is not provided. People who need to borrow a laptop should contact the organizer before registering because only five loan laptops are available.\nQuestion: What is NOT provided according to the notice?",
+    "explanation": "ระบุ lunch is not provided",
+    "choices": [
+      "Lunch.",
+      "The workshop itself.",
+      "A contact person.",
+      "Online registration."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E094",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: To join the Saturday workshop, participants must register online by Thursday and bring a laptop. The workshop is free, but lunch is not provided. People who need to borrow a laptop should contact the organizer before registering because only five loan laptops are available.\nQuestion: Why should someone needing a loan laptop contact the organizer first?",
+    "explanation": "มีเครื่องยืมเพียงห้าเครื่อง จึงต้องสอบถามก่อนสมัคร",
+    "choices": [
+      "Registration is never required.",
+      "The workshop charges for every laptop permanently.",
+      "Only a limited number are available.",
+      "All participants must buy a laptop there."
+    ],
+    "answerIndex": 2
+  },
+  {
+    "id": "E095",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: To join the Saturday workshop, participants must register online by Thursday and bring a laptop. The workshop is free, but lunch is not provided. People who need to borrow a laptop should contact the organizer before registering because only five loan laptops are available.\nQuestion: Who is the intended audience of the notice?",
+    "explanation": "ประกาศให้เงื่อนไขแก่ผู้ที่จะร่วมเวิร์กช็อป",
+    "choices": [
+      "People planning to attend the workshop.",
+      "Only road repair workers.",
+      "Book publishers seeking contracts.",
+      "Airline pilots on duty."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E096",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: A café replaced printed menus with a digital version accessible by a QR code. It kept several printed copies for customers who could not use the code. The owner said the change made price updates easier while allowing all customers to see the menu.\nQuestion: Why did the café keep printed menus?",
+    "explanation": "ฉบับพิมพ์เก็บไว้รองรับลูกค้าที่ใช้รหัสไม่ได้",
+    "choices": [
+      "To help customers unable to use the QR code.",
+      "To stop all digital orders.",
+      "To prevent anyone seeing prices.",
+      "To give them only to staff."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E097",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: A café replaced printed menus with a digital version accessible by a QR code. It kept several printed copies for customers who could not use the code. The owner said the change made price updates easier while allowing all customers to see the menu.\nQuestion: What benefit did the owner mention?",
+    "explanation": "owner กล่าวถึง price updates easier",
+    "choices": [
+      "Prices could be updated more easily.",
+      "Food became free.",
+      "The café no longer needed a menu.",
+      "Every customer needed a new phone."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E098",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: A café replaced printed menus with a digital version accessible by a QR code. It kept several printed copies for customers who could not use the code. The owner said the change made price updates easier while allowing all customers to see the menu.\nQuestion: What does “the change” refer to?",
+    "explanation": "สรรพนามอ้างถึงการปรับรูปแบบเมนูที่อธิบายก่อนหน้า",
+    "choices": [
+      "Introducing a digital menu while retaining some printed copies.",
+      "Hiring only online customers.",
+      "Replacing all food with drinks.",
+      "Moving the café to another city."
+    ],
+    "answerIndex": 0
+  },
+  {
+    "id": "E099",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: A café replaced printed menus with a digital version accessible by a QR code. It kept several printed copies for customers who could not use the code. The owner said the change made price updates easier while allowing all customers to see the menu.\nQuestion: Which statement is consistent with the passage?",
+    "explanation": "มีทั้งเมนูดิจิทัลและฉบับพิมพ์สำหรับผู้ที่ต้องใช้",
+    "choices": [
+      "Printed menus are unavailable.",
+      "Customers have more than one way to view the menu.",
+      "All prices were reduced to zero.",
+      "Customers must use the QR code without exception."
+    ],
+    "answerIndex": 1
+  },
+  {
+    "id": "E100",
+    "category": "ภาษาอังกฤษ",
+    "subtopic": "Reading",
+    "question": "Read the passage: A café replaced printed menus with a digital version accessible by a QR code. It kept several printed copies for customers who could not use the code. The owner said the change made price updates easier while allowing all customers to see the menu.\nQuestion: Which title best describes the passage?",
+    "explanation": "ชื่อครอบคลุมการใช้เมนูสองรูปแบบและคำนึงถึงลูกค้าต่างกลุ่ม",
+    "choices": [
+      "A Flexible Approach to Café Menus",
+      "The End of All Printed Materials Everywhere",
+      "Why Customers Must Buy Smartphones",
+      "A Café with No Prices"
+    ],
+    "answerIndex": 0
+  }
+]
