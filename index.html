@@ -351,25 +351,11 @@
     .stats-preview-card h3 {
       font-size: .95rem;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 6px;
       color: #5B21B6;
-    }
-    .stats-vector-banner {
-      width: 100%;
-      margin-bottom: 12px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, .76);
-      border: 1px solid #DDD6FE;
-      padding: 6px 8px;
-      overflow: hidden;
-    }
-    .stats-vector-banner svg {
-      display: block;
-      width: 100%;
-      height: auto;
     }
     .stats-preview-top {
       display: flex;
@@ -418,17 +404,31 @@
     .metric-row .val-strong { color: #059669; font-weight: 700; }
     .metric-row .val-weak { color: #D97706; font-weight: 700; }
     .stats-insight {
-      background: rgba(255, 255, 255, .82);
+      background: rgba(255, 255, 255, .86);
       border: 1px solid #DDD6FE;
       border-left: 4px solid #A855F7;
       color: #4C1D95;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 10px;
       font-size: .8rem;
       margin-bottom: 10px;
       line-height: 1.45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
+    .stats-insight-text { min-width: 0; flex: 1 1 auto; }
     .stats-insight b { display: block; margin-bottom: 2px; color: #6D28D9; }
+    .stats-insight-art {
+      flex: 0 0 auto;
+      width: clamp(128px, 44%, 205px);
+    }
+    .stats-insight-art svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
     .stats-preview-note {
       font-size: .75rem;
       color: #6B21A8;
@@ -1869,39 +1869,6 @@
 
         <div class="stats-preview-card" id="stats-preview-card">
           <h3>📊 สถิติและแนวทางพัฒนาตนเอง</h3>
-          <div class="stats-vector-banner" aria-hidden="true">
-            <svg viewBox="0 0 320 78" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="statsUpGrad" x1="20" y1="68" x2="290" y2="10" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#C084FC"/>
-                  <stop offset="100%" stop-color="#7C3AED"/>
-                </linearGradient>
-                <linearGradient id="statsPillGrad" x1="200" y1="10" x2="306" y2="38" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#8B5CF6"/>
-                  <stop offset="100%" stop-color="#A855F7"/>
-                </linearGradient>
-              </defs>
-              <circle cx="54" cy="42" r="30" fill="#EDE9FE"/>
-              <circle cx="255" cy="40" r="34" fill="#F3E8FF"/>
-              <rect x="20" y="54" width="16" height="16" rx="4" fill="#DDD6FE"/>
-              <rect x="42" y="43" width="16" height="27" rx="4" fill="#C4B5FD"/>
-              <rect x="64" y="31" width="16" height="39" rx="4" fill="#A78BFA"/>
-              <path d="M18 62 C55 58, 86 44, 126 17" stroke="url(#statsUpGrad)" stroke-width="4" stroke-linecap="round"/>
-              <path d="M115 15 L129 14 L126 28" stroke="#7C3AED" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="101" cy="24" r="6.5" fill="#6D28D9"/>
-              <path d="M92 43 C93 34, 97 32, 102 32 C107 32, 110 35, 114 29 L119 23" stroke="#6D28D9" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M98 35 L90 42" stroke="#7C3AED" stroke-width="4" stroke-linecap="round"/>
-              <path d="M100 43 L94 58 M104 43 L111 55 L117 55" stroke="#5B21B6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M148 58 L148 22 M141 29 L148 21 L155 29" stroke="#8B5CF6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="166" y="42" width="106" height="26" rx="13" fill="#EDE9FE" stroke="#C084FC" stroke-width="1.5"/>
-              <path d="M179 59 L179 49 M175.5 52.5 L179 48.5 L182.5 52.5" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="190" y="59.5" fill="#5B21B6" font-family="Sarabun, system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="0.2">Up Skill</text>
-              <rect x="196" y="10" width="114" height="27" rx="13.5" fill="url(#statsPillGrad)"/>
-              <path d="M210 28 L210 17 M206.5 20.5 L210 16.5 L213.5 20.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="221" y="28" fill="#FFFFFF" font-family="Sarabun, system-ui, sans-serif" font-size="13.5" font-weight="800" letter-spacing="0.3">LevelUp</text>
-              <path d="M296 17 L297.6 20.5 L301 22 L297.6 23.5 L296 27 L294.4 23.5 L291 22 L294.4 20.5 Z" fill="#FDE68A"/>
-            </svg>
-          </div>
           <div class="stats-preview-top">
             <div class="stats-ring"><span>72%</span></div>
             <div class="stats-preview-metrics">
@@ -1916,9 +1883,43 @@
             </div>
           </div>
           <div class="stats-insight">
-            <b>แนวทางพัฒนาสัปดาห์นี้</b>
-            • โฟกัส: กฎหมาย<br>
-            • เป้าหมาย: ทำอย่างน้อย 30 ข้อ
+            <div class="stats-insight-text">
+              <b>แนวทางพัฒนาสัปดาห์นี้</b>
+              • โฟกัส: กฎหมาย<br>
+              • เป้าหมาย: ทำอย่างน้อย 30 ข้อ
+            </div>
+            <div class="stats-insight-art" aria-hidden="true">
+              <svg viewBox="0 0 215 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="statsUpGrad" x1="6" y1="54" x2="88" y2="8" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#C084FC"/>
+                    <stop offset="100%" stop-color="#7C3AED"/>
+                  </linearGradient>
+                  <linearGradient id="statsPillGrad" x1="114" y1="5" x2="210" y2="28" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#8B5CF6"/>
+                    <stop offset="100%" stop-color="#A855F7"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="34" cy="34" r="24" fill="#F3E8FF"/>
+                <rect x="8" y="42" width="11" height="14" rx="3" fill="#DDD6FE"/>
+                <rect x="23" y="33" width="11" height="23" rx="3" fill="#C4B5FD"/>
+                <rect x="38" y="23" width="11" height="33" rx="3" fill="#A78BFA"/>
+                <path d="M6 50 C32 47, 54 35, 79 11" stroke="url(#statsUpGrad)" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M70 10 L81 9 L79 20" stroke="#7C3AED" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="63" cy="18" r="5" fill="#6D28D9"/>
+                <path d="M56 33 C57 26, 60 24, 64 24 C68 24, 70 27, 74 21 L78 16" stroke="#6D28D9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M61 27 L54 33" stroke="#7C3AED" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M62 33 L57 46 M66 33 L71 43 L76 43" stroke="#5B21B6" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M96 49 L96 15 M90.5 21 L96 14 L101.5 21" stroke="#8B5CF6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="111" y="33" width="90" height="23" rx="11.5" fill="#EDE9FE" stroke="#C084FC" stroke-width="1.3"/>
+                <path d="M122 48.5 L122 40 M119 43 L122 39.5 L125 43" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="131" y="49" fill="#5B21B6" font-family="Sarabun, system-ui, sans-serif" font-size="11.5" font-weight="800">Up Skill</text>
+                <rect x="118" y="5" width="94" height="23" rx="11.5" fill="url(#statsPillGrad)"/>
+                <path d="M129 21 L129 12 M126 15 L129 11.5 L132 15" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="138" y="21" fill="#FFFFFF" font-family="Sarabun, system-ui, sans-serif" font-size="11.5" font-weight="800">LevelUp</text>
+                <path d="M201 11.5 L202.3 14.3 L205 15.5 L202.3 16.7 L201 19.5 L199.7 16.7 L197 15.5 L199.7 14.3 Z" fill="#FDE68A"/>
+              </svg>
+            </div>
           </div>
           <p class="stats-preview-note" id="stats-preview-note">นี่คือตัวอย่างสถิติ · ล็อกอินเพื่อดูข้อมูลจริงของคุณ</p>
           <button class="stats-preview-btn" id="stats-preview-btn" onclick="handleStatsPreviewClick()">ล็อกอินเพื่อดูสถิติของฉัน</button>
