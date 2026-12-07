@@ -1816,7 +1816,7 @@
         <div class="solutions-card" onclick="showSolutions()">
           <h2>🎬 เฉลยตัวอย่างข้อสอบ (คณิต + ภาษาไทย)</h2>
           <p>แบ่งเป็น Ep. · ดูคลิป Short เฉลยทีละชุด</p>
-          <span class="tag" id="solutions-card-tag">คณิต Ep.1–20 ครบ · ไทย Ep.1–3 ใหม่!</span>
+          <span class="tag" id="solutions-card-tag">คณิต Ep.1–20 ครบ · ไทย Ep.1–9 ใหม่!</span>
         </div>
 
         <div class="stats-preview-card" id="stats-preview-card">
@@ -2814,7 +2814,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
           7: { title: "เรียงประโยคและคำเชื่อม", videoId: "yfZdOztdSm0" },
           8: { title: "หลักการเรียงประโยค ก.พ.", videoId: "9bsInGXkcak" },
           // 06/12/2569: เพิ่ม Shorts ภาษาไทย EP.9 (ข้อ 41–45)
-          9: { title: "เรียงข้อความให้เชื่อมโยง ชุดที่ 1", videoId: "79RUWrNQIFE" }
+          9: { title: "เรียงข้อความให้เชื่อมโยง ชุดที่ 1", videoId: "79RUWrNQIFE", isLong: true }
         }[epNum];
         if (published) {
           return {
@@ -2900,7 +2900,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       if (ep.ready && ep.videoId) {
         playerHtml = `
           <div class="ep-embed" id="ep-embed-box" role="button" tabindex="0" aria-label="กดเพื่อเล่นคลิป" title="กดเพื่อเล่นคลิป">
-            <img class="ep-poster" src="https://i.ytimg.com/vi/${ep.videoId}/oar2.jpg" onerror="this.src='https://i.ytimg.com/vi/${ep.videoId}/frame0.jpg'" alt="" />
+            <img class="ep-poster" src="https://i.ytimg.com/vi/${ep.videoId}/${ep.isLong ? "hqdefault.jpg" : "oar2.jpg"}" onerror="this.src='https://i.ytimg.com/vi/${ep.videoId}/frame0.jpg'" alt="" />
             <div class="ep-play-btn">
               <svg viewBox="0 0 68 48" width="60" height="42">
                 <path d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#FF0000"></path>
@@ -2909,7 +2909,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
             </div>
           </div>
           <div class="ep-actions">
-            <a class="btn-yt" href="https://www.youtube.com/shorts/${ep.videoId}" target="_blank" rel="noopener">ดูบน YouTube Shorts</a>
+            <a class="btn-yt" href="${ep.isLong ? `https://www.youtube.com/watch?v=${ep.videoId}` : `https://www.youtube.com/shorts/${ep.videoId}`}" target="_blank" rel="noopener">${ep.isLong ? "ดูบน YouTube" : "ดูบน YouTube Shorts"}</a>
             <a class="btn-yt" href="https://www.youtube.com/@ก้าวแรกสู่ก.พ?sub_confirmation=1" target="_blank" rel="noopener" style="background:#FF0000;color:#fff;border-color:#FF0000">▶ กดติดตามช่อง</a>
           </div>`;
       } else {
@@ -3166,7 +3166,7 @@ window.QUESTIONS_DATA = {"คณิตศาสตร์": [{"id": "M001", "cate
       }
       expYt.hidden = !clip;
       if (clip) {
-        expYtLink.href = "https://www.youtube.com/shorts/" + clip.videoId;
+        expYtLink.href = (clip.isLong ? "https://www.youtube.com/watch?v=" : "https://www.youtube.com/shorts/") + clip.videoId;
         expYtLink.textContent = "▶ ดูคลิปเฉลยชุดนี้ (EP." + clip.ep + ")";
       } else {
         expYtLink.removeAttribute("href");
