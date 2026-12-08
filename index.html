@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ข้อสอบ ก.พ. 2570 Mock Test 400 ข้อ ฟรี | ก้าวแรกสู่ ก.พ.</title>
-  <meta name="description" content="ฝึกทำข้อสอบ ก.พ. ภาค ก 2570 ฟรี 400 ข้อ ครบ 4 วิชา พร้อม Mock Test 100 ข้อ จับเวลา 180 นาที คลิปเฉลยภาษาไทยและคณิตศาสตร์ และไทม์ไลน์สมัครสอบ" />
-  <meta name="keywords" content="ข้อสอบ ก.พ. 2570, แนวข้อสอบ ก.พ. ภาค ก, Mock Test ก.พ. ฟรี, ฝึกทำข้อสอบ ก.พ. ออนไลน์, เฉลยคณิตศาสตร์ ก.พ., เฉลยภาษาไทย ก.พ., ปฏิทินสอบ ก.พ. 2570, ไทม์ไลน์สมัครสอบ ก.พ. 2570, สรุปสูตรคณิต ก.พ., ก้าวแรกสู่ ก.พ." />
+  <meta name="description" content="ฝึกทำข้อสอบ ก.พ. ภาค ก 2570 ฟรี 400 ข้อ ครบ 4 วิชา พร้อม Mock Test 100 ข้อ จับเวลา 180 นาที คลิปเฉลยคณิต ไทย อังกฤษ กฎหมาย วิ.ปกครอง และไทม์ไลน์สมัครสอบ" />
+  <meta name="keywords" content="ข้อสอบ ก.พ. 2570, แนวข้อสอบ ก.พ. ภาค ก, Mock Test ก.พ. ฟรี, ฝึกทำข้อสอบ ก.พ. ออนไลน์, เฉลยคณิตศาสตร์ ก.พ., เฉลยภาษาไทย ก.พ., กฎหมาย ก.พ. วิ.ปกครอง 15 30 90 วัน, ปฏิทินสอบ ก.พ. 2570, ไทม์ไลน์สมัครสอบ ก.พ. 2570, สรุปสูตรคณิต ก.พ., ก้าวแรกสู่ ก.พ." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://coolingpowder-debug.github.io/cpd-exam/" />
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
@@ -1585,7 +1585,7 @@
     }
     @media (min-width: 600px) {
       .sol-subj-tabs {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
       }
     }
     .sol-subj-tab {
@@ -1625,6 +1625,11 @@
       color: #B45309;
       box-shadow: 0 2px 8px rgba(15, 23, 42, .08);
     }
+    .sol-subj-tab.active-law {
+      background: #fff;
+      color: #BE185D;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, .08);
+    }
     .ep-chip.active-thai {
       background: linear-gradient(135deg, #059669, #10B981);
       color: #fff;
@@ -1642,6 +1647,12 @@
       color: #fff;
       border-color: transparent;
       box-shadow: 0 2px 10px rgba(217, 119, 6, .35);
+    }
+    .ep-chip.active-law {
+      background: linear-gradient(135deg, #BE185D, #EC4899);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 2px 10px rgba(190, 24, 93, .35);
     }
     .brand-wrap {
       display: flex;
@@ -2123,7 +2134,8 @@
               <button type="button" class="home-short-tab active" id="home-short-tab-0" onclick="selectHomeShort(0)">📅 ปฏิทินสอบ 2570</button>
               <button type="button" class="home-short-tab" id="home-short-tab-1" onclick="selectHomeShort(1)">📋 ไทม์ไลน์สมัคร 4 ขั้นตอน</button>
               <button type="button" class="home-short-tab" id="home-short-tab-2" onclick="selectHomeShort(2)">🔤 อังกฤษ 4 พาร์ท</button>
-              <button type="button" class="home-short-tab" id="home-short-tab-3" onclick="selectHomeShort(3)">⚖️ e-Exam vs กระดาษ <span class="pill-new">ใหม่</span></button>
+              <button type="button" class="home-short-tab" id="home-short-tab-3" onclick="selectHomeShort(3)">⚖️ e-Exam vs กระดาษ</button>
+              <button type="button" class="home-short-tab" id="home-short-tab-4" onclick="selectHomeShort(4)">🏛️ กฎหมาย 15-30-90 วัน <span class="pill-new">ใหม่</span></button>
             </div>
             <div class="home-short-header" onclick="toggleHomeShort()">
               <div class="home-short-thumb">
@@ -2152,9 +2164,9 @@
           </div>
 
           <div class="solutions-card" onclick="showSolutions()">
-            <h2>🎬 คลิปติว &amp; เฉลยข้อสอบ (คณิต + ไทย + อังกฤษ + แผนสอบ)</h2>
-            <p>สรุป Mind Map + เฉลยทีละชุด + สูตรบริหารเวลา</p>
-            <span class="tag" id="solutions-card-tag">คณิต Ep.1–20 ครบ · ไทย Ep.1–9, 12 · อังกฤษ + แผนสอบ</span>
+            <h2>🎬 คลิปติว &amp; เฉลยข้อสอบ (ครบ 4 วิชา + แผนสอบ)</h2>
+            <p>สรุป Mind Map + เฉลยทีละชุด + สูตรกฎหมาย &amp; บริหารเวลา</p>
+            <span class="tag" id="solutions-card-tag">คณิต Ep.1–20 ครบ · ไทย Ep.1–9, 12 · อังกฤษ · กฎหมาย ใหม่! · แผนสอบ</span>
           </div>
         </div>
 
@@ -2714,7 +2726,8 @@ let questionsLoadPromise = null;
       if (mathPart) parts.push(`คณิต ${mathPart}`);
       if (thaiPart) parts.push(`ไทย ${thaiPart}`);
       if (typeof ENG_EPS !== "undefined" && ENG_EPS.some(e => e.ready && e.videoId)) parts.push("อังกฤษ");
-      if (typeof PLAN_EPS !== "undefined" && PLAN_EPS.some(e => e.ready && e.videoId)) parts.push("แผนสอบ ใหม่!");
+      if (typeof LAW_EPS !== "undefined" && LAW_EPS.some(e => e.ready && e.videoId)) parts.push("กฎหมาย ใหม่!");
+      if (typeof PLAN_EPS !== "undefined" && PLAN_EPS.some(e => e.ready && e.videoId)) parts.push("แผนสอบ");
       if (parts.length) tag.textContent = parts.join(" · ");
     }
 
@@ -3364,6 +3377,20 @@ let questionsLoadPromise = null;
       }
     ];
 
+    const LAW_EPS = [
+      {
+        ep: null,
+        customLabel: "⚡ 15-30-90 วัน วิ.ปกครอง",
+        heading: "🏛️ กฎหมาย ก.พ. 2570 · จำแม่นตัวเลข 15-30-90 วัน (วิ.ปกครอง)",
+        range: "30 วิ · สรุปไว",
+        title: "จำแม่นใน 30 วิ! ตัวเลขระยะเวลา 15-30-90 วัน พ.ร.บ.วิ.ปกครอง ที่ออกสอบบ่อย",
+        videoId: "7cW7wuwFurw",
+        views: "",
+        desc: "จำแม่นใน 30 วิ! ตัวเลข 15-30-90 วัน กฎหมาย ก.พ. 2570 (วิ.ปกครอง) | ก้าวแรกสู่ ก.พ.",
+        ready: true
+      }
+    ];
+
     const PLAN_EPS = [
       {
         ep: null,
@@ -3450,11 +3477,12 @@ let questionsLoadPromise = null;
 
     let currentSolSubject = "math";
     let thaiSolFormat = "short";
-    let currentEpIndices = { math: 1, thai: 0, eng: 0, plan: 0 };
+    let currentEpIndices = { math: 1, thai: 0, eng: 0, law: 0, plan: 0 };
 
     function getSolList() {
       if (currentSolSubject === "thai") return THAI_EPS;
       if (currentSolSubject === "eng") return ENG_EPS;
+      if (currentSolSubject === "law") return LAW_EPS;
       if (currentSolSubject === "plan") return PLAN_EPS;
       return MATH_EPS;
     }
@@ -3482,13 +3510,13 @@ let questionsLoadPromise = null;
     }
 
     function selectSolSubject(subj) {
-      if (subj !== "math" && subj !== "thai" && subj !== "eng" && subj !== "plan") return;
+      if (subj !== "math" && subj !== "thai" && subj !== "eng" && subj !== "law" && subj !== "plan") return;
       currentSolSubject = subj;
       renderEpList();
     }
 
     function showSolutions(subj) {
-      if (subj === "math" || subj === "thai" || subj === "eng" || subj === "plan") currentSolSubject = subj;
+      if (subj === "math" || subj === "thai" || subj === "eng" || subj === "law" || subj === "plan") currentSolSubject = subj;
       renderEpList();
       showScreen("solutions");
     }
@@ -3514,8 +3542,10 @@ let questionsLoadPromise = null;
       const thaiShortCount = THAI_EPS.filter(e => e.ready && e.videoId && !isThaiLongEntry(e)).length;
       const thaiLongCount = THAI_EPS.filter(e => e.ready && e.videoId && isThaiLongEntry(e)).length;
       const engReadyCount = ENG_EPS.filter(e => e.ready && e.videoId).length;
+      const lawReadyCount = LAW_EPS.filter(e => e.ready && e.videoId).length;
       const planReadyCount = PLAN_EPS.filter(e => e.ready && e.videoId).length;
       const isEng = currentSolSubject === "eng";
+      const isLaw = currentSolSubject === "law";
       const isPlan = currentSolSubject === "plan";
 
       // subject tabs
@@ -3524,7 +3554,8 @@ let questionsLoadPromise = null;
           <button type="button" class="sol-subj-tab ${currentSolSubject === "math" ? "active-math" : ""}" onclick="selectSolSubject('math')">🔢 คณิต (${mathReadyCount})</button>
           <button type="button" class="sol-subj-tab ${isThai ? "active-thai" : ""}" onclick="selectSolSubject('thai')">📖 ไทย (${thaiReadyCount})</button>
           <button type="button" class="sol-subj-tab ${isEng ? "active-eng" : ""}" onclick="selectSolSubject('eng')">🔤 อังกฤษ (${engReadyCount})</button>
-          <button type="button" class="sol-subj-tab ${isPlan ? "active-plan" : ""}" onclick="selectSolSubject('plan')">🎯 แผนสอบ (${planReadyCount}) <span class="pill-new">ใหม่</span></button>
+          <button type="button" class="sol-subj-tab ${isLaw ? "active-law" : ""}" onclick="selectSolSubject('law')">🏛️ กฎหมาย (${lawReadyCount}) <span class="pill-new">ใหม่</span></button>
+          <button type="button" class="sol-subj-tab ${isPlan ? "active-plan" : ""}" onclick="selectSolSubject('plan')">🎯 แผนสอบ (${planReadyCount})</button>
         </div>
       `;
 
@@ -3540,7 +3571,7 @@ let questionsLoadPromise = null;
         const e = epArr[i];
         const activeCls = isThai
           ? (thaiSolFormat === "long" ? "active-eng" : "active-thai")
-          : (isEng ? "active-eng" : (isPlan ? "active-plan" : "active"));
+          : (isEng ? "active-eng" : (isLaw ? "active-law" : (isPlan ? "active-plan" : "active")));
         const cls = [
           "ep-chip",
           i === idx ? activeCls : "",
@@ -3591,13 +3622,13 @@ let questionsLoadPromise = null;
       const nextIdx = pos >= 0 && pos < visibleIndices.length - 1 ? visibleIndices[pos + 1] : -1;
       const canPrev = prevIdx >= 0 && epArr[prevIdx] && epArr[prevIdx].ready;
       const canNext = nextIdx >= 0 && epArr[nextIdx] && epArr[nextIdx].ready;
-      const subjPrefix = isThai ? "ภาษาไทย " : (isEng ? "ภาษาอังกฤษ " : (isPlan ? "แผนสอบ " : ""));
+      const subjPrefix = isThai ? "ภาษาไทย " : (isEng ? "ภาษาอังกฤษ " : (isLaw ? "กฎหมาย " : (isPlan ? "แผนสอบ " : "")));
       const navLabel = ep.customLabel || `${subjPrefix}Ep.${ep.ep} / ${totalNumericEps}`;
       const cardHeading = ep.heading || `${subjPrefix}Ep.${ep.ep} · ${ep.range}`;
       const viewText = ep.ready ? (ep.views ? ` · ยอดวิวประมาณ ${ep.views}` : " · คลิปใหม่ล่าสุด") : "";
       const headColor = isThai
         ? (thaiSolFormat === "long" ? "style=\"color:#1D4ED8\"" : "style=\"color:#047857\"")
-        : (isEng ? "style=\"color:#1D4ED8\"" : (isPlan ? "style=\"color:#B45309\"" : ""));
+        : (isEng ? "style=\"color:#1D4ED8\"" : (isLaw ? "style=\"color:#BE185D\"" : (isPlan ? "style=\"color:#B45309\"" : "")));
 
       list.innerHTML = `
         ${subjTabs}
@@ -3635,7 +3666,7 @@ let questionsLoadPromise = null;
       renderEpList();
       // scroll chips into view
       setTimeout(() => {
-        const active = document.querySelector(".ep-chip.active, .ep-chip.active-thai, .ep-chip.active-eng, .ep-chip.active-plan");
+        const active = document.querySelector(".ep-chip.active, .ep-chip.active-thai, .ep-chip.active-eng, .ep-chip.active-law, .ep-chip.active-plan");
         if (active) active.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       }, 50);
     }
@@ -3876,12 +3907,16 @@ let questionsLoadPromise = null;
           }
         } else if (currentCategory === "ภาษาอังกฤษ") {
           clip = ENG_EPS.find(e => e.ready && /^[A-Za-z0-9_-]{11}$/.test(e.videoId || "")) || null;
+        } else if (currentCategory === "กฎหมาย") {
+          clip = LAW_EPS.find(e => e.ready && /^[A-Za-z0-9_-]{11}$/.test(e.videoId || "")) || null;
         }
       }
       expYt.hidden = !clip;
       if (clip) {
         expYtLink.href = (clip.isLong ? "https://www.youtube.com/watch?v=" : "https://www.youtube.com/shorts/") + clip.videoId;
-        expYtLink.textContent = clip.ep ? ("▶ ดูคลิปเฉลยชุดนี้ (EP." + clip.ep + ")") : "▶ ดูคลิปสรุปอังกฤษ 4 พาร์ท + Mind Map";
+        expYtLink.textContent = clip.ep
+          ? ("▶ ดูคลิปเฉลยชุดนี้ (EP." + clip.ep + ")")
+          : (currentCategory === "กฎหมาย" ? "▶ ดูคลิปสรุปกฎหมาย 15-30-90 วัน (วิ.ปกครอง)" : "▶ ดูคลิปสรุปอังกฤษ 4 พาร์ท + Mind Map");
       } else {
         expYtLink.removeAttribute("href");
         expYtLink.textContent = "";
@@ -4398,10 +4433,17 @@ let questionsLoadPromise = null;
       },
       {
         videoId: "h4_X2r_QKSw",
-        badge: "🆕 คลิปใหม่ล่าสุด · YouTube Shorts",
+        badge: "⚖️ เทียบสนามสอบ · YouTube Shorts",
         title: "⚖️ e-Exam vs กระดาษ ก.พ. 2570 เลือกแบบไหนคุ้มกว่า?",
         desc: "เทียบค่าสมัคร ช่วงสมัคร และรอบสอบจบใน 1 นาที",
         iframeTitle: "e-Exam vs กระดาษ ก.พ. 2570 เลือกแบบไหนคุ้มกว่า?"
+      },
+      {
+        videoId: "7cW7wuwFurw",
+        badge: "🆕 คลิปใหม่ล่าสุด · YouTube Shorts",
+        title: "🏛️ จำแม่นใน 30 วิ! ตัวเลข 15-30-90 วัน (วิ.ปกครอง)",
+        desc: "สรุประยะเวลากฎหมาย ก.พ. 2570 ที่ออกสอบบ่อยที่สุด",
+        iframeTitle: "จำแม่นใน 30 วิ! ตัวเลข 15-30-90 วัน กฎหมาย ก.พ. 2570 (วิ.ปกครอง)"
       }
     ];
     let currentHomeShortIndex = 0;
