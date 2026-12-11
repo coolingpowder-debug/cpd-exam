@@ -3342,7 +3342,7 @@ let questionsLoadPromise = null;
           11: { title: "เรียงข้อความให้เชื่อมโยง ชุดที่ 3", videoId: "HSpE9It574I", isLong: true },
           12: { title: "เรียงข้อความให้เชื่อมโยง ชุดที่ 4", videoId: "Me6GhtrKAiQ", isLong: true },
           13: { title: "เรียงข้อความให้เชื่อมโยง ชุดที่ 5", videoId: "8-IzNPxrQyI", isLong: true },
-          15: { title: "วิเคราะห์บทความ", videoId: "BfR2rFwG7Hg", isLong: true }
+          15: { title: "วิเคราะห์บทความ", videoId: "BfR2rFwG7Hg", isLong: true }, 16: { title: "อ่านจับใจความ ชุดที่ 1", videoId: "Pp5PonGJPlw", isLong: true }
         }[epNum];
         if (published) {
           return {
@@ -3381,7 +3381,7 @@ let questionsLoadPromise = null;
       }
     ];
 
-    const LAW_EPS = [
+    const LAW_EPS = [{ep:null,customLabel:"🏛️ รมช. เป็นข้าราชการการเมืองหรือพลเรือน?",heading:"จุดหลอก ก.พ. ภาค ก! รมช. เป็นข้าราชการการเมืองหรือพลเรือน?",range:"Shorts · ความรู้ข้าราชการที่ดี",title:"จำแนกประเภทข้าราชการให้ถูกก่อนตอบข้อสอบ",videoId:"K3O9uFVpQSI",views:"",desc:"จุดหลอก ก.พ. ภาค ก! รมช. เป็นข้าราชการการเมืองหรือพลเรือน? #Shorts #กพภาคก",ready:true},{ep:null,customLabel:"📜 ติวกฎหมาย EP.2 · พ.ร.ฎ. บริหารกิจการบ้านเมืองที่ดี",heading:"ติว ก.พ. ภาค ก | EP.2 สรุป พ.ร.ฎ.บริหารกิจการบ้านเมืองที่ดี 2546",range:"2:58 นาที · พ.ร.ฎ. 2546",title:"อัปเดตฉบับที่ 2 พ.ศ. 2562 · แผน 5 ปี และ DGA",videoId:"MCwT9l2Vd0A",isLong:true,views:"",desc:"ติว ก.พ. ภาค ก | EP.2 สรุป พ.ร.ฎ.บริหารกิจการบ้านเมืองที่ดี 2546 อัปเดต ฉ.2 พ.ศ. 2562 (แผน 5ปี &DGA)",ready:true},{ep:null,customLabel:"📜 ติวกฎหมาย EP.1 · พ.ร.บ. บริหารราชการแผ่นดิน",heading:"ติว ก.พ. ภาค ก | EP.1 สรุป พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน 2534",range:"2:51 นาที · พ.ร.บ. 2534",title:"แก้จุดหลอก มาตรา 56 ที่ออกสอบบ่อย",videoId:"V3wuy13ut4c",isLong:true,views:"",desc:"ติว ก.พ. ภาค ก | EP.1 สรุป พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน 2534 (แก้จุดหลอก ม.56 ออกสอบบ่อย!)",ready:true},
       {
         ep: null,
         customLabel: "⚡ 15-30-90 วัน วิ.ปกครอง",
@@ -3407,7 +3407,7 @@ let questionsLoadPromise = null;
       }
     ];
 
-    const PLAN_EPS = [
+    const PLAN_EPS = [{ep:null,customLabel:"🎓 เช็กคุณสมบัติสอบ ก.พ. 2570",heading:"เช็กคุณสมบัติและวุฒิการศึกษา สอบ ก.พ. 2570",range:"Shorts · คุณสมบัติผู้สมัคร",title:"กำลังเรียนอยู่หรือจบ ม.6 สมัครสอบ ก.พ. ได้ไหม?",videoId:"X7MWamMfeiM",views:"",desc:"เช็กคุณสมบัติ & วุฒิการศึกษา สอบ ก.พ. 2570 (กำลังเรียนอยู่/จบ ม.6 สมัครได้ไหม?)",ready:true},
       {
         ep: null,
         customLabel: "⚖️ e-Exam vs กระดาษ (Short)",
@@ -4424,7 +4424,7 @@ let questionsLoadPromise = null;
       updateScoreBar();
     }
 
-    const HOME_SHORTS = [
+    const HOME_SHORTS = [{videoId:"X7MWamMfeiM",badge:"🆕 เช็กคุณสมบัติสอบ ก.พ. 2570 · Shorts",title:"🎓 จบ ม.6 หรือกำลังเรียน สมัครสอบ ก.พ. ได้ไหม?",desc:"เช็กวุฒิและคุณสมบัติผู้สมัครสอบ",iframeTitle:"เช็กคุณสมบัติ & วุฒิการศึกษา สอบ ก.พ. 2570 (กำลังเรียนอยู่/จบ ม.6 สมัครได้ไหม?)"},{videoId:"K3O9uFVpQSI",badge:"⚖️ จุดหลอกกฎหมาย ก.พ. · Shorts",title:"รมช. เป็นข้าราชการการเมืองหรือพลเรือน?",desc:"แยกประเภทข้าราชการให้ถูกก่อนตอบข้อสอบ",iframeTitle:"จุดหลอก ก.พ. ภาค ก! รมช. เป็นข้าราชการการเมืองหรือพลเรือน?"},
       {
         videoId: "dGPynN1QG3Y",
         badge: "🔥 อัปเดต 2570 · YouTube Shorts",
