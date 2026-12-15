@@ -2046,6 +2046,53 @@
       cursor: pointer;
     }
 
+
+    .quick-five {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 22px 24px;
+      margin: 14px 0;
+      background: linear-gradient(115deg, #11367e, #235bce);
+      color: white;
+      border-radius: 16px;
+      font-size: 15px;
+    }
+    .quick-five h2 { font-size: 24px; color: inherit; }
+    .quick-five button, #quick-quiz button {
+      border: 0;
+      border-radius: 11px;
+      padding: 14px 20px;
+      font: 700 17px "Sarabun", "Noto Sans Thai", sans-serif;
+      cursor: pointer;
+      color: #102957;
+      background: #ffdc71;
+    }
+    .quick-five button:hover { background: #ffe89f; }
+    #quick-quiz {
+      margin: auto;
+      width: min(92%, 480px);
+      padding: 22px;
+      border: 0;
+      border-radius: 18px;
+      color: #172e55;
+      overscroll-behavior: contain;
+    }
+    #quick-quiz::backdrop { background: #142652aa; }
+    #quick-quiz h2 { margin: 10px 0; font-size: 21px; }
+    #quick-quiz button { display: block; width: 100%; margin-top: 10px; }
+    #quick-quiz button[hidden] { display: none; }
+    #quick-quiz .answer { background: #eef4ff; }
+    #quick-quiz .answer:disabled { cursor: default; }
+    #quick-quiz .correct { background: #a7f3d0; }
+    #quick-quiz .wrong { background: #fee2e2; }
+    #quick-quiz .exit { background: transparent; font-size: 15px; }
+    #quick-quiz p { margin-top: 14px; }
+    @media (max-width: 610px) {
+      .quick-five { flex-direction: column; align-items: stretch; padding: 16px; gap: 10px; }
+      .quick-five h2 { font-size: 21px; }
+    }
   </style>
 
   <!-- GA4 Analytics (G-CBEGKE8QFW) + Custom Events -->
@@ -2089,6 +2136,13 @@
           <span class="badge">400 ข้อ</span>
         </div>
       </div>
+      <section class="quick-five">
+        <div>
+          <h2>เริ่มฝึกแบบสั้น</h2>
+          <p>ไม่ต้องล็อกอิน · มีเฉลยทุกข้อ</p>
+        </div>
+        <button type="button" id="quick-start">ลองทำฟรี 5 ข้อทันที <span aria-hidden="true">　→</span></button>
+      </section>
       <div id="user-area"></div>
       <div id="login-area" class="login-box login-compact">
         <div class="login-compact-info">
@@ -5246,6 +5300,85 @@ let questionsLoadPromise = null;
     }
 
 </script>
+  <dialog id="quick-quiz" aria-labelledby="quick-title"></dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById("quick-quiz");
+      const items = [
+        ['จำนวนถัดไปคือเท่าไร  2, 6, 12, 20, …',['26','28','30','32'],2,'ผลต่างเพิ่มทีละ 2 จาก 4, 6, 8 เป็น 10 จึงได้ 20 + 10 = 30'],
+        ['ข้อใดสะกดถูกต้อง',['อนุญาต','อนุญาติ','อนุยาต','อนุยาติ'],0,'คำว่า อนุญาต ลงท้ายด้วย ต ไม่มีสระอิ'],
+        ['She ___ to work every day.',['go','goes','going','gone'],1,'ประธาน She ใช้ goes เมื่อพูดถึงกิจวัตรในปัจจุบัน'],
+        ['ลดราคา 15% จาก 200 บาท ต้องจ่ายเท่าไร',['150 บาท','165 บาท','170 บาท','185 บาท'],2,'ส่วนลด 30 บาท จึงจ่าย 170 บาท'],
+        ['ทุกคนในทีมอ่านหนังสือ เมย์อยู่ในทีม ข้อใดสรุปได้แน่นอน',['เมย์อ่านหนังสือ','เมย์ชอบนิยาย','เมย์อ่านทุกวัน','เมย์อ่านเร็ว'],0,'เมย์อยู่ในกลุ่มที่ทุกคนอ่านหนังสือ จึงสรุปได้ว่าเมย์อ่านหนังสือ']
+      ];
+      let index, points;
+
+      function addButton(label, className, action) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.className = className;
+        button.onclick = action;
+        dialog.append(button);
+        return button;
+      }
+
+      function startRound() {
+        index = 0;
+        points = 0;
+        if (!dialog.open) dialog.showModal();
+        render();
+        window.trackEvent?.("start_exam", { exam_type: "quick_five" });
+      }
+
+      function render() {
+        dialog.replaceChildren();
+        dialog.scrollTop = 0;
+        const title = document.createElement("h2");
+        title.id = "quick-title";
+        title.tabIndex = -1;
+        dialog.append(title);
+
+        if (index === items.length) {
+          title.textContent = "ได้ " + points + " จาก " + items.length + " คะแนน";
+          addButton("ลองอีกครั้ง", "", startRound);
+          addButton("กลับหน้าแรก", "exit", () => dialog.close());
+          title.focus();
+          return;
+        }
+
+        const [question, choices, correct, reason] = items[index];
+        title.textContent = "ข้อ " + (index + 1) + "/" + items.length + " · " + question;
+        const answers = choices.map((choice, position) =>
+          addButton(choice, "answer", () => {
+            answers.forEach(button => { button.disabled = true; });
+            const right = position === correct;
+            if (right) points++;
+            else answers[position].classList.add("wrong");
+            answers[correct].classList.add("correct");
+            feedback.textContent = (right ? "ถูกต้อง" : "เฉลย " + choices[correct]) + " · " + reason;
+            next.hidden = false;
+            next.focus();
+            if (index === items.length - 1) {
+              window.trackEvent?.("submit_exam", { exam_type: "quick_five", score: points, total: items.length });
+            }
+          })
+        );
+        const feedback = document.createElement("p");
+        feedback.setAttribute("role", "status");
+        dialog.append(feedback);
+        const next = addButton(index === items.length - 1 ? "ดูคะแนน" : "ข้อถัดไป", "", () => {
+          index++;
+          render();
+        });
+        next.hidden = true;
+        addButton("ออกจากชุดฝึก", "exit", () => dialog.close());
+        title.focus();
+      }
+
+      document.getElementById("quick-start").addEventListener("click", startRound);
+    })();
+  </script>
 </body>
 </html>
 
