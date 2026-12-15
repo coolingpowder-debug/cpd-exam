@@ -3406,7 +3406,8 @@ let questionsLoadPromise = null;
           12: { title: "เรียงข้อความให้เชื่อมโยง ชุดที่ 4", videoId: "Me6GhtrKAiQ", isLong: true },
           13: { title: "เรียงข้อความให้เชื่อมโยง ชุดที่ 5", videoId: "8-IzNPxrQyI", isLong: true },
           14: { title: "เรียงลำดับข้อความ ชุดที่ 8", videoId: "ZxOPGCdKfFI", isLong: true },
-          15: { title: "วิเคราะห์บทความ", videoId: "BfR2rFwG7Hg", isLong: true }, 16: { title: "อ่านจับใจความ ชุดที่ 1", videoId: "Pp5PonGJPlw", isLong: true }
+          15: { title: "วิเคราะห์บทความ", videoId: "BfR2rFwG7Hg", isLong: true }, 16: { title: "อ่านจับใจความ ชุดที่ 1", videoId: "Pp5PonGJPlw", isLong: true },
+          17: { title: "อ่านจับใจความ ชุดที่ 2", videoId: "wB5D-oIr8-U", isLong: true }
         }[epNum];
         if (published) {
           return {
@@ -3445,7 +3446,10 @@ let questionsLoadPromise = null;
       }
     ];
 
-    const LAW_EPS = [{ep:null,customLabel:"🏛️ รมช. เป็นข้าราชการการเมืองหรือพลเรือน?",heading:"จุดหลอก ก.พ. ภาค ก! รมช. เป็นข้าราชการการเมืองหรือพลเรือน?",range:"Shorts · ความรู้ข้าราชการที่ดี",title:"จำแนกประเภทข้าราชการให้ถูกก่อนตอบข้อสอบ",videoId:"K3O9uFVpQSI",views:"",desc:"จุดหลอก ก.พ. ภาค ก! รมช. เป็นข้าราชการการเมืองหรือพลเรือน? #Shorts #กพภาคก",ready:true},
+    const law5Live = Date.now() >= Date.parse("2026-12-15T19:00:00+07:00");
+    const LAW_EPS = [
+      ...(law5Live ? [{ep:null,customLabel:"📜 ติวกฎหมาย EP.5 · ละเมิดและอาญาทุจริต",heading:"ติว ก.พ. ภาค ก | EP.5 สรุป พ.ร.บ.ความรับผิดทางละเมิดของเจ้าหน้าที่ 2539 และอาญาทุจริต ม.147–162",range:"3:55 นาที · ความรู้ลักษณะการเป็นข้าราชการที่ดี",title:"ความรับผิดทางละเมิดของเจ้าหน้าที่และอาญาทุจริต",videoId:"QbfjnlzC1DU",isLong:true,views:"",desc:"ทบทวนความรับผิดทางละเมิดของเจ้าหน้าที่และความผิดต่อตำแหน่งหน้าที่ราชการ พร้อมคำถามท้ายคลิป",ready:true}] : []),
+      {ep:null,customLabel:"🏛️ รมช. เป็นข้าราชการการเมืองหรือพลเรือน?",heading:"จุดหลอก ก.พ. ภาค ก! รมช. เป็นข้าราชการการเมืองหรือพลเรือน?",range:"Shorts · ความรู้ข้าราชการที่ดี",title:"จำแนกประเภทข้าราชการให้ถูกก่อนตอบข้อสอบ",videoId:"K3O9uFVpQSI",views:"",desc:"จุดหลอก ก.พ. ภาค ก! รมช. เป็นข้าราชการการเมืองหรือพลเรือน? #Shorts #กพภาคก",ready:true},
       {ep:null,customLabel:"📜 ติวกฎหมาย EP.4 · วินัยและมาตรฐานทางจริยธรรม",heading:"ติว ก.พ. ภาค ก | EP.4 สรุปวินัยข้าราชการ พ.ศ. 2551 และมาตรฐานทางจริยธรรม",range:"3:15 นาที · ความรู้ลักษณะการเป็นข้าราชการที่ดี",title:"สรุปวินัยข้าราชการ โทษทางวินัย และมาตรฐานทางจริยธรรม",videoId:"MX-RcXBSkzw",isLong:true,views:"",desc:"บทเรียนสรุปวินัยข้าราชการและมาตรฐานทางจริยธรรม จากช่องก้าวแรกสู่ ก.พ.",ready:true},
       {ep:null,customLabel:"📜 ติวกฎหมาย EP.3 · วิธีปฏิบัติราชการทางปกครอง",heading:"ติว ก.พ. ภาค ก | EP.3 สรุป พ.ร.บ.วิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539 และฉบับที่ 3 พ.ศ. 2562",range:"3:23 นาที · ความรู้ลักษณะการเป็นข้าราชการที่ดี",title:"คลิปเต็ม สรุปหัวข้อเรื่องระยะเวลาและการบังคับทางปกครอง",videoId:"Ppn3UESAbFc",isLong:true,views:"",desc:"บทเรียนสรุปวิธีปฏิบัติราชการทางปกครอง จากช่องก้าวแรกสู่ ก.พ.",ready:true},
       {ep:null,customLabel:"📜 ติวกฎหมาย EP.2 · พ.ร.ฎ. บริหารกิจการบ้านเมืองที่ดี",heading:"ติว ก.พ. ภาค ก | EP.2 สรุป พ.ร.ฎ.บริหารกิจการบ้านเมืองที่ดี 2546",range:"2:58 นาที · พ.ร.ฎ. 2546",title:"อัปเดตฉบับที่ 2 พ.ศ. 2562 · แผน 5 ปี และ DGA",videoId:"MCwT9l2Vd0A",isLong:true,views:"",desc:"ติว ก.พ. ภาค ก | EP.2 สรุป พ.ร.ฎ.บริหารกิจการบ้านเมืองที่ดี 2546 อัปเดต ฉ.2 พ.ศ. 2562 (แผน 5ปี &DGA)",ready:true},{ep:null,customLabel:"📜 ติวกฎหมาย EP.1 · พ.ร.บ. บริหารราชการแผ่นดิน",heading:"ติว ก.พ. ภาค ก | EP.1 สรุป พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน 2534",range:"2:51 นาที · พ.ร.บ. 2534",title:"แก้จุดหลอก มาตรา 56 ที่ออกสอบบ่อย",videoId:"V3wuy13ut4c",isLong:true,views:"",desc:"ติว ก.พ. ภาค ก | EP.1 สรุป พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน 2534 (แก้จุดหลอก ม.56 ออกสอบบ่อย!)",ready:true},
@@ -3991,7 +3995,14 @@ let questionsLoadPromise = null;
         } else if (currentCategory === "ภาษาอังกฤษ") {
           clip = ENG_EPS.find(e => e.ready && /^[A-Za-z0-9_-]{11}$/.test(e.videoId || "")) || null;
         } else if (currentCategory === "กฎหมาย") {
-          clip = LAW_EPS.find(e => e.ready && /^[A-Za-z0-9_-]{11}$/.test(e.videoId || "")) || null;
+          const lesson = ({
+            "พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน": 1,
+            "พ.ร.ฎ.บริหารกิจการบ้านเมืองที่ดี": 2,
+            "พ.ร.บ.วิธีปฏิบัติราชการทางปกครอง": 3,
+            "พ.ร.บ.ความรับผิดทางละเมิดของเจ้าหน้าที่": 5,
+            "ประมวลกฎหมายอาญา": 5
+          })[q.subtopic] || (/จริยธรรม/.test(q.subtopic) ? 4 : null);
+          clip = LAW_EPS.find(e => e.ready && e.customLabel?.includes("EP." + lesson + " ")) || null;
         }
       }
       expYt.hidden = !clip;
@@ -3999,7 +4010,7 @@ let questionsLoadPromise = null;
         expYtLink.href = (clip.isLong ? "https://www.youtube.com/watch?v=" : "https://www.youtube.com/shorts/") + clip.videoId;
         expYtLink.textContent = clip.ep
           ? ("▶ ดูคลิปเฉลยชุดนี้ (EP." + clip.ep + ")")
-          : (currentCategory === "กฎหมาย" ? "▶ ดูคลิปสรุปกฎหมาย 15-30-90 วัน (วิ.ปกครอง)" : "▶ ดูคลิปสรุปอังกฤษ 4 พาร์ท + Mind Map");
+          : (currentCategory === "กฎหมาย" ? "▶ " + clip.customLabel : "▶ ดูคลิปสรุปอังกฤษ 4 พาร์ท + Mind Map");
       } else {
         expYtLink.removeAttribute("href");
         expYtLink.textContent = "";
