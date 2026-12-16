@@ -21,6 +21,13 @@
     "description": "ประกาศแยกศูนย์สอบ e-Exam และ Paper & Pencil ตรวจชื่อศูนย์ในประกาศทางการก่อนเลือก"
   },
   {
+    "title": "24 ศูนย์สอบ e-Exam ก.พ. 2570",
+    "src": "assets/infographics-2570/exam-centers-eexam.webp",
+    "width": 1450,
+    "height": 1933,
+    "description": "เทียบรายชื่อกับเอกสารแนบท้าย 2 ของสำนักงาน ก.พ. แล้ว ตรวจรอบและที่นั่งว่างในระบบก่อนสมัคร"
+  },
+  {
     "title": "ศูนย์สอบ Paper & Pencil ก.พ. 2570",
     "src": "assets/infographics-2570/exam-centers-paper.webp",
     "width": 1450,
