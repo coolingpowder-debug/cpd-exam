@@ -2102,6 +2102,110 @@
       .quick-five { flex-direction: column; align-items: stretch; padding: 16px; gap: 10px; }
       .quick-five h2 { font-size: 21px; }
     }
+    /* ===== Exam infographic gallery ===== */
+    .home-infographics {
+      display: flex;
+      width: 100%;
+      min-height: 78px;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid #C7D2FE;
+      border-radius: var(--radius);
+      background: #EEF2FF;
+      color: #312E81;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .home-infographics:hover { background: #E0E7FF; }
+    .home-infographics > span:nth-child(2) { flex: 1; min-width: 0; }
+    .home-infographics strong, .home-infographics small { display: block; overflow-wrap: anywhere; }
+    .home-infographics strong { font-size: .98rem; }
+    .home-infographics small { margin-top: 2px; color: #475569; font-size: .8rem; }
+    .home-infographics-icon { font-size: 1.3rem; }
+    .home-infographics:focus-visible, .infographic-preview:focus-visible,
+    .infographic-dialog button:focus-visible, .infographic-dialog a:focus-visible {
+      outline: 3px solid #4338CA;
+      outline-offset: 3px;
+    }
+    .infographic-intro { color: var(--muted); font-size: .9rem; margin: 0 0 12px; }
+    .infographic-intro a { color: var(--primary); font-weight: 700; }
+    .infographic-status { color: #475569; font-size: .87rem; margin: 0 0 10px; }
+    .infographic-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .infographic-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: clamp(8px, 2.5vw, 14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+    .infographic-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc((100% - 12px) / 2);
+    }
+    .infographic-card h2 { margin: 0; color: #1E293B; font-size: clamp(.85rem, 3vw, 1rem); line-height: 1.4; overflow-wrap: anywhere; }
+    .infographic-card p { margin: 0; color: #475569; font-size: .8rem; overflow-wrap: anywhere; }
+    .infographic-preview {
+      margin-top: auto;
+      width: 100%;
+      border: 1px solid #C7D2FE;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #EEF2FF;
+      color: #3730A3;
+      font: inherit;
+      cursor: zoom-in;
+    }
+    .infographic-preview:hover { background: #E0E7FF; }
+    .infographic-preview img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; }
+    .infographic-preview span { display: grid; place-items: center; min-height: 44px; padding: 4px; font-size: .8rem; font-weight: 700; }
+    .infographic-dialog {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(920px, 96vw);
+      max-width: 96vw;
+      max-height: 94vh;
+      max-height: 94dvh;
+      padding: 0;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      color: #1E293B;
+    }
+    .infographic-dialog::backdrop { background: rgb(15 23 42 / 80%); }
+    .infographic-dialog-header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+    .infographic-dialog-header h2 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+    .infographic-dialog-header button { flex: none; min-height: 44px; }
+    .infographic-dialog-body { padding: 12px; }
+    .infographic-dialog-body a { display: inline-block; padding: 10px 0; color: var(--primary); font-weight: 700; }
+    .infographic-dialog-body img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; }
+    @media (max-width: 359px) {
+      .infographic-grid { gap: 8px; }
+      .infographic-card:last-child:nth-child(odd) { width: calc((100% - 8px) / 2); }
+    }
   </style>
 
   <!-- GA4 Analytics (G-CBEGKE8QFW) + Custom Events -->
@@ -2231,6 +2335,12 @@
             <p>สรุป Mind Map + เฉลยทีละชุด + สูตรกฎหมาย &amp; บริหารเวลา</p>
             <span class="tag" id="solutions-card-tag">คณิต Ep.1–20 ครบ · ไทย Ep.1–16 · อังกฤษ · กฎหมาย ใหม่! · แผนสอบ</span>
           </div>
+
+          <button class="home-infographics" type="button" id="home-infographics" onclick="showInfographics()" aria-controls="screen-infographics">
+            <span class="home-infographics-icon" aria-hidden="true">🖼️</span>
+            <span><strong>อินโฟกราฟิกสอบ ก.พ. 2570</strong><small>รวมภาพสรุปและเช็กลิสต์ เปิดดูภาพเต็มได้</small></span>
+            <span aria-hidden="true">›</span>
+          </button>
         </div>
 
         <div class="stats-preview-card" id="stats-preview-card">
@@ -2491,6 +2601,27 @@
       <div id="ep-list"></div>
       <p style="font-size:.8rem;color:var(--muted);text-align:center;margin-top:12px">เลือกวิชาและ Ep. ด้านบนเพื่อดูคลิป · อัปเดตตอนใหม่ต่อเนื่องทุกสัปดาห์</p>
     </div>
+
+    <!-- EXAM INFOGRAPHICS -->
+    <section id="screen-infographics" class="screen" aria-labelledby="infographics-heading">
+      <button class="back-btn" type="button" onclick="backFromInfographics()">← กลับหน้าหลัก</button>
+      <div class="header"><h1 id="infographics-heading" tabindex="-1">อินโฟกราฟิกสอบ ก.พ. 2570</h1></div>
+      <p class="infographic-intro">ภาพสรุปจากสื่ออิสระ ไม่ใช่ประกาศทางการ · <a href="https://job3.ocsc.go.th/" target="_blank" rel="noopener">ตรวจประกาศล่าสุดจากสำนักงาน ก.พ.</a></p>
+      <p class="infographic-intro">รายชื่อศูนย์สอบจากประกาศ: <a href="https://s3-bkk.nipa.cloud/job3ocsc-pub/OcscNews/326901_20261127_01.pdf#page=11" target="_blank" rel="noopener">ศูนย์ e-Exam</a> · <a href="https://s3-bkk.nipa.cloud/job3ocsc-pub/OcscNews/336901_20261127_01.pdf#page=11" target="_blank" rel="noopener">ศูนย์ Paper &amp; Pencil</a></p>
+      <p id="infographics-status" class="infographic-status" role="status"></p>
+      <button id="infographics-retry" class="btn-outline" type="button" onclick="loadInfographics()" hidden>ลองโหลดอีกครั้ง</button>
+      <div id="infographics-grid" class="infographic-grid"></div>
+      <dialog id="infographics-dialog" class="infographic-dialog" aria-labelledby="infographic-detail-title" onclick="if(event.target === this) this.close()">
+        <div class="infographic-dialog-header">
+          <h2 id="infographic-detail-title"></h2>
+          <form method="dialog"><button class="back-btn" type="submit" autofocus>ปิดภาพ</button></form>
+        </div>
+        <div class="infographic-dialog-body">
+          <a id="infographic-detail-link" target="_blank" rel="noopener">เปิดไฟล์ภาพในแท็บใหม่</a>
+          <img id="infographic-detail-image" alt="" decoding="async" />
+        </div>
+      </dialog>
+    </section>
 
     <!-- MOCK SELECT -->
     <div id="screen-mock-select" class="screen">
@@ -4630,6 +4761,111 @@ let questionsLoadPromise = null;
       if (cta) cta.textContent = "▶ กดเพื่อดูคลิป";
     }
 
+    let infographicsLoaded = false;
+    let infographicsLoading = false;
+
+    function showInfographics() {
+      if (location.hash !== "#infographics") {
+        history.pushState({ infographicFromHome: true }, "", "#infographics");
+      }
+      showScreen("infographics");
+      window.scrollTo(0, 0);
+      $("infographics-heading").focus({ preventScroll: true });
+      loadInfographics();
+    }
+
+    function backFromInfographics() {
+      if (history.state?.infographicFromHome && location.hash === "#infographics") {
+        history.back();
+        return;
+      }
+      if (location.hash === "#infographics") {
+        history.replaceState(history.state, "", location.pathname + location.search);
+      }
+      showHomeFromInfographics();
+    }
+
+    function showHomeFromInfographics() {
+      const dialog = $("infographics-dialog");
+      if (dialog.open) dialog.close();
+      goHome();
+      $("home-infographics").focus();
+    }
+
+    function openInfographic(item) {
+      const dialog = $("infographics-dialog");
+      if (typeof dialog.showModal !== "function") {
+        window.open(item.src, "_blank", "noopener");
+        return;
+      }
+      $("infographic-detail-title").textContent = item.title;
+      $("infographic-detail-link").href = item.src;
+      const image = $("infographic-detail-image");
+      image.alt = item.alt || item.title;
+      image.src = item.src;
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    }
+
+    async function loadInfographics() {
+      if (infographicsLoaded || infographicsLoading) return;
+      const status = $("infographics-status");
+      const retry = $("infographics-retry");
+      const grid = $("infographics-grid");
+      infographicsLoading = true;
+      status.textContent = "กำลังโหลดอินโฟกราฟิก…";
+      retry.hidden = true;
+      grid.setAttribute("aria-busy", "true");
+      try {
+        const response = await fetch("assets/infographics-2570/catalog.json", { cache: "no-cache" });
+        if (!response.ok) throw new Error("Catalog unavailable");
+        const entries = await response.json();
+        if (!Array.isArray(entries)) throw new Error("Invalid catalog");
+        const items = entries.filter(item => item && typeof item.title === "string" && item.title.trim() &&
+          typeof item.src === "string" && /^assets\/infographics-2570\/[a-z0-9][a-z0-9_-]*\.(?:webp|jpe?g|png|avif)$/i.test(item.src));
+        if (entries.length && !items.length) throw new Error("No valid catalog entries");
+        const fragment = document.createDocumentFragment();
+        for (const item of items) {
+          const card = document.createElement("article");
+          card.className = "infographic-card";
+          const title = document.createElement("h2");
+          title.textContent = item.title;
+          card.append(title);
+          if (typeof item.description === "string" && item.description.trim()) {
+            const description = document.createElement("p");
+            description.textContent = item.description;
+            card.append(description);
+          }
+          const preview = document.createElement("button");
+          preview.type = "button";
+          preview.className = "infographic-preview";
+          preview.setAttribute("aria-label", "ดูภาพเต็ม: " + item.title);
+          const image = document.createElement("img");
+          image.alt = "";
+          image.loading = "lazy";
+          image.decoding = "async";
+          if (Number.isInteger(item.width) && item.width > 0) image.width = item.width;
+          if (Number.isInteger(item.height) && item.height > 0) image.height = item.height;
+          image.src = item.src;
+          const label = document.createElement("span");
+          label.textContent = "ดูภาพเต็ม";
+          preview.append(image, label);
+          preview.addEventListener("click", () => openInfographic(item));
+          card.append(preview);
+          fragment.append(card);
+        }
+        grid.replaceChildren(fragment);
+        status.textContent = items.length ? items.length + " ภาพ · แตะภาพเพื่อดูขนาดเต็ม" : "ยังไม่มีอินโฟกราฟิก";
+        infographicsLoaded = true;
+      } catch (error) {
+        status.textContent = "โหลดอินโฟกราฟิกไม่สำเร็จ";
+        retry.hidden = false;
+      } finally {
+        infographicsLoading = false;
+        grid.removeAttribute("aria-busy");
+      }
+    }
+
     function showScreen(name) {
       if (name !== "home") closeHomeShort();
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
@@ -4664,6 +4900,14 @@ let questionsLoadPromise = null;
     }
 
     init();
+    function syncInfographicLocation() {
+      const galleryActive = $("screen-infographics").classList.contains("active");
+      if (location.hash === "#infographics" && !galleryActive) showInfographics();
+      if (location.hash !== "#infographics" && galleryActive) showHomeFromInfographics();
+    }
+    window.addEventListener("popstate", syncInfographicLocation);
+    window.addEventListener("hashchange", syncInfographicLocation);
+    syncInfographicLocation();
   
     // ===== Online Presence System =====
     const PRESENCE_COL = "presence";
