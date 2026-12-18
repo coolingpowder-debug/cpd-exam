@@ -27,6 +27,24 @@
       landing_page:location.pathname,link_url:link.href,link_position:link.dataset.position||'related'
     });
   });
+
+  // The topic exercise is separate from the scored Quick Five.
+  let topicPracticeOpened=false;
+  document.addEventListener('click',function(event) {
+    if (!event.isTrusted || topicPracticeOpened) return;
+    const summary=event.target.closest?.('#practice details > summary');
+    const disclosure=summary?.parentElement;
+    if (!disclosure || disclosure.open) return;
+
+    // Wait for the native mouse or keyboard activation to actually open the answer.
+    window.setTimeout(function() {
+      if (!disclosure.open || topicPracticeOpened) return;
+      topicPracticeOpened=true;
+      gtag('event','topic_practice_open',{
+        topic:'thai_live_dead',landing_page:location.pathname
+      });
+    },0);
+  });
 </script>
 </head>
 <body><main>
