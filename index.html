@@ -2238,10 +2238,6 @@
     window.trackEvent = function (name, params) {
       if (typeof window.gtag === "function") window.gtag("event", name, params || {});
     };
-    document.addEventListener("click", function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a[href*="sub_confirmation=1"]') : null;
-      if (a) window.trackEvent("click_subscribe", { link_url: a.href });
-    });
     (function () {
       var id = window.GA_MEASUREMENT_ID;
       if (!/^G-[A-Z0-9]{6,}$/.test(id) || /X{4,}/.test(id)) return;
@@ -2255,6 +2251,7 @@
       gtag("config", id, { send_page_view: true });
     })();
   </script>
+  <script defer src="./assets/youtube-outbound.js"></script>
 </head>
 <body>
   <div class="container">

@@ -20,13 +20,6 @@
   window.dataLayer=window.dataLayer||[];
   function gtag(){window.dataLayer.push(arguments)}
   gtag('js',new Date());gtag('config','G-CBEGKE8QFW');
-  document.addEventListener('click',function(event) {
-    const link=event.target.closest?.('a[data-video-cta],a[data-channel-cta]');
-    if (!link) return;
-    gtag('event',link.hasAttribute('data-video-cta')?'click_youtube':'click_subscribe',{
-      landing_page:location.pathname,link_url:link.href,link_position:link.dataset.position||'related'
-    });
-  });
 
   // The topic exercise is separate from the scored Quick Five.
   let topicPracticeOpened=false;
@@ -46,6 +39,7 @@
     },0);
   });
 </script>
+  <script defer src="./assets/youtube-outbound.js"></script>
 </head>
 <body><main>
 <nav aria-label="ตำแหน่งในเว็บ"><a href="./">← หน้าแรก ก้าวแรกสู่ ก.พ.</a></nav>
