@@ -2232,24 +2232,12 @@
     @media(max-width:475px) { .seo-actions { flex-direction:column; align-items:stretch; } .seo-mock-card { padding:12px; gap:8px; flex-wrap:wrap; } .seo-mock-card a { width:100%; margin-left:0; } }
   </style>
 
-  <!-- GA4 Analytics (G-CBEGKE8QFW) + Custom Events -->
+  <!-- Production GA4 Analytics + Custom Events -->
+  <script src="./assets/ga4-production.js"></script>
   <script>
-    window.GA_MEASUREMENT_ID = "G-CBEGKE8QFW";
     window.trackEvent = function (name, params) {
       if (typeof window.gtag === "function") window.gtag("event", name, params || {});
     };
-    (function () {
-      var id = window.GA_MEASUREMENT_ID;
-      if (!/^G-[A-Z0-9]{6,}$/.test(id) || /X{4,}/.test(id)) return;
-      var s = document.createElement("script");
-      s.async = true;
-      s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
-      document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
-      gtag("js", new Date());
-      gtag("config", id, { send_page_view: true });
-    })();
   </script>
   <script defer src="./assets/youtube-outbound.js"></script>
 </head>
@@ -2782,8 +2770,7 @@ let questionsLoadPromise = null;
       projectId: "ocsc-exam-coach-c35a6",
       storageBucket: "ocsc-exam-coach-c35a6.firebasestorage.app",
       messagingSenderId: "720239281607",
-      appId: "1:720239281607:web:da5f627fa9cae2138c85e2",
-      measurementId: "G-CBEGKE8QFW"
+      appId: "1:720239281607:web:da5f627fa9cae2138c85e2"
     };
 
     let app, auth, db, firebaseReady = false;

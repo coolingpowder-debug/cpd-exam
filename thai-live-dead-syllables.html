@@ -15,12 +15,8 @@
 <meta property="og:description" content="จำหลักแยกคำเป็นคำตายด้วยเสียงสะกด สระสั้น–ยาว และ อำ ใอ ไอ เอา พร้อมแนวฝึก 5 ข้อ เฉลย และคลิปติวเสริมภาษาไทย ก.พ.">
 <meta property="og:url" content="https://coolingpowder-debug.github.io/cpd-exam/thai-live-dead-syllables.html">
 <meta property="og:image" content="https://coolingpowder-debug.github.io/cpd-exam/logo.jpg">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-CBEGKE8QFW"></script>
+<script src="./assets/ga4-production.js"></script>
 <script>
-  window.dataLayer=window.dataLayer||[];
-  function gtag(){window.dataLayer.push(arguments)}
-  gtag('js',new Date());gtag('config','G-CBEGKE8QFW');
-
   // The topic exercise is separate from the scored Quick Five.
   let topicPracticeOpened=false;
   document.addEventListener('click',function(event) {
@@ -33,7 +29,7 @@
     window.setTimeout(function() {
       if (!disclosure.open || topicPracticeOpened) return;
       topicPracticeOpened=true;
-      gtag('event','topic_practice_open',{
+      window.gtag?.('event','topic_practice_open',{
         topic:'thai_live_dead',landing_page:location.pathname
       });
     },0);
