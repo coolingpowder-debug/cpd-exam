@@ -2323,7 +2323,14 @@
               <button type="button" class="home-short-tab" id="home-short-tab-1" onclick="selectHomeShort(1)">📋 ไทม์ไลน์สมัคร 4 ขั้นตอน</button>
               <button type="button" class="home-short-tab" id="home-short-tab-2" onclick="selectHomeShort(2)">🔤 อังกฤษ 4 พาร์ท</button>
               <button type="button" class="home-short-tab" id="home-short-tab-3" onclick="selectHomeShort(3)">⚖️ e-Exam vs กระดาษ</button>
-              <button type="button" class="home-short-tab" id="home-short-tab-4" onclick="selectHomeShort(4)">🏛️ กฎหมาย 15-30-90 วัน <span class="pill-new">ใหม่</span></button>               <button type="button" class="home-short-tab" id="home-short-tab-7" onclick="selectHomeShort(7)">🧠 Mind Map ก.พ.</button>               <button type="button" class="home-short-tab" id="home-short-tab-8" onclick="selectHomeShort(8)">📝 สมัครล่วงหน้า</button>               <button type="button" class="home-short-tab" id="home-short-tab-9" onclick="selectHomeShort(9)">📜 กฎหมายแผน 5 ปี</button>               <button type="button" class="home-short-tab" id="home-short-tab-10" onclick="selectHomeShort(10)">⚖️ ม.147 vs 157</button>               <button type="button" class="home-short-tab" id="home-short-tab-11" onclick="selectHomeShort(11)">⚖️ วินัย 5 สถาน</button>               <button type="button" class="home-short-tab" id="home-short-tab-12" onclick="selectHomeShort(12)">⚖️ เช็กลิสต์กฎหมาย</button>
+              <button type="button" class="home-short-tab" id="home-short-tab-4" onclick="selectHomeShort(4)">🏛️ กฎหมาย 15-30-90 วัน <span class="pill-new">ใหม่</span></button>
+              <button type="button" class="home-short-tab" id="home-short-tab-5" onclick="selectHomeShort(5)">🎓 เช็กคุณสมบัติ</button>
+              <button type="button" class="home-short-tab" id="home-short-tab-6" onclick="selectHomeShort(6)">⚖️ รมช. เป็นข้าราชการแบบไหน?</button>
+              <button type="button" class="home-short-tab" id="home-short-tab-7" onclick="selectHomeShort(7)">🧠 Mind Map ก.พ.</button>
+              <button type="button" class="home-short-tab" id="home-short-tab-8" onclick="selectHomeShort(8)">📜 กฎหมายแผน 5 ปี</button>
+              <button type="button" class="home-short-tab" id="home-short-tab-9" onclick="selectHomeShort(9)">⚖️ ม.147 vs 157</button>
+              <button type="button" class="home-short-tab" id="home-short-tab-10" onclick="selectHomeShort(10)">⚖️ วินัย 5 สถาน</button>
+              <button type="button" class="home-short-tab" id="home-short-tab-11" onclick="selectHomeShort(11)">⚖️ เช็กลิสต์กฎหมาย</button>
             </div>
             <div class="home-short-header" onclick="toggleHomeShort()">
               <div class="home-short-thumb">
@@ -4782,44 +4789,20 @@ let questionsLoadPromise = null;
       updateScoreBar();
     }
 
-    const HOME_SHORTS = [{videoId:"X7MWamMfeiM",badge:"🆕 เช็กคุณสมบัติสอบ ก.พ. 2570 · Shorts",title:"🎓 จบ ม.6 หรือกำลังเรียน สมัครสอบ ก.พ. ได้ไหม?",desc:"เช็กวุฒิและคุณสมบัติผู้สมัครสอบ",iframeTitle:"เช็กคุณสมบัติ & วุฒิการศึกษา สอบ ก.พ. 2570 (กำลังเรียนอยู่/จบ ม.6 สมัครได้ไหม?)"},{videoId:"K3O9uFVpQSI",badge:"⚖️ จุดหลอกกฎหมาย ก.พ. · Shorts",title:"รมช. เป็นข้าราชการการเมืองหรือพลเรือน?",desc:"แยกประเภทข้าราชการให้ถูกก่อนตอบข้อสอบ",iframeTitle:"จุดหลอก ก.พ. ภาค ก! รมช. เป็นข้าราชการการเมืองหรือพลเรือน?"},
-      {
-        videoId: "dGPynN1QG3Y",
-        badge: "🔥 อัปเดต 2570 · YouTube Shorts",
-        title: "📅 ปฏิทินสอบ ก.พ. 2570 ภาค ก.",
-        desc: "วันสมัครสอบ e-Exam และรอบกระดาษ",
-        iframeTitle: "ปฏิทินสอบ ก.พ. 2570 ภาค ก. วันสมัครสอบ e-Exam และรอบกระดาษ"
-      },
-      {
-        videoId: "HDJbhglCzlE",
-        badge: "📋 สรุปขั้นตอนสมัคร · YouTube Shorts",
-        title: "📋 ไทม์ไลน์สมัครสอบ ก.พ. 2570",
-        desc: "สรุปครบ 4 ขั้นตอนใน 1 นาที!",
-        iframeTitle: "สรุปไทม์ไลน์สมัครสอบ ก.พ. ภาค ก. ปี 2570 ครบ 4 ขั้นตอนใน 1 นาที!"
-      },
-      {
-        videoId: "tk_-XqHkfW4",
-        isLong: true,
-        badge: "📘 ติวภาษาอังกฤษ · คลิปเต็ม",
-        title: "🔤 ติว ก.พ. อังกฤษ 2570 สรุป 4 พาร์ท + Mind Map",
-        desc: "เทคนิคทำทัน 40 นาที + ตัดตัวเลือกครบทุกพาร์ท",
-        iframeTitle: "ติว ก.พ. อังกฤษ 2570 สรุป 4 พาร์ท + Mind Map ทำทัน 40 นาที"
-      },
-      {
-        videoId: "h4_X2r_QKSw",
-        badge: "⚖️ เทียบสนามสอบ · YouTube Shorts",
-        title: "⚖️ e-Exam vs กระดาษ ก.พ. 2570 เลือกแบบไหนคุ้มกว่า?",
-        desc: "เทียบค่าสมัคร ช่วงสมัคร และรอบสอบจบใน 1 นาที",
-        iframeTitle: "e-Exam vs กระดาษ ก.พ. 2570 เลือกแบบไหนคุ้มกว่า?"
-      },
-      {
-        videoId: "7cW7wuwFurw",
-        poster: "frame0.jpg",
-        badge: "🆕 คลิปใหม่ล่าสุด · YouTube Shorts",
-        title: "🏛️ จำแม่นใน 30 วิ! ตัวเลข 15-30-90 วัน (วิ.ปกครอง)",
-        desc: "สรุประยะเวลากฎหมาย ก.พ. 2570 ที่ออกสอบบ่อยที่สุด",
-        iframeTitle: "จำแม่นใน 30 วิ! ตัวเลข 15-30-90 วัน กฎหมาย ก.พ. 2570 (วิ.ปกครอง)"
-      }, { videoId: "k6E-RvzrAS0", badge: "🧠 Mind Map สอบ ก.พ. 2570 · Shorts", title: "กาง Mind Map สอบ ก.พ. 2570! ออกอะไรบ้าง?", desc: "เลือกวิชาอ่านก่อน พร้อมวางแผนเก็บคะแนน", iframeTitle: "กาง Mind Map สอบ ก.พ. 2570! ออกอะไรบ้าง? เก็บวิชาไหนก่อนให้ผ่านรอบเดียว" }, { videoId: "4GTPCNkD8i4", badge: "📜 อัปเดตกฎหมาย ก.พ. · Shorts", title: "แผน 4 ปีเปลี่ยนเป็นแผน 5 ปี + DGA", desc: "สรุปการปรับแผนพัฒนารัฐบาลดิจิทัล", iframeTitle: "อัปเดตสอบ ก.พ.! ยกเลิกแผน 4 ปีแล้ว เปลี่ยนเป็นแผน 5 ปี + DGA" }, { videoId: "0dP7ifGL_u8", badge: "⚖️ กฎหมาย ก.พ. · Shorts", title: "มาตรา 147 vs 157 ต่างกันยังไง?", desc: "เทียบจุดต่างประมวลกฎหมายอาญาที่มักจำสลับ", iframeTitle: "มาตรา 147 vs 157 กฎหมาย ก.พ. 2570 ต่างกันยังไง? อย่าจำสลับ!" }, { videoId: "cJ4L0xNenW0", badge: "⚖️ กฎหมาย ก.พ. · Shorts", title: "โทษทางวินัย 5 สถาน + อุทธรณ์ 30 วัน", desc: "ทบทวนโทษทางวินัยเรียงจากเบาไปหนัก", iframeTitle: "โทษทางวินัย 5 สถาน เรียงเบาไปหนัก + อุทธรณ์ 30 วัน" }, { videoId: "N-xTuAJv9kg", badge: "⚖️ เช็กลิสต์กฎหมาย ก.พ. · Shorts", title: "กฎหมาย ก.พ. 6 ฉบับ ออกกี่ข้อ? ผ่านกี่คะแนน?", desc: "สรุปจำนวนข้อและเกณฑ์ผ่านภาค ก.", iframeTitle: "เช็กลิสต์กฎหมาย ก.พ. 6 ฉบับ ออกกี่ข้อ? ผ่านกี่คะแนน? (อัปเดต 2570)" },     ];
+    const HOME_SHORTS = [
+      {"videoId":"dGPynN1QG3Y","badge":"🔥 อัปเดต 2570 · YouTube Shorts","title":"📅 ปฏิทินสอบ ก.พ. 2570 ภาค ก.","desc":"วันสมัครสอบ e-Exam และรอบกระดาษ","iframeTitle":"ปฏิทินสอบ ก.พ. 2570 ภาค ก. วันสมัครสอบ e-Exam และรอบกระดาษ"},
+      {"videoId":"HDJbhglCzlE","badge":"📋 สรุปขั้นตอนสมัคร · YouTube Shorts","title":"📋 ไทม์ไลน์สมัครสอบ ก.พ. 2570","desc":"สรุปครบ 4 ขั้นตอนใน 1 นาที!","iframeTitle":"สรุปไทม์ไลน์สมัครสอบ ก.พ. ภาค ก. ปี 2570 ครบ 4 ขั้นตอนใน 1 นาที!"},
+      {"videoId":"tk_-XqHkfW4","isLong":true,"badge":"📘 ติวภาษาอังกฤษ · คลิปเต็ม","title":"🔤 ติว ก.พ. อังกฤษ 2570 สรุป 4 พาร์ท + Mind Map","desc":"เทคนิคทำทัน 40 นาที + ตัดตัวเลือกครบทุกพาร์ท","iframeTitle":"ติว ก.พ. อังกฤษ 2570 สรุป 4 พาร์ท + Mind Map ทำทัน 40 นาที"},
+      {"videoId":"h4_X2r_QKSw","badge":"⚖️ เทียบสนามสอบ · YouTube Shorts","title":"⚖️ e-Exam vs กระดาษ ก.พ. 2570 เลือกแบบไหนคุ้มกว่า?","desc":"เทียบค่าสมัคร ช่วงสมัคร และรอบสอบจบใน 1 นาที","iframeTitle":"e-Exam vs กระดาษ ก.พ. 2570 เลือกแบบไหนคุ้มกว่า?"},
+      {"videoId":"7cW7wuwFurw","poster":"frame0.jpg","badge":"🆕 คลิปใหม่ล่าสุด · YouTube Shorts","title":"🏛️ จำแม่นใน 30 วิ! ตัวเลข 15-30-90 วัน (วิ.ปกครอง)","desc":"สรุประยะเวลากฎหมาย ก.พ. 2570 ที่ออกสอบบ่อยที่สุด","iframeTitle":"จำแม่นใน 30 วิ! ตัวเลข 15-30-90 วัน กฎหมาย ก.พ. 2570 (วิ.ปกครอง)"},
+      {"videoId":"X7MWamMfeiM","badge":"🆕 เช็กคุณสมบัติสอบ ก.พ. 2570 · Shorts","title":"🎓 จบ ม.6 หรือกำลังเรียน สมัครสอบ ก.พ. ได้ไหม?","desc":"เช็กวุฒิและคุณสมบัติผู้สมัครสอบ","iframeTitle":"เช็กคุณสมบัติ & วุฒิการศึกษา สอบ ก.พ. 2570 (กำลังเรียนอยู่/จบ ม.6 สมัครได้ไหม?)"},
+      {"videoId":"K3O9uFVpQSI","badge":"⚖️ จุดหลอกกฎหมาย ก.พ. · Shorts","title":"รมช. เป็นข้าราชการการเมืองหรือพลเรือน?","desc":"แยกประเภทข้าราชการให้ถูกก่อนตอบข้อสอบ","iframeTitle":"จุดหลอก ก.พ. ภาค ก! รมช. เป็นข้าราชการการเมืองหรือพลเรือน?"},
+      {"videoId":"k6E-RvzrAS0","badge":"🧠 Mind Map สอบ ก.พ. 2570 · Shorts","title":"กาง Mind Map สอบ ก.พ. 2570! ออกอะไรบ้าง?","desc":"เลือกวิชาอ่านก่อน พร้อมวางแผนเก็บคะแนน","iframeTitle":"กาง Mind Map สอบ ก.พ. 2570! ออกอะไรบ้าง? เก็บวิชาไหนก่อนให้ผ่านรอบเดียว"},
+      {"videoId":"4GTPCNkD8i4","badge":"📜 อัปเดตกฎหมาย ก.พ. · Shorts","title":"แผน 4 ปีเปลี่ยนเป็นแผน 5 ปี + DGA","desc":"สรุปการปรับแผนพัฒนารัฐบาลดิจิทัล","iframeTitle":"อัปเดตสอบ ก.พ.! ยกเลิกแผน 4 ปีแล้ว เปลี่ยนเป็นแผน 5 ปี + DGA"},
+      {"videoId":"0dP7ifGL_u8","badge":"⚖️ กฎหมาย ก.พ. · Shorts","title":"มาตรา 147 vs 157 ต่างกันยังไง?","desc":"เทียบจุดต่างประมวลกฎหมายอาญาที่มักจำสลับ","iframeTitle":"มาตรา 147 vs 157 กฎหมาย ก.พ. 2570 ต่างกันยังไง? อย่าจำสลับ!"},
+      {"videoId":"cJ4L0xNenW0","badge":"⚖️ กฎหมาย ก.พ. · Shorts","title":"โทษทางวินัย 5 สถาน + อุทธรณ์ 30 วัน","desc":"ทบทวนโทษทางวินัยเรียงจากเบาไปหนัก","iframeTitle":"โทษทางวินัย 5 สถาน เรียงเบาไปหนัก + อุทธรณ์ 30 วัน"},
+      {"videoId":"N-xTuAJv9kg","badge":"⚖️ เช็กลิสต์กฎหมาย ก.พ. · Shorts","title":"กฎหมาย ก.พ. 6 ฉบับ ออกกี่ข้อ? ผ่านกี่คะแนน?","desc":"สรุปจำนวนข้อและเกณฑ์ผ่านภาค ก.","iframeTitle":"เช็กลิสต์กฎหมาย ก.พ. 6 ฉบับ ออกกี่ข้อ? ผ่านกี่คะแนน? (อัปเดต 2570)"}
+    ];
     let currentHomeShortIndex = 0;
 
     function selectHomeShort(idx) {
