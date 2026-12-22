@@ -3073,7 +3073,9 @@ let questionsLoadPromise = null;
       updateSolutionsCardTag();
       updateAuthUI();
       updateScoreBar();
+      const params = new URLSearchParams(location.search);
       const loadTask = loadAndRenderCategories();
+      let authReady = Promise.resolve();
       if (firebaseReady) {
         // รองรับ Redirect login บนมือถือ (V11)
         auth.getRedirectResult().then(async result => {
@@ -3104,7 +3106,9 @@ let questionsLoadPromise = null;
             alert("Login ไม่สำเร็จ: " + e.code + "\n" + e.message);
           }
         });
-        auth.onAuthStateChanged(u => {
+        let resolveInitialAuth;
+        authReady = new Promise(resolve => { resolveInitialAuth = resolve; });
+        auth.onAuthStateChanged(async u => {
           const previousUid = user?.uid;
           if (u && u.isAnonymous) {
             user = null;
@@ -3115,13 +3119,26 @@ let questionsLoadPromise = null;
           }
           if (previousUid !== user?.uid) window._userProgress = {};
           updateAuthUI();
-          if (user) loadUserProgress();
-        });
+          if (user) await loadUserProgress();
+          resolveInitialAuth();
+        }, () => resolveInitialAuth());
       } else {
         $("login-area").insertAdjacentHTML("beforeend",
           '<p style="color:#B45309;font-size:.8rem;margin-top:8px">Firebase Config ยังไม่พร้อม — Guest ใช้ได้</p>');
       }
-      await loadTask;
+      await Promise.all([loadTask, authReady]);
+      const subject = new Map([
+        ["english", "ภาษาอังกฤษ"], ["thai", "ภาษาไทย"],
+        ["math", "คณิตศาสตร์"], ["law", "กฎหมาย"]
+      ]).get(params.get("subject"));
+      if (subject && !location.hash && !params.has("mode") &&
+          allQuestions[subject]?.length && $("screen-home").classList.contains("active")) {
+        if (!user) {
+          guestMode = true;
+          updateAuthUI();
+        }
+        await startPractice(subject, false);
+      }
     }
 
     function renderCategories() {
