@@ -2217,30 +2217,43 @@
     .seo-actions #quick-start { color:#0a1936; background:#ffd334; border:2px solid #ffd334; cursor:pointer; }
     .seo-actions #quick-start:hover { background:#ffe573; border-color:#ffe573; }
     .seo-actions .seo-secondary { color:#fff; border:2px solid #cbeaff; }
-    /* Exam-day countdown — isolated from quiz controls. */
-    .ocsc-countdown { max-width:660px; margin:18px auto 4px; padding:clamp(12px,2.8vw,23px); border:1px solid #406680; border-radius:19px; background:radial-gradient(ellipse at 50% -35%,#154866 0,transparent 75%),linear-gradient(145deg,#10243b,#09172a); box-shadow:0 10px 26px #03091655; }
-    .ocsc-countdown h2 { margin:0; font-size:clamp(.94rem,2.3vw,1.25rem); color:#a9ffeb; line-height:1.4; font-weight:850; letter-spacing:.02em; }
-    .seo-home-hero .ocsc-countdown .ocsc-clock-date { margin:4px 0 9px; color:#e4f3ff; font-size:.9rem; font-weight:700; }
-    .ocsc-clock-modes { display:inline-flex; max-width:100%; padding:3px; gap:3px; border-radius:999px; background:#081729; border:1px solid #36526a; }
-    .ocsc-clock-modes button { border:0; background:none; color:#d4e6f5; font:inherit; font-size:.81rem; font-weight:750; padding:5px 12px; min-height:44px; border-radius:999px; cursor:pointer; }
+    /* Exam-day countdown — compact strip, isolated from quiz controls. */
+    .ocsc-countdown { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"title modes" "date modes" "tiles tiles" "choice choice" "note note"; align-items:center; gap:2px 12px; max-width:460px; margin:8px auto 2px; padding:5px 8px; border:1px solid #406680; border-radius:10px; background:linear-gradient(145deg,#10243b,#09172a); box-shadow:0 4px 10px #03091633; text-align:left; }
+    .ocsc-countdown h2 { grid-area:title; margin:0; font-size:.81rem; color:#a9ffeb; line-height:1.2; font-weight:800; }
+    .seo-home-hero .ocsc-countdown .ocsc-clock-date { grid-area:date; margin:0; color:#e4f3ff; font-size:.71rem; font-weight:650; line-height:1.25; }
+    .ocsc-clock-modes { grid-area:modes; justify-self:end; display:flex; padding:2px; gap:2px; border-radius:7px; background:#081729; border:1px solid #36526a; }
+    .ocsc-clock-modes button { border:0; background:none; color:#d4e6f5; font:inherit; font-size:.69rem; font-weight:750; padding:4px 6px; min-height:28px; border-radius:5px; cursor:pointer; white-space:nowrap; }
     .ocsc-clock-modes button[aria-pressed="true"] { color:#a9ffeb; background:#174258; }
-    .ocsc-clock-choice { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px 9px; margin:9px 0 0; font-size:.81rem; color:#deedf8; }
+    .ocsc-clock-choice { grid-area:choice; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 7px; margin:2px 0 0; font-size:.73rem; color:#deedf8; }
     .ocsc-clock-choice[hidden] { display:none; }
-    .ocsc-clock-choice input { max-width:100%; min-height:44px; padding:5px 9px; color:#eff9ff; background:#142943; color-scheme:dark; font:inherit; border:1px solid #527793; border-radius:8px; }
-    .ocsc-clock-tiles { display:grid; grid-template-columns:1.24fr repeat(3,minmax(0,1fr)); gap:clamp(5px,1.4vw,10px); margin:12px auto 0; max-width:490px; }
+    .ocsc-clock-choice input { max-width:100%; min-height:28px; padding:2px 6px; color:#eff9ff; background:#142943; color-scheme:dark; font:inherit; border:1px solid #527793; border-radius:5px; }
+    .ocsc-clock-tiles { grid-area:tiles; display:grid; grid-template-columns:1.2fr repeat(3,minmax(0,1fr)); gap:4px; width:100%; max-width:260px; margin:0 auto; text-align:center; }
     .ocsc-clock-unit { min-width:0; }
-    .ocsc-clock-face { position:relative; display:grid; place-items:center; height:clamp(48px,9vw,82px); overflow:hidden; border-radius:10px; border:1px solid #48728a; background:linear-gradient(180deg,#203b50 0%,#14283e 49.7%,#081626 50%,#19364a 50.5%,#102335 100%); box-shadow:inset 0 1px #ffffff14,0 6px 14px #03091670; }
+    .ocsc-clock-face { position:relative; display:grid; place-items:center; height:30px; overflow:hidden; border-radius:5px; border:1px solid #48728a; background:linear-gradient(180deg,#203b50 0%,#14283e 49.7%,#081626 50%,#19364a 50.5%,#102335 100%); }
     .ocsc-clock-face::after { content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:#06132290; pointer-events:none; }
-    .ocsc-clock-face span { display:block; color:#82f7db; text-shadow:0 0 13px #70f7d650; font:800 clamp(22px,5.3vw,49px)/1.15 ui-monospace,Consolas,"Courier New",monospace; font-variant-numeric:tabular-nums; letter-spacing:-.055em; transform-origin:center; }
-    .ocsc-clock-unit:first-child .ocsc-clock-face span { color:#effdff; text-shadow:0 0 17px #8abfff70; }
+    .ocsc-clock-face span { display:block; color:#82f7db; text-shadow:0 0 7px #70f7d650; font:800 18px/1 ui-monospace,Consolas,"Courier New",monospace; font-variant-numeric:tabular-nums; letter-spacing:-.055em; transform-origin:center; }
+    .ocsc-clock-unit:first-child .ocsc-clock-face span { color:#effdff; }
     .ocsc-clock-face .ocsc-clock-flip { animation:ocsc-clock-flip .3s ease-out; }
     @keyframes ocsc-clock-flip { from { transform:rotateX(-55deg); opacity:.65; } to { transform:rotateX(0); opacity:1; } }
     @media(prefers-reduced-motion:reduce) { .ocsc-clock-face .ocsc-clock-flip { animation:none; } }
-    .ocsc-clock-caption { display:block; margin-top:5px; font-size:.75rem; color:#dcecf7; font-weight:700; }
-    .seo-home-hero .ocsc-countdown .ocsc-clock-note { margin:9px 0 0; color:#cfdeeb; font-size:.72rem; line-height:1.45; }
+    .ocsc-clock-caption { display:block; margin-top:1px; font-size:.65rem; line-height:1.15; color:#dcecf7; font-weight:700; }
+    .seo-home-hero .ocsc-countdown .ocsc-clock-note { grid-area:note; margin:0; color:#cfdeeb; font-size:.62rem; line-height:1.35; text-align:center; }
     .ocsc-clock-source { color:#d2edff; text-decoration:underline; text-underline-offset:2px; }
-    .ocsc-countdown :focus-visible { outline:3px solid #8abfff; outline-offset:3px; }
-    @media(max-width:475px) { .ocsc-countdown { padding:11px 8px; margin-top:12px; border-radius:13px; } .ocsc-clock-modes button { padding:5px 9px; } .ocsc-clock-caption { font-size:.71rem; } }
+    .ocsc-countdown :focus-visible { outline:2px solid #8abfff; outline-offset:2px; }
+    @media(max-width:760px) {
+      .ocsc-countdown { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"title modes" "date modes" "tiles tiles" "choice choice" "note note"; gap:3px 5px; margin-top:8px; padding:5px 7px; }
+      .ocsc-countdown h2 { font-size:.72rem; }
+      .seo-home-hero .ocsc-countdown .ocsc-clock-date { font-size:.68rem; }
+      .ocsc-clock-modes button { font-size:.65rem; padding:3px 5px; }
+      .ocsc-clock-tiles { max-width:230px; }
+      .ocsc-clock-face { height:25px; }
+      .ocsc-clock-face span { font-size:16px; }
+    }
+    @media(max-width:365px) {
+      .ocsc-countdown { grid-template-columns:minmax(0,1fr); grid-template-areas:"date" "tiles" "modes" "choice" "note"; gap:3px; padding:4px; text-align:center; }
+      .ocsc-countdown h2 { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
+      .ocsc-clock-modes { justify-self:center; }
+    }
     .seo-mock-card { display:flex; align-items:center; gap:14px; padding:16px 20px; border:1px solid #d7e8ee; border-radius:16px; background:#f7fcff; color:#071942; margin:12px 0 8px; }
     .seo-mock-card h2 { margin:0 0 7px; color:#071942; font-size:clamp(1.12rem,2vw,1.45rem); }
     .seo-mock-icon { font-size:clamp(1.5rem,4vw,2.3rem); }
