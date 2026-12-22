@@ -2217,6 +2217,30 @@
     .seo-actions #quick-start { color:#0a1936; background:#ffd334; border:2px solid #ffd334; cursor:pointer; }
     .seo-actions #quick-start:hover { background:#ffe573; border-color:#ffe573; }
     .seo-actions .seo-secondary { color:#fff; border:2px solid #cbeaff; }
+    /* Exam-day countdown — isolated from quiz controls. */
+    .ocsc-countdown { max-width:660px; margin:18px auto 4px; padding:clamp(12px,2.8vw,23px); border:1px solid #406680; border-radius:19px; background:radial-gradient(ellipse at 50% -35%,#154866 0,transparent 75%),linear-gradient(145deg,#10243b,#09172a); box-shadow:0 10px 26px #03091655; }
+    .ocsc-countdown h2 { margin:0; font-size:clamp(.94rem,2.3vw,1.25rem); color:#a9ffeb; line-height:1.4; font-weight:850; letter-spacing:.02em; }
+    .seo-home-hero .ocsc-countdown .ocsc-clock-date { margin:4px 0 9px; color:#e4f3ff; font-size:.9rem; font-weight:700; }
+    .ocsc-clock-modes { display:inline-flex; max-width:100%; padding:3px; gap:3px; border-radius:999px; background:#081729; border:1px solid #36526a; }
+    .ocsc-clock-modes button { border:0; background:none; color:#d4e6f5; font:inherit; font-size:.81rem; font-weight:750; padding:5px 12px; min-height:44px; border-radius:999px; cursor:pointer; }
+    .ocsc-clock-modes button[aria-pressed="true"] { color:#a9ffeb; background:#174258; }
+    .ocsc-clock-choice { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px 9px; margin:9px 0 0; font-size:.81rem; color:#deedf8; }
+    .ocsc-clock-choice[hidden] { display:none; }
+    .ocsc-clock-choice input { max-width:100%; min-height:44px; padding:5px 9px; color:#eff9ff; background:#142943; color-scheme:dark; font:inherit; border:1px solid #527793; border-radius:8px; }
+    .ocsc-clock-tiles { display:grid; grid-template-columns:1.24fr repeat(3,minmax(0,1fr)); gap:clamp(5px,1.4vw,10px); margin:12px auto 0; max-width:490px; }
+    .ocsc-clock-unit { min-width:0; }
+    .ocsc-clock-face { position:relative; display:grid; place-items:center; height:clamp(48px,9vw,82px); overflow:hidden; border-radius:10px; border:1px solid #48728a; background:linear-gradient(180deg,#203b50 0%,#14283e 49.7%,#081626 50%,#19364a 50.5%,#102335 100%); box-shadow:inset 0 1px #ffffff14,0 6px 14px #03091670; }
+    .ocsc-clock-face::after { content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:#06132290; pointer-events:none; }
+    .ocsc-clock-face span { display:block; color:#82f7db; text-shadow:0 0 13px #70f7d650; font:800 clamp(22px,5.3vw,49px)/1.15 ui-monospace,Consolas,"Courier New",monospace; font-variant-numeric:tabular-nums; letter-spacing:-.055em; transform-origin:center; }
+    .ocsc-clock-unit:first-child .ocsc-clock-face span { color:#effdff; text-shadow:0 0 17px #8abfff70; }
+    .ocsc-clock-face .ocsc-clock-flip { animation:ocsc-clock-flip .3s ease-out; }
+    @keyframes ocsc-clock-flip { from { transform:rotateX(-55deg); opacity:.65; } to { transform:rotateX(0); opacity:1; } }
+    @media(prefers-reduced-motion:reduce) { .ocsc-clock-face .ocsc-clock-flip { animation:none; } }
+    .ocsc-clock-caption { display:block; margin-top:5px; font-size:.75rem; color:#dcecf7; font-weight:700; }
+    .seo-home-hero .ocsc-countdown .ocsc-clock-note { margin:9px 0 0; color:#cfdeeb; font-size:.72rem; line-height:1.45; }
+    .ocsc-clock-source { color:#d2edff; text-decoration:underline; text-underline-offset:2px; }
+    .ocsc-countdown :focus-visible { outline:3px solid #8abfff; outline-offset:3px; }
+    @media(max-width:475px) { .ocsc-countdown { padding:11px 8px; margin-top:12px; border-radius:13px; } .ocsc-clock-modes button { padding:5px 9px; } .ocsc-clock-caption { font-size:.71rem; } }
     .seo-mock-card { display:flex; align-items:center; gap:14px; padding:16px 20px; border:1px solid #d7e8ee; border-radius:16px; background:#f7fcff; color:#071942; margin:12px 0 8px; }
     .seo-mock-card h2 { margin:0 0 7px; color:#071942; font-size:clamp(1.12rem,2vw,1.45rem); }
     .seo-mock-icon { font-size:clamp(1.5rem,4vw,2.3rem); }
@@ -2262,6 +2286,25 @@
         <h1 id="seo-home-title">ฝึกสอบ ก.พ. ภาค ก. 2570 ฟรี <strong>400 ข้อ</strong></h1>
         <p class="seo-subjects">คณิต • ไทย • อังกฤษ • กฎหมาย</p>
         <p>ลอง 5 ข้อแรกได้เลย ไม่ต้องล็อกอิน</p>
+        <section class="ocsc-countdown" id="ocsc-countdown" aria-labelledby="ocsc-countdown-title">
+          <h2 id="ocsc-countdown-title">⏳ นับถอยหลังวันสอบ ก.พ. 2570</h2>
+          <p class="ocsc-clock-date" id="ocsc-clock-date">รอบกระดาษ · 25 กรกฎาคม 2570</p>
+          <div class="ocsc-clock-modes" aria-label="เลือกรูปแบบสอบ">
+            <button type="button" id="ocsc-clock-paper" aria-pressed="true">Paper &amp; Pencil</button>
+            <button type="button" id="ocsc-clock-electronic" aria-pressed="false">e-Exam</button>
+          </div>
+          <div class="ocsc-clock-choice" id="ocsc-clock-choice" hidden>
+            <label for="ocsc-clock-personal">เลือกวันสอบตามบัตรของคุณ</label>
+            <input type="date" id="ocsc-clock-personal" min="2027-01-01" max="2027-12-31">
+          </div>
+          <div class="ocsc-clock-tiles" role="timer" aria-live="off" aria-label="เวลาที่เหลือก่อนถึงวันสอบ">
+            <div class="ocsc-clock-unit"><div class="ocsc-clock-face"><span id="ocsc-clock-days">—</span></div><span class="ocsc-clock-caption">วัน</span></div>
+            <div class="ocsc-clock-unit"><div class="ocsc-clock-face"><span id="ocsc-clock-hours">—</span></div><span class="ocsc-clock-caption">ชั่วโมง</span></div>
+            <div class="ocsc-clock-unit"><div class="ocsc-clock-face"><span id="ocsc-clock-minutes">—</span></div><span class="ocsc-clock-caption">นาที</span></div>
+            <div class="ocsc-clock-unit"><div class="ocsc-clock-face"><span id="ocsc-clock-seconds">—</span></div><span class="ocsc-clock-caption">วินาที</span></div>
+          </div>
+          <p class="ocsc-clock-note"><span id="ocsc-clock-status">นับถึงต้นวันสอบ (00:00 น. เวลาไทย) ไม่ใช่เวลาเริ่มสอบในบัตร</span> · <a id="ocsc-clock-source" class="ocsc-clock-source" href="https://s3-bkk.nipa.cloud/job3ocsc-pub/OcscNews/336901_20261127_01.pdf" target="_blank" rel="noopener">ตรวจประกาศ ก.พ.</a></p>
+        </section>
         <div class="seo-actions">
           <button type="button" id="quick-start">ลองทำฟรี 5 ข้อ</button>
           <a class="seo-secondary" href="./mock-test.html">ดูโหมดสอบจำลอง</a>
@@ -5784,6 +5827,61 @@ let questionsLoadPromise = null;
       }
 
       document.getElementById("quick-start").addEventListener("click", startRound);
+    })();
+  </script>
+  <script>
+    (() => {
+      const get = suffix => document.getElementById("ocsc-clock-" + suffix);
+      const paperDay = "2027-07-25";
+      const labels = ["days", "hours", "minutes", "seconds"];
+      const paperSource = "https://s3-bkk.nipa.cloud/job3ocsc-pub/OcscNews/336901_20261127_01.pdf";
+      const electronicSource = "https://s3-bkk.nipa.cloud/job3ocsc-pub/OcscNews/326901_20261127_01.pdf";
+      const dayText = new Intl.DateTimeFormat("th-TH-u-ca-buddhist", { day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Bangkok" });
+      let selected = "paper";
+      const thaiMidnight = day => {
+        if (!/^2027-\d{2}-\d{2}$/.test(day || "")) return NaN;
+        const timestamp = Date.parse(day + "T00:00:00+07:00");
+        return Number.isFinite(timestamp) && new Date(timestamp + 7 * 3600000).toISOString().slice(0, 10) === day ? timestamp : NaN;
+      };
+      function paint(name, value) {
+        const element = get(name);
+        const text = typeof value === "number" ? String(value).padStart(2, "0") : value;
+        if (element.textContent === text) return;
+        element.textContent = text;
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          element.classList.remove("ocsc-clock-flip");
+          void element.offsetWidth;
+          element.classList.add("ocsc-clock-flip");
+        }
+      }
+      function update() {
+        const date = get("date"), status = get("status");
+        const target = thaiMidnight(selected === "paper" ? paperDay : get("personal").value);
+        if (!Number.isFinite(target)) {
+          date.textContent = "e-Exam · ยังไม่ได้เลือกวันสอบ";
+          labels.forEach(name => paint(name, "—"));
+          status.textContent = "เลือกวันที่ตามบัตรสอบของคุณเท่านั้น";
+          return;
+        }
+        const now = Date.now();
+        date.textContent = (selected === "paper" ? "รอบกระดาษ" : "e-Exam") + " · " + dayText.format(target);
+        const remaining = Math.max(0, Math.ceil((target - now) / 1000));
+        [Math.floor(remaining / 86400), Math.floor(remaining % 86400 / 3600), Math.floor(remaining % 3600 / 60), remaining % 60].forEach((value, i) => paint(labels[i], value));
+        status.textContent = now < target ? "นับถึงต้นวันสอบ (00:00 น. เวลาไทย) ไม่ใช่เวลาเริ่มสอบในบัตร" : now < target + 86400000 ? "ถึงวันสอบแล้ว ขอให้โชคดี! ตรวจเวลาเข้าสอบจากบัตรของคุณ" : "ผ่านวันสอบที่เลือกแล้ว โปรดตรวจประกาศล่าสุด";
+      }
+      function select(mode) {
+        selected = mode;
+        get("paper").setAttribute("aria-pressed", String(mode === "paper"));
+        get("electronic").setAttribute("aria-pressed", String(mode === "electronic"));
+        get("choice").hidden = mode === "paper";
+        get("source").href = mode === "paper" ? paperSource : electronicSource;
+        update();
+      }
+      get("paper").addEventListener("click", () => select("paper"));
+      get("electronic").addEventListener("click", () => select("electronic"));
+      get("personal").addEventListener("change", update);
+      update();
+      window.setInterval(update, 1000);
     })();
   </script>
 </body>
