@@ -27,7 +27,9 @@
       link_position: link.dataset.position || 'related'
     };
     if (isVideo) params.video_id = candidate;
-    window.gtag('event', isVideo ? 'click_youtube' :
-      url.searchParams.get('sub_confirmation') === '1' ? 'click_subscribe' : 'click_youtube_channel', params);
+    const name = isVideo ? 'click_youtube' :
+      url.searchParams.get('sub_confirmation') === '1' ? 'click_subscribe' : 'click_youtube_channel';
+    window.gtag('event', name, params);
+    if (typeof window.cpdCapture === 'function') window.cpdCapture(name, params);
   }
 })();

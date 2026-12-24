@@ -2274,6 +2274,7 @@
   <script>
     window.trackEvent = function (name, params) {
       if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+      if (typeof window.cpdCapture === "function") window.cpdCapture(name, params || {});
     };
   </script>
   <script defer src="./assets/youtube-outbound.js"></script>
