@@ -2937,6 +2937,20 @@ let questionsLoadPromise = null;
       return copy.slice(0, Math.min(n, copy.length));
     }
 
+    // Quality V2: select complete five-question reading blocks.
+    // Keep original bank IDs and order; grouped selections intentionally have new mock ordering.
+    function pickReadingBlocks(pool, count, rnd) {
+      const blocks = new Map();
+      for (const q of pool) {
+        if (q.stimulus?.kind !== "passage" || !q.stimulus.id) continue;
+        if (!blocks.has(q.stimulus.id)) blocks.set(q.stimulus.id, []);
+        blocks.get(q.stimulus.id).push(q);
+      }
+      const complete = [...blocks.values()].filter(block => block.length === 5);
+      if (count % 5 !== 0 || complete.length < count / 5) throw new Error("คลังบทอ่านไม่ครบ");
+      return sample(complete, count / 5, rnd).flatMap(block => block.slice().sort((a, b) => a.id.localeCompare(b.id)));
+    }
+
     function buildMockSet(setNo) {
       const rnd = mulberry32(1000 + setNo * 9973);
       const used = new Set();
@@ -2962,7 +2976,11 @@ let questionsLoadPromise = null;
           pool = pool.concat(extra);
         }
 
-        const picked = sample(pool, qta.count, rnd);
+        const groupedReading = qta.label === "บทความสั้น+ยาว" || qta.label === "Reading";
+        let picked = groupedReading ? pickReadingBlocks(pool, qta.count, rnd) : sample(pool, qta.count, rnd);
+        // Keep the five table questions together and list them in bank-ID order.
+        if (qta.label === "ตาราง") picked = picked.slice().sort((a, b) => a.id.localeCompare(b.id));
+        if (picked.length !== qta.count) throw new Error("ชุดข้อสอบไม่ครบ: " + qta.label);
         picked.forEach(q => {
           used.add(q.id);
           // clone + optional shuffle choices for the set
@@ -4169,16 +4187,22 @@ let questionsLoadPromise = null;
         const ok = await loadQuestionsData();
         if (!ok) return;
       }
+      let candidate;
+      try {
+        candidate = buildMockSet(setNo);
+        if (candidate.length !== 100 || new Set(candidate.map(q => q.id)).size !== 100) throw new Error("ชุดข้อสอบต้องมี 100 ข้อไม่ซ้ำกัน");
+      } catch (err) {
+        alert("ไม่สามารถเริ่ม Mock Test: " + err.message);
+        console.error(err);
+        return;
+      }
       setReviewMode(false);
       window._epPracticeMode = false;
       mockSetNo = setNo;
       mockEducation = $("mock-education")?.value === "masters" ? "masters" : "standard";
       mode = "mock";
       mockSubmitted = false;
-      questions = buildMockSet(setNo);
-      if (questions.length < 80) {
-        alert("ชุดข้อสอบสร้างได้ไม่ครบ (มี " + questions.length + " ข้อ) ตรวจคลังข้อมูล");
-      }
+      questions = candidate;
       currentCategory = "MOCK_" + setNo;
       window.trackEvent && window.trackEvent("start_exam", { exam_type: "mock", set_no: setNo });
       currentIndex = 0; answers = {}; checked = {}; score = 0;
@@ -4324,7 +4348,45 @@ let questionsLoadPromise = null;
       $("q-counter").textContent = `ข้อ ${currentIndex + 1} / ${questions.length}`;
       $("progress-fill").style.width = `${((currentIndex) / questions.length) * 100}%`;
       $("section-tag").textContent = q._section ? `${q._section} · ${q._label || q.subtopic || ""}` : (q.subtopic || currentCategory || "");
-      $("q-text").textContent = q.question;
+      const qText = $("q-text");
+      qText.textContent = "";
+      if (q.stimulus && q.prompt) {
+        if (q.stimulus.kind === "table" && Array.isArray(q.stimulus.rows)) {
+          const tableWrap = document.createElement("div");
+          tableWrap.style.overflowX = "auto";
+          const table = document.createElement("table");
+          table.style.cssText = "border-collapse:collapse;width:100%;font-size:.9em;margin-bottom:12px";
+          const caption = document.createElement("caption");
+          caption.textContent = q.stimulus.title || "ตารางข้อมูล";
+          caption.style.cssText = "font-weight:700;text-align:left;padding:4px 0";
+          table.appendChild(caption);
+          const body = document.createElement("tbody");
+          q.stimulus.rows.forEach((row, ri) => {
+            const tr = document.createElement("tr");
+            row.forEach((value, ci) => {
+              const cell = document.createElement(!ri || !ci ? "th" : "td");
+              if (!ri) cell.scope = "col"; else if (!ci) cell.scope = "row";
+              cell.style.cssText = "border:1px solid #cbd5e1;padding:6px;text-align:center";
+              cell.textContent = value;
+              tr.appendChild(cell);
+            });
+            body.appendChild(tr);
+          });
+          table.appendChild(body);
+          tableWrap.appendChild(table);
+          qText.appendChild(tableWrap);
+        } else {
+          const reading = document.createElement("div");
+          reading.style.cssText = "white-space:pre-wrap;border-left:3px solid #14847b;padding:8px 12px;margin:0 0 12px;font-weight:400;line-height:1.65";
+          reading.textContent = q.stimulus.text || "";
+          qText.appendChild(reading);
+        }
+        const prompt = document.createElement("div");
+        prompt.textContent = q.prompt;
+        qText.appendChild(prompt);
+      } else {
+        qText.textContent = q.question;
+      }
 
       const letters = ["ก", "ข", "ค", "ง"];
       const box = $("choices");
@@ -4341,7 +4403,13 @@ let questionsLoadPromise = null;
           if (i === answers[currentIndex]) div.classList.add(i === q.answerIndex ? "correct" : "wrong");
           if (i === q.answerIndex) div.classList.add("correct");
         }
-        div.innerHTML = `<span class="choice-letter">${letters[i]}</span><span>${text}</span>`;
+        const letter = document.createElement("span");
+        letter.className = "choice-letter";
+        letter.textContent = letters[i];
+        const value = document.createElement("span");
+        value.textContent = text;
+        div.appendChild(letter);
+        div.appendChild(value);
         if (reviewing) {
           div.style.cursor = "default";
         } else {
@@ -4366,7 +4434,7 @@ let questionsLoadPromise = null;
       const expYt = $("explanation-yt");
       const expYtLink = $("explanation-yt-link");
       let clip = null;
-      if (mode === "practice" && already && !reviewing) {
+      if (mode === "practice" && already && !reviewing && q.videoCompatible !== false) {
         if (currentCategory === "คณิตศาสตร์" || currentCategory === "ภาษาไทย") {
           const origIdx = (allQuestions[currentCategory] || []).findIndex(item => item.id === q.id);
           if (origIdx >= 0) {
