@@ -172,7 +172,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "I wish I _____ taller.",
-    "explanation": "wish + were",
+    "explanation": "I wish + ประธาน + past subjunctive ใช้กับความปรารถนาที่ตรงข้ามความจริงในปัจจุบัน จึงเลือก were ในตัวเลือกนี้",
     "choices": [
       "been",
       "were",
@@ -241,15 +241,16 @@
     "id": "E018",
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
-    "question": "There _____ a lot of people at the party.",
-    "explanation": "a lot of people = พหูพจน์",
+    "question": "There _____ a lot of people at the party last night.",
+    "explanation": "last night ระบุเวลาอดีต และ a lot of people เป็นพหูพจน์ จึงใช้ were",
     "choices": [
       "was",
       "were",
       "be",
       "is"
     ],
-    "answerIndex": 1
+    "answerIndex": 1,
+    "videoCompatible": false
   },
   {
     "id": "E019",
@@ -340,7 +341,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "He denied _____ the money.",
-    "explanation": "deny + V-ing",
+    "explanation": "deny ตามด้วย gerund (กริยาเติม -ing) ในประโยคนี้จึงใช้ stealing หมายถึงปฏิเสธว่าไม่ได้ขโมยเงิน",
     "choices": [
       "steal",
       "stole",
@@ -536,14 +537,15 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "The meeting was _____ until next week.",
-    "explanation": "postponed = เลื่อนออกไป",
+    "explanation": "postpone a meeting หมายถึงเลื่อนการประชุมออกไป ในประโยคกรรมวาจกจึงใช้ was postponed until next week",
     "choices": [
       "postponed",
       "proposed",
       "pretended",
-      "preponed"
+      "promoted"
     ],
-    "answerIndex": 0
+    "answerIndex": 0,
+    "videoCompatible": false
   },
   {
     "id": "E040",
@@ -662,7 +664,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "He is _____ in three languages.",
-    "explanation": "fluent in",
+    "explanation": "fluent in + ภาษา หมายถึงใช้ภาษานั้นได้คล่อง จึงเลือก fluent ซึ่งเป็นคำคุณศัพท์ขยายประธานหลัง is",
     "choices": [
       "flowing",
       "fluent",
@@ -690,7 +692,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "Please keep me _____ of any changes.",
-    "explanation": "keep informed",
+    "explanation": "keep + กรรม + past participle: keep me informed หมายถึงแจ้งให้ฉันทราบอยู่เสมอ",
     "choices": [
       "informed",
       "information",

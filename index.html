@@ -3314,26 +3314,30 @@ let questionsLoadPromise = null;
     }
 
     async function saveProgress() {
-      if (!user || !firebaseReady || mode !== "practice" || !currentCategory || window._epPracticeMode) return;
+      if (!user || !firebaseReady || mode !== "practice" || !currentCategory ||
+          window._epPracticeMode || practiceReturnScreen === "weak-list" || questions.length !== 100) return;
       try {
+        const uid = user.uid, category = currentCategory;
         const answersObj = {}, checkedObj = {};
         Object.keys(answers).forEach(k => answersObj[String(k)] = answers[k]);
         Object.keys(checked).forEach(k => checkedObj[String(k)] = true);
-        const session = questions.map(q => ({ id: q.id, choices: q.choices, answerIndex: q.answerIndex }));
-        await db.collection("users").doc(user.uid).set({
+        const session = questions.map(q => ({ id: q.id, choices: [...q.choices], answerIndex: q.answerIndex }));
+        const progressEntry = {
+          bankRevision: PRACTICE_BANK_REVISION,
+          score, totalAnswered: Object.keys(checked).length, currentIndex,
+          answers: answersObj, checked: checkedObj, session,
+          finished: Object.keys(checked).length >= questions.length
+        };
+        await db.collection("users").doc(uid).set({
           email: user.email || "",
           displayName: user.displayName || "",
           photoURL: user.photoURL || null,
           lastLoginAt: firebase.firestore.FieldValue.serverTimestamp(),
-          progress: {
-            [currentCategory]: {
-              score, totalAnswered: Object.keys(checked).length, currentIndex,
-              answers: answersObj, checked: checkedObj, session,
-              finished: Object.keys(checked).length >= questions.length && questions.length > 0,
-              lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
-            }
-          }
+          progress: { [category]: { ...progressEntry, lastUpdated: firebase.firestore.FieldValue.serverTimestamp() } }
         }, { merge: true });
+        if (user?.uid === uid) {
+          window._userProgress = { ...(window._userProgress || {}), [category]: progressEntry };
+        }
       } catch (e) { console.warn(e); }
     }
 
@@ -4225,10 +4229,15 @@ let questionsLoadPromise = null;
       const pool = (allQuestions[key] || []).slice(start, start + 5).map(q => ({
         ...q, choices: [...q.choices], answerIndex: q.answerIndex
       }));
-      if (!pool.length) { alert("ยังไม่มีข้อสอบสำหรับตอนนี้"); return; }
+      if (!Number.isInteger(epNum) || epNum < 1 || epNum > 20 || pool.length !== 5) { alert("ยังไม่มีข้อสอบสำหรับตอนนี้"); return; }
+      if (pool.some(q => q.videoCompatible === false)) {
+        if (!confirm("ข้อสอบบางข้อปรับปรุงจากคลิปเดิมแล้ว ให้ยึดโจทย์และเฉลยในเว็บเวอร์ชันนี้ ต้องการฝึกต่อหรือไม่?")) return;
+      }
       setReviewMode(false);
       mode = "practice";
       window._epPracticeMode = true;
+      practiceReturnScreen = "result";
+      mockSubmitted = false;
       if (typeof resetHelpersForQuiz === "function") resetHelpersForQuiz();
       stopTimer();
       $("timer").style.display = "none";
@@ -4246,64 +4255,98 @@ let questionsLoadPromise = null;
       updateScoreBar();
     }
 
+    // Subject Practice V2: the original bank order is retained for video EP numbering.
+    const PRACTICE_BANK_REVISION = "quality-v2-subject-20261228";
+    function clonePracticeQuestion(q) {
+      return { ...q, choices: [...q.choices], answerIndex: q.answerIndex };
+    }
+    function fullPracticePool(key, randomized = false, rnd = Math.random) {
+      const source = allQuestions[key] || [];
+      if (source.length !== 100 || new Set(source.map(q => q.id)).size !== 100) {
+        throw new Error("ข้อสอบรายวิชาต้องมี 100 ข้อไม่ซ้ำกัน");
+      }
+      const pool = source.map(clonePracticeQuestion);
+      if (!randomized) return pool;
+      const blocks = [], shared = new Map();
+      for (const q of pool) {
+        const id = q.stimulus?.id;
+        if (!id) { blocks.push([q]); continue; }
+        if (!shared.has(id)) { const block = []; shared.set(id, block); blocks.push(block); }
+        shared.get(id).push(q);
+      }
+      shuffleInPlace(blocks, rnd);
+      return blocks.flat().map(q => {
+        const correct = q.choices[q.answerIndex];
+        shuffleInPlace(q.choices, rnd);
+        q.answerIndex = q.choices.indexOf(correct);
+        return q;
+      });
+    }
+    function restorePracticePool(pool, prog) {
+      if (prog?.bankRevision !== PRACTICE_BANK_REVISION || !Array.isArray(prog.session) ||
+          prog.session.length !== pool.length || new Set(prog.session.map(x => x?.id)).size !== pool.length) return null;
+      const byId = new Map(pool.map(q => [q.id, q]));
+      const restored = [];
+      for (const saved of prog.session) {
+        const base = byId.get(saved.id);
+        if (!base || !Array.isArray(saved.choices) || saved.choices.length !== 4 ||
+            new Set(saved.choices).size !== 4 || !saved.choices.every(c => base.choices.includes(c)) ||
+            !Number.isInteger(saved.answerIndex) || saved.choices[saved.answerIndex] !== base.choices[base.answerIndex]) return null;
+        restored.push({ ...base, choices: [...saved.choices], answerIndex: saved.answerIndex });
+      }
+      return restored;
+    }
+
     async function startPractice(key, doShuffle) {
       if (!questionsLoaded) {
         const ok = await loadQuestionsData();
         if (!ok) return;
       }
+      let pool;
+      try { pool = fullPracticePool(key, !!doShuffle && !!user); }
+      catch (err) { alert(err.message); return; }
+
+      const prog = (window._userProgress || {})[key];
+      const hasPending = user && prog && !prog.finished && (prog.totalAnswered || 0) > 0;
+      let restored = null;
+      if (hasPending && !doShuffle) {
+        restored = restorePracticePool(pool, prog);
+        if (!restored) {
+          if (!confirm("คลังข้อสอบได้รับการปรับปรุงหรือข้อมูลรอบเดิมไม่เข้ากัน จึงไม่สามารถนำคำตอบเดิมมาใช้ได้\nตกลง = เริ่มรอบใหม่ (แทนความคืบหน้ารอบเดิม) · ยกเลิก = เก็บข้อมูลเดิมไว้")) return;
+        } else if (!confirm(`พบความคืบหน้า\nทำไปแล้ว ${prog.totalAnswered} ข้อ\nตกลง = ทำต่อ · ยกเลิก = เริ่มใหม่`)) {
+          restored = null;
+        }
+      }
+
       setReviewMode(false);
       window._epPracticeMode = false;
+      practiceReturnScreen = "result";
       mode = "practice";
+      mockSubmitted = false;
       if (typeof resetHelpersForQuiz === "function") resetHelpersForQuiz();
       stopTimer();
       $("timer").style.display = "none";
       $("btn-submit-mock").style.display = "none";
       $("btn-shuffle").style.display = user ? "block" : "none";
       $("btn-shuffle").disabled = !user;
-
       currentCategory = key;
       window.trackEvent && window.trackEvent("start_exam", { exam_type: "practice", category: key });
-      let pool = (allQuestions[key] || []).map(q => ({
-        ...q, choices: [...q.choices], answerIndex: q.answerIndex
-      }));
-      if (!pool.length) { alert("ไม่มีข้อสอบ"); return; }
-
-      const prog = (window._userProgress || {})[key];
-      const canResume = user && prog && prog.session && prog.session.length && !prog.finished && (prog.totalAnswered||0) > 0;
-      if (canResume && !doShuffle) {
-        if (confirm(`พบความคืบหน้า\\nทำไปแล้ว ${prog.totalAnswered} ข้อ (ถูก ${prog.score||0})\\nตกลง=ทำต่อ · ยกเลิก=เริ่มใหม่`)) {
-          const byId = {};
-          pool.forEach(q => byId[q.id] = q);
-          questions = prog.session.map(s => {
-            const base = byId[s.id] || {};
-            return { ...base, id: s.id, choices: s.choices, answerIndex: s.answerIndex,
-              question: base.question || "", explanation: base.explanation || "" };
-          });
-          currentIndex = Math.min(prog.currentIndex || 0, questions.length - 1);
-          score = prog.score || 0;
-          answers = {}; checked = {};
-          if (prog.answers) Object.keys(prog.answers).forEach(k => answers[Number(k)] = prog.answers[k]);
-          if (prog.checked) Object.keys(prog.checked).forEach(k => checked[Number(k)] = true);
-          $("q-cat").textContent = key + " (ทำต่อ)";
-          showScreen("quiz"); renderQuestion(); updateScoreBar();
-          return;
+      questions = restored || pool;
+      currentIndex = 0; answers = {}; checked = {}; score = 0;
+      if (restored) {
+        currentIndex = Math.max(0, Math.min(Number.isInteger(prog.currentIndex) ? prog.currentIndex : 0, questions.length - 1));
+        for (const [k, value] of Object.entries(prog.answers || {})) {
+          const i = Number(k);
+          if (String(i) !== k || !Number.isInteger(i) || i < 0 || i >= questions.length ||
+              !Number.isInteger(value) || value < 0 || value > 3 || prog.checked?.[k] !== true) continue;
+          answers[i] = value;
+          checked[i] = true;
+          if (value === questions[i].answerIndex) score++;
         }
       }
-
-      if (doShuffle && user) {
-        const rnd = Math.random;
-        shuffleInPlace(pool, rnd);
-        pool.forEach(q => {
-          const correct = q.choices[q.answerIndex];
-          shuffleInPlace(q.choices, rnd);
-          q.answerIndex = q.choices.indexOf(correct);
-        });
-      }
-      questions = pool;
-      currentIndex = 0; answers = {}; checked = {}; score = 0;
-      $("q-cat").textContent = key;
+      $("q-cat").textContent = key + (restored ? " (ทำต่อ)" : "");
       showScreen("quiz"); renderQuestion(); updateScoreBar();
-      if (user) saveProgress();
+      if (user && !restored) saveProgress();
     }
 
     function shuffleNow() {
@@ -5536,21 +5579,25 @@ let questionsLoadPromise = null;
         return;
       }
       pool = pool.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(15, pool.length));
+      setReviewMode(false);
+      window._epPracticeMode = true; // short topic practice must not overwrite the full subject session
       mode = "practice";
       mockSubmitted = false;
-      questions = pool.map(q => {
-        const copy = Object.assign({}, q);
-        copy._label = t.label;
-        copy._section = t.section;
-        return copy;
-      });
-      answers = new Array(questions.length).fill(null);
-      currentQ = 0;
-      score = 0;
+      currentCategory = cat;
+      questions = pool.map(q => ({
+        ...clonePracticeQuestion(q), _label: t.label, _section: t.section
+      }));
+      answers = {}; checked = {}; currentIndex = 0; score = 0;
       practiceReturnScreen = "weak-list";
-      if (typeof stopTimer === "function") stopTimer();
+      stopTimer();
+      $("q-cat").textContent = t.label || cat;
+      $("timer").style.display = "none";
+      $("btn-submit-mock").style.display = "none";
+      $("btn-shuffle").style.display = "none";
+      $("btn-shuffle").disabled = true;
       showScreen("quiz");
-      if (typeof renderQuiz === "function") renderQuiz();
+      renderQuestion();
+      updateScoreBar();
     }
 
 
