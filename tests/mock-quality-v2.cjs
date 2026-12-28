@@ -13,8 +13,14 @@ const expected={"คณิตศาสตร์":35,"ภาษาไทย":15,"
 let occurrences=0;const signatures=new Set();
 for(let n=1;n<=20;n++){
 const qs=make(n), repeat=make(n);assert.equal(qs.length,100);assert.equal(new Set(qs.map(q=>q.id)).size,100);assert.equal(JSON.stringify(qs),JSON.stringify(repeat));signatures.add(JSON.stringify(qs.map(q=>q.id)));
-const counts={};for(const q of qs){seen.add(q.id);counts[q.category]=(counts[q.category]||0)+1;const src=ids.get(q.id);assert.equal(q.choices[q.answerIndex],src.choices[src.answerIndex]);assert.equal(new Set(q.choices).size,4);assert.ok(q._section&&q._label)}
+const counts={};for(const q of qs){seen.add(q.id);counts[q.category]=(counts[q.category]||0)+1;const src=ids.get(q.id);if(q._label==="เรียงประโยค"){
+const semantic=(z,seq)=>{const p=Object.fromEntries([...z.question.matchAll(/\(([1-4])\)\s*([^]*?)(?=\([1-4]\)|$)/g)].map(m=>[m[1],m[2].trim()]));return seq.split("-").map(n=>p[n]).join("|")};
+assert.equal(semantic(q,q.choices[q.answerIndex]),semantic(src,src.choices[src.answerIndex]));
+assert.deepEqual(q.choices.map(c=>semantic(q,c)).sort().join("~"),src.choices.map(c=>semantic(src,c)).sort().join("~"));
+assert.ok(q.explanation.includes(q.choices[q.answerIndex]));assert.equal(q.videoCompatible,false);
+}else assert.equal(q.choices[q.answerIndex],src.choices[src.answerIndex]);assert.equal(new Set(q.choices).size,4);assert.ok(q._section&&q._label)}
 assert.deepEqual(counts,expected);
+assert.equal(new Set(qs.slice(35,40).map(q=>q.choices[q.answerIndex])).size,5);
 const table=qs.slice(10,15);assert.ok(table.every(q=>q.stimulus?.id==="math-sales-01"));for(const [start,kind] of [[40,"th-reading-"],[65,"en-reading-"]]){const block=qs.slice(start,start+10),g1=block[0].stimulus.id,g2=block[5].stimulus.id;assert.ok(g1.startsWith(kind)&&g2.startsWith(kind)&&g1!==g2);assert.ok(block.slice(0,5).every(q=>q.stimulus.id===g1));assert.ok(block.slice(5).every(q=>q.stimulus.id===g2));}
 const scoreKey=qs.map(q=>q.answerIndex);assert.equal(qs.filter((q,i)=>scoreKey[i]===q.answerIndex).length,100);assert.equal(qs.filter((q,i)=>(scoreKey[i]+1)%4===q.answerIndex).length,0);
 occurrences+=qs.length;console.log("PASS Mock "+String(n).padStart(2,"0")+" — 100 unique, deterministic, key aligned, grouped readings");

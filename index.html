@@ -2951,10 +2951,39 @@ let questionsLoadPromise = null;
       return sample(complete, count / 5, rnd).flatMap(block => block.slice().sort((a, b) => a.id.localeCompare(b.id)));
     }
 
+    // Relabel sentence-order questions for mocks only. Keep the semantic order,
+    // original bank and EP video numbering unchanged; never consume the main RNG.
+    function relabelMockOrdering(q, target) {
+      const oldOrder = q.choices[q.answerIndex].split("-");
+      const parts = [...q.question.matchAll(/\(([1-4])\)\s*([^]*?)(?=\([1-4]\)|$)/g)];
+      if (parts.length !== 4 || new Set(parts.map(p => p[1])).size !== 4 ||
+          oldOrder.length !== 4 || new Set(oldOrder).size !== 4) throw new Error("รูปแบบโจทย์เรียงประโยคไม่ถูกต้อง: " + q.id);
+      const labels = Object.fromEntries(oldOrder.map((n, i) => [n, target[i]]));
+      const remap = seq => seq.split("-").map(n => labels[n]).join("-");
+      const sentences = Object.fromEntries(parts.map(p => [labels[p[1]], p[2].trim()]));
+      const header = q.question.slice(0, parts[0].index).trim();
+      const question = header + "\n" + ["1","2","3","4"].map(n => "(" + n + ") " + sentences[n]).join("\n");
+      const choices = q.choices.map(remap);
+      const explanation = q.explanation.replace(/\b[1-4](?:-[1-4]){3}\b/g, remap)
+        .replace(/\(([1-4])\)/g, (_, n) => "(" + labels[n] + ")");
+      return { ...q, question, choices, explanation, answerIndex: q.answerIndex,
+        videoCompatible: false };
+    }
+
+    function mockOrderPatterns(setNo) {
+      const nums = ["1", "2", "3", "4"], permutations = [];
+      for (const a of nums) for (const b of nums) for (const c of nums) for (const d of nums) {
+        const p = [a,b,c,d];
+        if (new Set(p).size === 4) permutations.push(p);
+      }
+      return shuffleInPlace(permutations, mulberry32(77591 + setNo * 10331));
+    }
+
     function buildMockSet(setNo) {
       const rnd = mulberry32(1000 + setNo * 9973);
       const used = new Set();
       const result = [];
+      const orderPatterns = mockOrderPatterns(setNo);
 
       for (const qta of MOCK_QUOTAS) {
         const poolAll = (allQuestions[qta.category] || []);
@@ -2981,7 +3010,8 @@ let questionsLoadPromise = null;
         // Keep the five table questions together and list them in bank-ID order.
         if (qta.label === "ตาราง") picked = picked.slice().sort((a, b) => a.id.localeCompare(b.id));
         if (picked.length !== qta.count) throw new Error("ชุดข้อสอบไม่ครบ: " + qta.label);
-        picked.forEach(q => {
+        picked.forEach((original, index) => {
+          const q = qta.label === "เรียงประโยค" ? relabelMockOrdering(original, orderPatterns[index]) : original;
           used.add(q.id);
           // clone + optional shuffle choices for the set
           const choices = q.choices.slice();
