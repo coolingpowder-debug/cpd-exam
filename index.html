@@ -2764,6 +2764,7 @@
       <div id="explanation-yt" hidden style="margin-top:8px;">
         <a id="explanation-yt-link" class="btn-yt" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:#FF0000;color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:600;font-size:.9rem;"></a>
       </div>
+      <p id="explanation-video-note" hidden style="margin-top:8px;font-size:.85rem;color:#92400e;background:#fffbeb;padding:8px 10px;border-radius:8px;"></p>
       <div class="btn-row">
         <button class="btn btn-outline" id="btn-prev" onclick="prevQ()">ก่อนหน้า</button>
         <button class="btn btn-primary" id="btn-next" onclick="nextQ()">ถัดไป</button>
@@ -2937,10 +2938,69 @@ let questionsLoadPromise = null;
       return copy.slice(0, Math.min(n, copy.length));
     }
 
+    // Quality V2: select complete five-question reading blocks.
+    // Keep original bank IDs and order; grouped selections intentionally have new mock ordering.
+    function pickReadingBlocks(pool, count, rnd) {
+      const blocks = new Map();
+      for (const q of pool) {
+        if (q.stimulus?.kind !== "passage" || !q.stimulus.id) continue;
+        if (!blocks.has(q.stimulus.id)) blocks.set(q.stimulus.id, []);
+        blocks.get(q.stimulus.id).push(q);
+      }
+      const complete = [...blocks.values()].filter(block => block.length === 5);
+      if (count % 5 !== 0 || complete.length < count / 5) throw new Error("คลังบทอ่านไม่ครบ");
+      return sample(complete, count / 5, rnd).flatMap(block => block.slice().sort((a, b) => a.id.localeCompare(b.id)));
+    }
+
+    // Relabel sentence-order questions for mocks only. Keep the semantic order,
+    // original bank and EP video numbering unchanged; never consume the main RNG.
+    function relabelMockOrdering(q, target) {
+      const oldOrder = q.choices[q.answerIndex].split("-");
+      const parts = [...q.question.matchAll(/\(([1-4])\)\s*([^]*?)(?=\([1-4]\)|$)/g)];
+      if (parts.length !== 4 || new Set(parts.map(p => p[1])).size !== 4 ||
+          oldOrder.length !== 4 || new Set(oldOrder).size !== 4) throw new Error("รูปแบบโจทย์เรียงประโยคไม่ถูกต้อง: " + q.id);
+      const labels = Object.fromEntries(oldOrder.map((n, i) => [n, target[i]]));
+      const remap = seq => seq.split("-").map(n => labels[n]).join("-");
+      const sentences = Object.fromEntries(parts.map(p => [labels[p[1]], p[2].trim()]));
+      const header = q.question.slice(0, parts[0].index).trim();
+      const question = header + "\n" + ["1","2","3","4"].map(n => "(" + n + ") " + sentences[n]).join("\n");
+      const choices = q.choices.map(remap);
+      // Mock-only distractors: make two pairs of distinct starts, and ensure
+      // the correct sequence shares each position with another choice.
+      // Preserve answer slot and the main RNG (so question IDs do not change).
+      if (/^T0(?:4[1-9]|[56][0-9]|70)$/.test(q.id)) {
+        const variants = [target.slice()];
+        const pairs = [[[0,1],[2,3]], [[0,2],[1,3]], [[0,3],[1,2]]];
+        const [first, second] = pairs[(Number(q.id.slice(1)) + Number(target[0])) % pairs.length];
+        const swap = (seq, [i,j]) => {
+          const out = seq.slice(); [out[i],out[j]] = [out[j],out[i]]; return out;
+        };
+        variants.push(swap(target, first), swap(target, second), swap(swap(target, first), second));
+        let wrong = 1;
+        for (let i = 0; i < choices.length; i++) {
+          choices[i] = variants[i === q.answerIndex ? 0 : wrong++].join("-");
+        }
+      }
+      const explanation = q.explanation.replace(/\b[1-4](?:-[1-4]){3}\b/g, remap)
+        .replace(/\(([1-4])\)/g, (_, n) => "(" + labels[n] + ")");
+      return { ...q, question, choices, explanation, answerIndex: q.answerIndex,
+        videoCompatible: false };
+    }
+
+    function mockOrderPatterns(setNo) {
+      const nums = ["1", "2", "3", "4"], permutations = [];
+      for (const a of nums) for (const b of nums) for (const c of nums) for (const d of nums) {
+        const p = [a,b,c,d];
+        if (new Set(p).size === 4) permutations.push(p);
+      }
+      return shuffleInPlace(permutations, mulberry32(77591 + setNo * 10331));
+    }
+
     function buildMockSet(setNo) {
       const rnd = mulberry32(1000 + setNo * 9973);
       const used = new Set();
       const result = [];
+      const orderPatterns = mockOrderPatterns(setNo);
 
       for (const qta of MOCK_QUOTAS) {
         const poolAll = (allQuestions[qta.category] || []);
@@ -2962,8 +3022,13 @@ let questionsLoadPromise = null;
           pool = pool.concat(extra);
         }
 
-        const picked = sample(pool, qta.count, rnd);
-        picked.forEach(q => {
+        const groupedReading = qta.label === "บทความสั้น+ยาว" || qta.label === "Reading";
+        let picked = groupedReading ? pickReadingBlocks(pool, qta.count, rnd) : sample(pool, qta.count, rnd);
+        // Keep the five table questions together and list them in bank-ID order.
+        if (qta.label === "ตาราง") picked = picked.slice().sort((a, b) => a.id.localeCompare(b.id));
+        if (picked.length !== qta.count) throw new Error("ชุดข้อสอบไม่ครบ: " + qta.label);
+        picked.forEach((original, index) => {
+          const q = qta.label === "เรียงประโยค" ? relabelMockOrdering(original, orderPatterns[index]) : original;
           used.add(q.id);
           // clone + optional shuffle choices for the set
           const choices = q.choices.slice();
@@ -3296,26 +3361,30 @@ let questionsLoadPromise = null;
     }
 
     async function saveProgress() {
-      if (!user || !firebaseReady || mode !== "practice" || !currentCategory || window._epPracticeMode) return;
+      if (!user || !firebaseReady || mode !== "practice" || !currentCategory ||
+          window._epPracticeMode || practiceReturnScreen === "weak-list" || questions.length !== 100) return;
       try {
+        const uid = user.uid, category = currentCategory;
         const answersObj = {}, checkedObj = {};
         Object.keys(answers).forEach(k => answersObj[String(k)] = answers[k]);
         Object.keys(checked).forEach(k => checkedObj[String(k)] = true);
-        const session = questions.map(q => ({ id: q.id, choices: q.choices, answerIndex: q.answerIndex }));
-        await db.collection("users").doc(user.uid).set({
+        const session = questions.map(q => ({ id: q.id, choices: [...q.choices], answerIndex: q.answerIndex }));
+        const progressEntry = {
+          bankRevision: PRACTICE_BANK_REVISION,
+          score, totalAnswered: Object.keys(checked).length, currentIndex,
+          answers: answersObj, checked: checkedObj, session,
+          finished: Object.keys(checked).length >= questions.length
+        };
+        await db.collection("users").doc(uid).set({
           email: user.email || "",
           displayName: user.displayName || "",
           photoURL: user.photoURL || null,
           lastLoginAt: firebase.firestore.FieldValue.serverTimestamp(),
-          progress: {
-            [currentCategory]: {
-              score, totalAnswered: Object.keys(checked).length, currentIndex,
-              answers: answersObj, checked: checkedObj, session,
-              finished: Object.keys(checked).length >= questions.length && questions.length > 0,
-              lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
-            }
-          }
+          progress: { [category]: { ...progressEntry, lastUpdated: firebase.firestore.FieldValue.serverTimestamp() } }
         }, { merge: true });
+        if (user?.uid === uid) {
+          window._userProgress = { ...(window._userProgress || {}), [category]: progressEntry };
+        }
       } catch (e) { console.warn(e); }
     }
 
@@ -3442,8 +3511,8 @@ let questionsLoadPromise = null;
         ep: 6,
         range: "ข้อ 26-30",
         title: "เทคนิคแยกชั้น อนุกรมสลับ 2 ชุด",
-        videoId: "0ZYy0VcUqcE",
-        views: "21+",
+        videoId: "ueEPKh5scUk",
+        views: "",
         desc: "แนวข้อสอบ ก.พ. 2570 คณิตศาสตร์ Ep.6 เทคนิคแยกชั้น อนุกรมสลับ 2 ชุด ข้อ 26-30",
         ready: true
       },
@@ -3469,8 +3538,9 @@ let questionsLoadPromise = null;
         ep: 9,
         range: "ข้อ 41-45",
         title: "ขึ้นราคาแล้วลด & ผลบวกเลขคี่",
-        videoId: "SqhGIdsScBw",
-        views: "34+",
+        videoId: "xYW3uFWHLZE",
+        isLong: true,
+        views: "",
         desc: "แนวข้อสอบ ก.พ. 2570 คณิตศาสตร์ Ep.9 ขึ้นราคาแล้วลด & ผลบวกเลขคี่ ข้อ 41-45",
         ready: true
       },
@@ -3487,8 +3557,8 @@ let questionsLoadPromise = null;
         ep: 11,
         range: "ข้อ 51-55",
         title: "ร้อยละย้อนกลับ & สัดส่วน",
-        videoId: "ZC-1w1jw3q8",
-        views: "35+",
+        videoId: "L6Gw04SXGWs",
+        views: "",
         desc: "แนวข้อสอบ ก.พ. 2570 คณิตศาสตร์ Ep.11 ร้อยละย้อนกลับ & สัดส่วน ข้อ 51-55",
         ready: true
       },
@@ -3496,8 +3566,9 @@ let questionsLoadPromise = null;
         ep: 12,
         range: "ข้อ 56-60",
         title: "วิเคราะห์ตาราง ก.พ. ดูแนวโน้มตารางข้อมูล",
-        videoId: "Qcx5Fl0HwZY",
-        views: "18+",
+        videoId: "KPm-IAZ3QDU",
+        isLong: true,
+        views: "",
         desc: "แนวข้อสอบ ก.พ. 2570 คณิตศาสตร์ Ep.12 ดูแนวโน้มตารางข้อมูล (ข้อ 56-60)",
         ready: true
       },
@@ -3505,8 +3576,9 @@ let questionsLoadPromise = null;
         ep: 13,
         range: "ข้อ 61-65",
         title: "เงื่อนไขสัญลักษณ์ เทคนิคจับคู่ตัวเชื่อม",
-        videoId: "dIw4ieMDwIw",
-        views: "34+",
+        videoId: "da2hni-PFe8",
+        isLong: true,
+        views: "",
         desc: "แนวข้อสอบ ก.พ. 2570 คณิตศาสตร์ Ep.13 เงื่อนไขสัญลักษณ์ เทคนิคจับคู่ตัวเชื่อม ข้อ 61-65",
         ready: true
       },
@@ -3514,8 +3586,9 @@ let questionsLoadPromise = null;
         ep: 14,
         range: "ข้อ 66-70",
         title: "เงื่อนไขสัญลักษณ์ สมบัติการถ่ายทอด",
-        videoId: "Uxk7QTSk4xQ",
-        views: "26+",
+        videoId: "6pUlcnUtJWc",
+        isLong: true,
+        views: "",
         desc: "แนวข้อสอบ ก.พ. 2570 คณิตศาสตร์ Ep.14 เงื่อนไขสัญลักษณ์ สมบัติการถ่ายทอด ข้อ 66-70",
         ready: true
       },
@@ -3532,8 +3605,8 @@ let questionsLoadPromise = null;
         ep: 16,
         range: "ข้อ 76-80",
         title: "อุปมาอุปไมย เทคนิคตัดช้อยส์หลอก",
-        videoId: "HaEwog1BHV4",
-        views: "13+",
+        videoId: "6_fvVw7gdOQ",
+        views: "",
         desc: "แนวข้อสอบ ก.พ. 2570 ภาษาและการคิด Ep.16 อุปมาอุปไมย เทคนิคตัดช้อยส์หลอก ข้อ 76-80",
         ready: true
       },
@@ -3541,8 +3614,9 @@ let questionsLoadPromise = null;
         ep: 17,
         range: "ข้อ 81-85",
         title: "ตรรกศาสตร์ & การสรุปความ",
-        videoId: "Fffqppi8AHs",
-        views: "10+",
+        videoId: "tPpsix9-v34",
+        isLong: true,
+        views: "",
         desc: "แนวข้อสอบ ก.พ. 2570 ตรรกศาสตร์ Ep.17 ตรรกศาสตร์ & การสรุปความ ข้อ 81-85",
         ready: true
       },
@@ -3568,8 +3642,9 @@ let questionsLoadPromise = null;
         ep: 20,
         range: "ข้อ 96-100",
         title: "วิเคราะห์ตารางข้อมูล",
-        videoId: "cwaqMRxSssc",
-        views: "9+",
+        videoId: "nUwWxJXT2Qg",
+        isLong: true,
+        views: "",
         desc: "แนวข้อสอบ ก.พ. 2570 คณิตศาสตร์ Ep.20 วิเคราะห์ตารางข้อมูล พร้อมเฉลยข้อ 96-100",
         ready: true
       },
@@ -3646,8 +3721,8 @@ let questionsLoadPromise = null;
           4: { title: "คำศัพท์ ความหมาย และคำสุภาพ", videoId: "gBs9Fvow-jg" },
           5: { title: "การสะกดคำและสำนวนไทย", videoId: "Dxc_6Qh9a1k" },
           6: { title: "คำเชื่อมและสำนวนไทย", videoId: "5UvdYin0AM8" },
-          7: { title: "เรียงประโยคและคำเชื่อม", videoId: "yfZdOztdSm0" },
-          8: { title: "หลักการเรียงประโยค ก.พ.", videoId: "9bsInGXkcak" },
+          7: { title: "เรียงประโยคและคำเชื่อม", videoId: "pUEmXv_labA", isLong: true },
+          8: { title: "หลักการเรียงประโยค ก.พ.", videoId: "rUSG1EEII_c", isLong: true },
           // 06/12/2569: เพิ่ม Shorts ภาษาไทย EP.9 (ข้อ 41–45)
           9: { title: "เรียงข้อความให้เชื่อมโยง ชุดที่ 1", videoId: "79RUWrNQIFE", isLong: true },
           // 09/12/2569: ผูกคลิปยาว ภาษาไทย EP.10–13, 15 ที่เผยแพร่แล้ว
@@ -4061,6 +4136,8 @@ let questionsLoadPromise = null;
           <button type="button" class="btn-ep-practice-all" onclick="startPractice('${practiceCatKey}', false)">ทำชุดเต็ม 100 ข้อ</button>
         </div>` : "";
 
+      // Keep the collection link format aligned with the per-question link.
+      const useWatchLink = ep.isLong || (isPhase1Subject(practiceCatKey) && typeof ep.ep === "number");
       // player content
       let playerHtml = "";
       if (ep.ready && ep.videoId) {
@@ -4075,7 +4152,7 @@ let questionsLoadPromise = null;
             </div>
           </div>
           <div class="ep-actions">
-            <a class="btn-yt" href="${ep.isLong ? `https://www.youtube.com/watch?v=${ep.videoId}` : `https://www.youtube.com/shorts/${ep.videoId}`}" target="_blank" rel="noopener">${ep.isLong ? "ดูบน YouTube" : "ดูบน YouTube Shorts"}</a>
+            <a class="btn-yt" href="${useWatchLink ? `https://www.youtube.com/watch?v=${ep.videoId}` : `https://www.youtube.com/shorts/${ep.videoId}`}" target="_blank" rel="noopener">${useWatchLink ? "ดูบน YouTube" : "ดูบน YouTube Shorts"}</a>
             <a class="btn-yt" href="https://www.youtube.com/@ก้าวแรกสู่ก.พ?sub_confirmation=1" target="_blank" rel="noopener" style="background:#FF0000;color:#fff;border-color:#FF0000">▶ กดติดตามช่อง</a>
           </div>
           ${practiceHtml}`;
@@ -4114,6 +4191,9 @@ let questionsLoadPromise = null;
         <div class="ep-player-card">
           <h3 ${headColor}>${cardHeading}</h3>
           <div class="ep-meta">${ep.title}${viewText}</div>
+          ${currentSolSubject === "math" && ["cX06IyqNmf0", "jHLXJdFsKXA"].includes(ep.videoId) ? '<p style="font-size:.9rem;color:#92400e;background:#fffbeb;padding:10px;border-radius:8px;" role="note">คลิปรวมมีตอนที่อยู่ระหว่างตรวจสอบ โปรดยึดโจทย์และคำอธิบายบนเว็บ ยังไม่ได้ยืนยันความตรงกันของคลิปรวม</p>' : ''}
+          ${phase2bClipNeedsReview(isEng ? "ภาษาอังกฤษ" : isLaw ? "กฎหมาย" : practiceCatKey, ep) ? '<p style="font-size:.9rem;color:#92400e;background:#fffbeb;padding:10px;border-radius:8px;" role="note">คลิปสรุปเดิมอยู่ระหว่างตรวจเทียบคลังข้อสอบ โปรดยึดโจทย์และคำอธิบายบนเว็บ</p>' : ''}
+          ${phase1EpisodeNeedsReview(practiceCatKey, ep.ep) ? '<p style="font-size:.9rem;color:#92400e;background:#fffbeb;padding:10px;border-radius:8px;" role="note">คลิปเดิมมีบางข้อรอปรับปรุง โปรดยึดโจทย์และคำอธิบายบนเว็บ ตัวเลือกอาจเรียงต่างจากคลิป</p>' : ''}
           ${playerHtml}
         </div>
       `;
@@ -4172,16 +4252,22 @@ let questionsLoadPromise = null;
         const ok = await loadQuestionsData();
         if (!ok) return;
       }
+      let candidate;
+      try {
+        candidate = buildMockSet(setNo);
+        if (candidate.length !== 100 || new Set(candidate.map(q => q.id)).size !== 100) throw new Error("ชุดข้อสอบต้องมี 100 ข้อไม่ซ้ำกัน");
+      } catch (err) {
+        alert("ไม่สามารถเริ่ม Mock Test: " + err.message);
+        console.error(err);
+        return;
+      }
       setReviewMode(false);
       window._epPracticeMode = false;
       mockSetNo = setNo;
       mockEducation = $("mock-education")?.value === "masters" ? "masters" : "standard";
       mode = "mock";
       mockSubmitted = false;
-      questions = buildMockSet(setNo);
-      if (questions.length < 80) {
-        alert("ชุดข้อสอบสร้างได้ไม่ครบ (มี " + questions.length + " ข้อ) ตรวจคลังข้อมูล");
-      }
+      questions = candidate;
       currentCategory = "MOCK_" + setNo;
       window.trackEvent && window.trackEvent("start_exam", { exam_type: "mock", set_no: setNo });
       currentIndex = 0; answers = {}; checked = {}; score = 0;
@@ -4204,10 +4290,15 @@ let questionsLoadPromise = null;
       const pool = (allQuestions[key] || []).slice(start, start + 5).map(q => ({
         ...q, choices: [...q.choices], answerIndex: q.answerIndex
       }));
-      if (!pool.length) { alert("ยังไม่มีข้อสอบสำหรับตอนนี้"); return; }
+      if (!Number.isInteger(epNum) || epNum < 1 || epNum > 20 || pool.length !== 5) { alert("ยังไม่มีข้อสอบสำหรับตอนนี้"); return; }
+      if (pool.some(q => q.videoCompatible === false)) {
+        if (!confirm("ข้อสอบบางข้อปรับปรุงจากคลิปเดิมแล้ว ให้ยึดโจทย์และเฉลยในเว็บเวอร์ชันนี้ ต้องการฝึกต่อหรือไม่?")) return;
+      }
       setReviewMode(false);
       mode = "practice";
       window._epPracticeMode = true;
+      practiceReturnScreen = "result";
+      mockSubmitted = false;
       if (typeof resetHelpersForQuiz === "function") resetHelpersForQuiz();
       stopTimer();
       $("timer").style.display = "none";
@@ -4225,64 +4316,128 @@ let questionsLoadPromise = null;
       updateScoreBar();
     }
 
+    // Subject Practice V2: the original bank order is retained for video EP numbering.
+    const PRACTICE_BANK_REVISION = "quality-v2.1-phase2b-20261229";
+    function isPhase1Subject(category) {
+      return category === "คณิตศาสตร์" || category === "ภาษาไทย";
+    }
+    function phase1EpisodeNeedsReview(category, epNum) {
+      if (!isPhase1Subject(category) || !Number.isInteger(epNum) || epNum < 1 || epNum > 20) return false;
+      const source = allQuestions[category];
+      if (Array.isArray(source) && source.length === 100) {
+        return source.slice((epNum - 1) * 5, epNum * 5).some(q => q.videoCompatible === false);
+      }
+      // The clip library can open before asynchronous bank loading completes.
+      const fallback = category === "คณิตศาสตร์" ? [15] : [1, 5, 9, 10, 11, 12, 13, 14, 15];
+      return fallback.includes(epNum);
+    }
+    // Phase 2B: English is a compilation; law clips are topic lessons, not individual question solutions.
+    function lawLessonForQuestion(q) {
+      return ({
+        "พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน": 1,
+        "พ.ร.ฎ.บริหารกิจการบ้านเมืองที่ดี": 2,
+        "พ.ร.บ.วิธีปฏิบัติราชการทางปกครอง": 3,
+        "พ.ร.บ.ความรับผิดทางละเมิดของเจ้าหน้าที่": 5,
+        "ประมวลกฎหมายอาญา": 5
+      })[q.subtopic] || (/จริยธรรม/.test(q.subtopic) ? 4 : null);
+    }
+    function phase2bClipNeedsReview(category, clip) {
+      if (!clip) return false;
+      if (category === "ภาษาอังกฤษ") return clip.videoId === "tk_-XqHkfW4";
+      if (category !== "กฎหมาย") return false;
+      // Fixed IDs rather than unstable numeric positions; known compilation and five topic lessons.
+      return ["V3wuy13ut4c", "MCwT9l2Vd0A", "Ppn3UESAbFc", "MX-RcXBSkzw", "QbfjnlzC1DU", "8i-VzsgIVAU"].includes(clip.videoId);
+    }
+    function clonePracticeQuestion(q) {
+      return { ...q, choices: [...q.choices], answerIndex: q.answerIndex };
+    }
+    function fullPracticePool(key, randomized = false, rnd = Math.random) {
+      const source = allQuestions[key] || [];
+      if (source.length !== 100 || new Set(source.map(q => q.id)).size !== 100) {
+        throw new Error("ข้อสอบรายวิชาต้องมี 100 ข้อไม่ซ้ำกัน");
+      }
+      const pool = source.map(clonePracticeQuestion);
+      if (!randomized) return pool;
+      const blocks = [], shared = new Map();
+      for (const q of pool) {
+        const id = q.stimulus?.id;
+        if (!id) { blocks.push([q]); continue; }
+        if (!shared.has(id)) { const block = []; shared.set(id, block); blocks.push(block); }
+        shared.get(id).push(q);
+      }
+      shuffleInPlace(blocks, rnd);
+      return blocks.flat().map(q => {
+        const correct = q.choices[q.answerIndex];
+        shuffleInPlace(q.choices, rnd);
+        q.answerIndex = q.choices.indexOf(correct);
+        return q;
+      });
+    }
+    function restorePracticePool(pool, prog) {
+      if (prog?.bankRevision !== PRACTICE_BANK_REVISION || !Array.isArray(prog.session) ||
+          prog.session.length !== pool.length || new Set(prog.session.map(x => x?.id)).size !== pool.length) return null;
+      const byId = new Map(pool.map(q => [q.id, q]));
+      const restored = [];
+      for (const saved of prog.session) {
+        const base = byId.get(saved.id);
+        if (!base || !Array.isArray(saved.choices) || saved.choices.length !== 4 ||
+            new Set(saved.choices).size !== 4 || !saved.choices.every(c => base.choices.includes(c)) ||
+            !Number.isInteger(saved.answerIndex) || saved.choices[saved.answerIndex] !== base.choices[base.answerIndex]) return null;
+        restored.push({ ...base, choices: [...saved.choices], answerIndex: saved.answerIndex });
+      }
+      return restored;
+    }
+
     async function startPractice(key, doShuffle) {
       if (!questionsLoaded) {
         const ok = await loadQuestionsData();
         if (!ok) return;
       }
+      let pool;
+      try { pool = fullPracticePool(key, !!doShuffle && !!user); }
+      catch (err) { alert(err.message); return; }
+
+      const prog = (window._userProgress || {})[key];
+      const hasPending = user && prog && !prog.finished && (prog.totalAnswered || 0) > 0;
+      let restored = null;
+      if (hasPending && !doShuffle) {
+        restored = restorePracticePool(pool, prog);
+        if (!restored) {
+          if (!confirm("คลังข้อสอบได้รับการปรับปรุงหรือข้อมูลรอบเดิมไม่เข้ากัน จึงไม่สามารถนำคำตอบเดิมมาใช้ได้\nตกลง = เริ่มรอบใหม่ (แทนความคืบหน้ารอบเดิม) · ยกเลิก = เก็บข้อมูลเดิมไว้")) return;
+        } else if (!confirm(`พบความคืบหน้า\nทำไปแล้ว ${prog.totalAnswered} ข้อ\nตกลง = ทำต่อ · ยกเลิก = เริ่มใหม่`)) {
+          restored = null;
+        }
+      }
+
       setReviewMode(false);
       window._epPracticeMode = false;
+      practiceReturnScreen = "result";
       mode = "practice";
+      mockSubmitted = false;
       if (typeof resetHelpersForQuiz === "function") resetHelpersForQuiz();
       stopTimer();
       $("timer").style.display = "none";
       $("btn-submit-mock").style.display = "none";
       $("btn-shuffle").style.display = user ? "block" : "none";
       $("btn-shuffle").disabled = !user;
-
       currentCategory = key;
       window.trackEvent && window.trackEvent("start_exam", { exam_type: "practice", category: key });
-      let pool = (allQuestions[key] || []).map(q => ({
-        ...q, choices: [...q.choices], answerIndex: q.answerIndex
-      }));
-      if (!pool.length) { alert("ไม่มีข้อสอบ"); return; }
-
-      const prog = (window._userProgress || {})[key];
-      const canResume = user && prog && prog.session && prog.session.length && !prog.finished && (prog.totalAnswered||0) > 0;
-      if (canResume && !doShuffle) {
-        if (confirm(`พบความคืบหน้า\\nทำไปแล้ว ${prog.totalAnswered} ข้อ (ถูก ${prog.score||0})\\nตกลง=ทำต่อ · ยกเลิก=เริ่มใหม่`)) {
-          const byId = {};
-          pool.forEach(q => byId[q.id] = q);
-          questions = prog.session.map(s => {
-            const base = byId[s.id] || {};
-            return { ...base, id: s.id, choices: s.choices, answerIndex: s.answerIndex,
-              question: base.question || "", explanation: base.explanation || "" };
-          });
-          currentIndex = Math.min(prog.currentIndex || 0, questions.length - 1);
-          score = prog.score || 0;
-          answers = {}; checked = {};
-          if (prog.answers) Object.keys(prog.answers).forEach(k => answers[Number(k)] = prog.answers[k]);
-          if (prog.checked) Object.keys(prog.checked).forEach(k => checked[Number(k)] = true);
-          $("q-cat").textContent = key + " (ทำต่อ)";
-          showScreen("quiz"); renderQuestion(); updateScoreBar();
-          return;
+      questions = restored || pool;
+      currentIndex = 0; answers = {}; checked = {}; score = 0;
+      if (restored) {
+        currentIndex = Math.max(0, Math.min(Number.isInteger(prog.currentIndex) ? prog.currentIndex : 0, questions.length - 1));
+        for (const [k, value] of Object.entries(prog.answers || {})) {
+          const i = Number(k);
+          if (String(i) !== k || !Number.isInteger(i) || i < 0 || i >= questions.length ||
+              !Number.isInteger(value) || value < 0 || value > 3 || prog.checked?.[k] !== true) continue;
+          answers[i] = value;
+          checked[i] = true;
+          if (value === questions[i].answerIndex) score++;
         }
       }
-
-      if (doShuffle && user) {
-        const rnd = Math.random;
-        shuffleInPlace(pool, rnd);
-        pool.forEach(q => {
-          const correct = q.choices[q.answerIndex];
-          shuffleInPlace(q.choices, rnd);
-          q.answerIndex = q.choices.indexOf(correct);
-        });
-      }
-      questions = pool;
-      currentIndex = 0; answers = {}; checked = {}; score = 0;
-      $("q-cat").textContent = key;
+      $("q-cat").textContent = key + (restored ? " (ทำต่อ)" : "");
       showScreen("quiz"); renderQuestion(); updateScoreBar();
-      if (user) saveProgress();
+      if (user && !restored) saveProgress();
     }
 
     function shuffleNow() {
@@ -4327,7 +4482,45 @@ let questionsLoadPromise = null;
       $("q-counter").textContent = `ข้อ ${currentIndex + 1} / ${questions.length}`;
       $("progress-fill").style.width = `${((currentIndex) / questions.length) * 100}%`;
       $("section-tag").textContent = q._section ? `${q._section} · ${q._label || q.subtopic || ""}` : (q.subtopic || currentCategory || "");
-      $("q-text").textContent = q.question;
+      const qText = $("q-text");
+      qText.textContent = "";
+      if (q.stimulus && q.prompt) {
+        if (q.stimulus.kind === "table" && Array.isArray(q.stimulus.rows)) {
+          const tableWrap = document.createElement("div");
+          tableWrap.style.overflowX = "auto";
+          const table = document.createElement("table");
+          table.style.cssText = "border-collapse:collapse;width:100%;font-size:.9em;margin-bottom:12px";
+          const caption = document.createElement("caption");
+          caption.textContent = q.stimulus.title || "ตารางข้อมูล";
+          caption.style.cssText = "font-weight:700;text-align:left;padding:4px 0";
+          table.appendChild(caption);
+          const body = document.createElement("tbody");
+          q.stimulus.rows.forEach((row, ri) => {
+            const tr = document.createElement("tr");
+            row.forEach((value, ci) => {
+              const cell = document.createElement(!ri || !ci ? "th" : "td");
+              if (!ri) cell.scope = "col"; else if (!ci) cell.scope = "row";
+              cell.style.cssText = "border:1px solid #cbd5e1;padding:6px;text-align:center";
+              cell.textContent = value;
+              tr.appendChild(cell);
+            });
+            body.appendChild(tr);
+          });
+          table.appendChild(body);
+          tableWrap.appendChild(table);
+          qText.appendChild(tableWrap);
+        } else {
+          const reading = document.createElement("div");
+          reading.style.cssText = "white-space:pre-wrap;border-left:3px solid #14847b;padding:8px 12px;margin:0 0 12px;font-weight:400;line-height:1.65";
+          reading.textContent = q.stimulus.text || "";
+          qText.appendChild(reading);
+        }
+        const prompt = document.createElement("div");
+        prompt.textContent = q.prompt;
+        qText.appendChild(prompt);
+      } else {
+        qText.textContent = q.question;
+      }
 
       const letters = ["ก", "ข", "ค", "ง"];
       const box = $("choices");
@@ -4344,7 +4537,13 @@ let questionsLoadPromise = null;
           if (i === answers[currentIndex]) div.classList.add(i === q.answerIndex ? "correct" : "wrong");
           if (i === q.answerIndex) div.classList.add("correct");
         }
-        div.innerHTML = `<span class="choice-letter">${letters[i]}</span><span>${text}</span>`;
+        const letter = document.createElement("span");
+        letter.className = "choice-letter";
+        letter.textContent = letters[i];
+        const value = document.createElement("span");
+        value.textContent = text;
+        div.appendChild(letter);
+        div.appendChild(value);
         if (reviewing) {
           div.style.cursor = "default";
         } else {
@@ -4368,8 +4567,12 @@ let questionsLoadPromise = null;
       // 06/12/2569: ผูกคลิปเฉลยด้วยลำดับเดิมของข้อ ไม่ใช้ลำดับหลังสลับข้อ
       const expYt = $("explanation-yt");
       const expYtLink = $("explanation-yt-link");
+      const expVideoNote = $("explanation-video-note");
+      const phase1Subject = isPhase1Subject(currentCategory);
+      expVideoNote.hidden = true;
+      expVideoNote.textContent = "";
       let clip = null;
-      if (mode === "practice" && already && !reviewing) {
+      if (mode === "practice" && already && !reviewing && q.videoCompatible !== false) {
         if (currentCategory === "คณิตศาสตร์" || currentCategory === "ภาษาไทย") {
           const origIdx = (allQuestions[currentCategory] || []).findIndex(item => item.id === q.id);
           if (origIdx >= 0) {
@@ -4378,27 +4581,43 @@ let questionsLoadPromise = null;
             clip = epList.find(e => e.ep === epNum && e.ready && /^[A-Za-z0-9_-]{11}$/.test(e.videoId || "")) || null;
           }
         } else if (currentCategory === "ภาษาอังกฤษ") {
-          clip = ENG_EPS.find(e => e.ready && /^[A-Za-z0-9_-]{11}$/.test(e.videoId || "")) || null;
+          // Keep the study-summary link stable when daily Shorts are prepended.
+          clip = ENG_EPS.find(e => e.ready && e.videoId === "tk_-XqHkfW4") || null;
         } else if (currentCategory === "กฎหมาย") {
-          const lesson = ({
-            "พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน": 1,
-            "พ.ร.ฎ.บริหารกิจการบ้านเมืองที่ดี": 2,
-            "พ.ร.บ.วิธีปฏิบัติราชการทางปกครอง": 3,
-            "พ.ร.บ.ความรับผิดทางละเมิดของเจ้าหน้าที่": 5,
-            "ประมวลกฎหมายอาญา": 5
-          })[q.subtopic] || (/จริยธรรม/.test(q.subtopic) ? 4 : null);
+          const lesson = lawLessonForQuestion(q);
           clip = LAW_EPS.find(e => e.ready && e.customLabel?.includes("EP." + lesson + " ")) || null;
         }
       }
       expYt.hidden = !clip;
       if (clip) {
-        expYtLink.href = (clip.isLong ? "https://www.youtube.com/watch?v=" : "https://www.youtube.com/shorts/") + clip.videoId;
+        expYtLink.href = (phase1Subject || clip.isLong ? "https://www.youtube.com/watch?v=" : "https://www.youtube.com/shorts/") + clip.videoId;
         expYtLink.textContent = clip.ep
-          ? ("▶ ดูคลิปเฉลยชุดนี้ (EP." + clip.ep + ")")
+          ? ((phase1Subject ? "▶ ดูคลิปประกอบ (EP." : "▶ ดูคลิปเฉลยชุดนี้ (EP.") + clip.ep + ")")
           : (currentCategory === "กฎหมาย" ? "▶ " + clip.customLabel : "▶ ดูคลิปสรุปอังกฤษ 4 พาร์ท + Mind Map");
       } else {
         expYtLink.removeAttribute("href");
         expYtLink.textContent = "";
+      }
+
+      if (!phase1Subject && mode === "practice" && already && !reviewing) {
+        if (q.videoCompatible === false) {
+          expVideoNote.hidden = false;
+          expVideoNote.textContent = "คลิปเดิมของข้อนี้รอปรับปรุง ให้ยึดโจทย์และเฉลยบนเว็บ";
+        } else if (clip) {
+          expVideoNote.hidden = false;
+          expVideoNote.textContent = "คลิปสรุปเสริมตามหัวข้อ ไม่ใช่เฉลยรายข้อนี้โดยตรง โปรดยึดโจทย์และเฉลยบนเว็บ";
+        }
+      }
+      if (phase1Subject && mode === "practice" && already && !reviewing) {
+        if (q.videoCompatible === false) {
+          expVideoNote.hidden = false;
+          expVideoNote.textContent = "คลิปเดิมของข้อนี้รอปรับปรุง ให้ยึดโจทย์และเฉลยบนเว็บ";
+        } else if (clip) {
+          expVideoNote.hidden = false;
+          expVideoNote.textContent = phase1EpisodeNeedsReview(currentCategory, clip.ep)
+            ? "คลิปเดิมมีบางข้อรอปรับปรุง ให้ยึดค่าคำตอบและวิธีคิดบนเว็บ ตัวเลือกอาจเรียงต่างจากคลิป"
+            : "ให้เทียบข้อความหรือค่าคำตอบ ไม่ใช่ตัวอักษร ก ข ค ง เพราะตัวเลือกอาจเรียงต่างจากคลิป";
+        }
       }
 
       $("btn-prev").disabled = currentIndex === 0;
@@ -5471,21 +5690,25 @@ let questionsLoadPromise = null;
         return;
       }
       pool = pool.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(15, pool.length));
+      setReviewMode(false);
+      window._epPracticeMode = true; // short topic practice must not overwrite the full subject session
       mode = "practice";
       mockSubmitted = false;
-      questions = pool.map(q => {
-        const copy = Object.assign({}, q);
-        copy._label = t.label;
-        copy._section = t.section;
-        return copy;
-      });
-      answers = new Array(questions.length).fill(null);
-      currentQ = 0;
-      score = 0;
+      currentCategory = cat;
+      questions = pool.map(q => ({
+        ...clonePracticeQuestion(q), _label: t.label, _section: t.section
+      }));
+      answers = {}; checked = {}; currentIndex = 0; score = 0;
       practiceReturnScreen = "weak-list";
-      if (typeof stopTimer === "function") stopTimer();
+      stopTimer();
+      $("q-cat").textContent = t.label || cat;
+      $("timer").style.display = "none";
+      $("btn-submit-mock").style.display = "none";
+      $("btn-shuffle").style.display = "none";
+      $("btn-shuffle").disabled = true;
       showScreen("quiz");
-      if (typeof renderQuiz === "function") renderQuiz();
+      renderQuestion();
+      updateScoreBar();
     }
 
 
