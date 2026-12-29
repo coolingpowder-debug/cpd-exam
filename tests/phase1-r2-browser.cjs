@@ -42,11 +42,12 @@ assert.ok(html.includes('apiKey:"YOUR_API_KEY"'));
       document.querySelectorAll('#choices .choice')[questions[i].answerIndex].click();
       check(document.querySelector('#choices .correct'),'correct marker');
       check(document.getElementById('explanation').textContent.includes('เฉลย:'),'explanation');
-      if(cat==='คณิตศาสตร์'||cat==='ภาษาไทย'){
+      if(['คณิตศาสตร์','ภาษาไทย','ภาษาอังกฤษ','กฎหมาย'].includes(cat)){
        const blocked=questions[i].videoCompatible===false;
        const box=document.getElementById('explanation-yt'),a=document.getElementById('explanation-yt-link');
        check(box.hidden===blocked,'link visibility '+questions[i].id);
        check(blocked?!a.hasAttribute('href'):a.getAttribute('href').startsWith('https://www.youtube.com/watch?v='),'link href');
+       check(!document.getElementById('explanation-video-note').hidden,'review note '+questions[i].id);
        blocked?hidden++:visible++;
       }
       count++;
@@ -69,7 +70,7 @@ assert.ok(html.includes('apiKey:"YOUR_API_KEY"'));
     }
     return {count,hidden,visible,mocks};
    });
-   assert.deepEqual(r,{count:400,hidden:76,visible:124,mocks:20});
+   assert.deepEqual(r,{count:400,hidden:169,visible:231,mocks:20});
    assert.deepEqual(errors,[]);
    console.log('PASS browser guest/offline',viewport,r);
    await context.close();

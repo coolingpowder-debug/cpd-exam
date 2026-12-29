@@ -4183,6 +4183,7 @@ let questionsLoadPromise = null;
           <h3 ${headColor}>${cardHeading}</h3>
           <div class="ep-meta">${ep.title}${viewText}</div>
           ${currentSolSubject === "math" && ["cX06IyqNmf0", "jHLXJdFsKXA"].includes(ep.videoId) ? '<p style="font-size:.9rem;color:#92400e;background:#fffbeb;padding:10px;border-radius:8px;" role="note">คลิปรวมมีตอนที่อยู่ระหว่างตรวจสอบ โปรดยึดโจทย์และคำอธิบายบนเว็บ ยังไม่ได้ยืนยันความตรงกันของคลิปรวม</p>' : ''}
+          ${phase2bClipNeedsReview(isEng ? "ภาษาอังกฤษ" : isLaw ? "กฎหมาย" : practiceCatKey, ep) ? '<p style="font-size:.9rem;color:#92400e;background:#fffbeb;padding:10px;border-radius:8px;" role="note">คลิปสรุปเดิมอยู่ระหว่างตรวจเทียบคลังข้อสอบ โปรดยึดโจทย์และคำอธิบายบนเว็บ</p>' : ''}
           ${phase1EpisodeNeedsReview(practiceCatKey, ep.ep) ? '<p style="font-size:.9rem;color:#92400e;background:#fffbeb;padding:10px;border-radius:8px;" role="note">คลิปเดิมมีบางข้อรอปรับปรุง โปรดยึดโจทย์และคำอธิบายบนเว็บ ตัวเลือกอาจเรียงต่างจากคลิป</p>' : ''}
           ${playerHtml}
         </div>
@@ -4307,7 +4308,7 @@ let questionsLoadPromise = null;
     }
 
     // Subject Practice V2: the original bank order is retained for video EP numbering.
-    const PRACTICE_BANK_REVISION = "quality-v2.1-phase2a-20261229";
+    const PRACTICE_BANK_REVISION = "quality-v2.1-phase2b-20261229";
     function isPhase1Subject(category) {
       return category === "คณิตศาสตร์" || category === "ภาษาไทย";
     }
@@ -4320,6 +4321,23 @@ let questionsLoadPromise = null;
       // The clip library can open before asynchronous bank loading completes.
       const fallback = category === "คณิตศาสตร์" ? [6, 9, 11, 12, 13, 14, 15, 16, 17, 20] : [1, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15];
       return fallback.includes(epNum);
+    }
+    // Phase 2B: English is a compilation; law clips are topic lessons, not individual question solutions.
+    function lawLessonForQuestion(q) {
+      return ({
+        "พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน": 1,
+        "พ.ร.ฎ.บริหารกิจการบ้านเมืองที่ดี": 2,
+        "พ.ร.บ.วิธีปฏิบัติราชการทางปกครอง": 3,
+        "พ.ร.บ.ความรับผิดทางละเมิดของเจ้าหน้าที่": 5,
+        "ประมวลกฎหมายอาญา": 5
+      })[q.subtopic] || (/จริยธรรม/.test(q.subtopic) ? 4 : null);
+    }
+    function phase2bClipNeedsReview(category, clip) {
+      if (!clip) return false;
+      if (category === "ภาษาอังกฤษ") return clip.videoId === "tk_-XqHkfW4";
+      if (category !== "กฎหมาย") return false;
+      // Fixed IDs rather than unstable numeric positions; known compilation and five topic lessons.
+      return ["V3wuy13ut4c", "MCwT9l2Vd0A", "Ppn3UESAbFc", "MX-RcXBSkzw", "QbfjnlzC1DU", "8i-VzsgIVAU"].includes(clip.videoId);
     }
     function clonePracticeQuestion(q) {
       return { ...q, choices: [...q.choices], answerIndex: q.answerIndex };
@@ -4556,13 +4574,7 @@ let questionsLoadPromise = null;
         } else if (currentCategory === "ภาษาอังกฤษ") {
           clip = ENG_EPS.find(e => e.ready && /^[A-Za-z0-9_-]{11}$/.test(e.videoId || "")) || null;
         } else if (currentCategory === "กฎหมาย") {
-          const lesson = ({
-            "พ.ร.บ.ระเบียบบริหารราชการแผ่นดิน": 1,
-            "พ.ร.ฎ.บริหารกิจการบ้านเมืองที่ดี": 2,
-            "พ.ร.บ.วิธีปฏิบัติราชการทางปกครอง": 3,
-            "พ.ร.บ.ความรับผิดทางละเมิดของเจ้าหน้าที่": 5,
-            "ประมวลกฎหมายอาญา": 5
-          })[q.subtopic] || (/จริยธรรม/.test(q.subtopic) ? 4 : null);
+          const lesson = lawLessonForQuestion(q);
           clip = LAW_EPS.find(e => e.ready && e.customLabel?.includes("EP." + lesson + " ")) || null;
         }
       }
@@ -4577,6 +4589,15 @@ let questionsLoadPromise = null;
         expYtLink.textContent = "";
       }
 
+      if (!phase1Subject && mode === "practice" && already && !reviewing) {
+        if (q.videoCompatible === false) {
+          expVideoNote.hidden = false;
+          expVideoNote.textContent = "คลิปเดิมของข้อนี้รอปรับปรุง ให้ยึดโจทย์และเฉลยบนเว็บ";
+        } else if (clip) {
+          expVideoNote.hidden = false;
+          expVideoNote.textContent = "คลิปสรุปเสริมตามหัวข้อ ไม่ใช่เฉลยรายข้อนี้โดยตรง โปรดยึดโจทย์และเฉลยบนเว็บ";
+        }
+      }
       if (phase1Subject && mode === "practice" && already && !reviewing) {
         if (q.videoCompatible === false) {
           expVideoNote.hidden = false;

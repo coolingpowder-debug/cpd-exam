@@ -6,7 +6,7 @@ const el={innerHTML:''};
 const context=vm.createContext({allQuestions:bank,$:id=>id==='ep-list'?el:null});
 vm.runInContext(part('    const MATH_EPS = [','    let currentSolSubject =')+part('    let currentSolSubject =','    function selectEp(')+part('    function isPhase1Subject(','    function clonePracticeQuestion(')+
   '\nthis.renderAll=()=>{const result=[];for(const subject of ["math","thai","eng","law","plan"]){currentSolSubject=subject;for(const fmt of subject==="thai"?["short","long"]:["short"]){thaiSolFormat=fmt;for(const i of getFilteredSolIndices()){const ep=getSolList()[i];if(!ep.ready||!ep.videoId)continue;currentEpIndices[subject]=i;renderEpList();result.push({subject,ep,html:$("ep-list").innerHTML});}}}return result;};',context);
-let numeric=0,flagged=0,compilations=0,other=0;
+let numeric=0,flagged=0,compilations=0,other=0,p2b=0;
 for(const {subject,ep,html:markup} of context.renderAll()){
  const phase=subject==='math'||subject==='thai',num=typeof ep.ep==='number';
  const expectWatch=ep.isLong||(phase&&num);
@@ -15,9 +15,11 @@ for(const {subject,ep,html:markup} of context.renderAll()){
   const warned=bank[category].slice((ep.ep-1)*5,ep.ep*5).some(q=>q.videoCompatible===false);
   assert.equal(markup.includes('คลิปเดิมมีบางข้อรอปรับปรุง'),warned);flagged+=Number(warned);
  }else other++;
+ const warn2b=['tk_-XqHkfW4','V3wuy13ut4c','MCwT9l2Vd0A','Ppn3UESAbFc','MX-RcXBSkzw','QbfjnlzC1DU','8i-VzsgIVAU'].includes(ep.videoId);
+ assert.equal(markup.includes('คลิปสรุปเดิมอยู่ระหว่างตรวจเทียบคลังข้อสอบ'),warn2b,ep.videoId);p2b+=Number(warn2b);
  if(subject==='math'&&['cX06IyqNmf0','jHLXJdFsKXA'].includes(ep.videoId)){assert.match(markup,/คลิปรวมมีตอนที่อยู่ระหว่างตรวจสอบ/);compilations++;}
 }
-assert.equal(numeric,40);assert.equal(flagged,21);assert.equal(compilations,2);
+assert.equal(p2b,7);console.log("PASS 7 English/Law topic/compilation warnings; old media hrefs unchanged");assert.equal(numeric,40);assert.equal(flagged,21);assert.equal(compilations,2);
 console.log('PASS rendered clip library: '+numeric+' numbered math/Thai EP links, '+flagged+' warning flags, '+compilations+' compilation warnings, '+other+' other links retain original format.');
 
 // The pre-load and incomplete-bank fallback must match the fully loaded bank.

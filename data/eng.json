@@ -4,7 +4,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "She _____ to the office every day by bus.",
-    "explanation": "Present Simple บุรุษที่ 3 เอกพจน์ +s",
+    "explanation": "every day บอกกิจวัตร ใช้ Present Simple; She เป็นประธานเอกพจน์บุรุษที่สาม จึงเติม -es ที่ go เป็น goes.",
     "choices": [
       "go",
       "going",
@@ -32,7 +32,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "The room _____ every day.",
-    "explanation": "Present Simple Passive",
+    "explanation": "The room เป็นผู้ถูกทำความสะอาด และ every day บอกกิจวัตร ใช้ Present Simple Passive: is + past participle (cleaned).",
     "choices": [
       "cleaned",
       "cleans",
@@ -46,7 +46,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "My car _____ yesterday.",
-    "explanation": "Past Simple Passive",
+    "explanation": "รถเป็นสิ่งที่ถูกขโมย และ yesterday ระบุอดีต จึงใช้ Past Simple Passive: was stolen.",
     "choices": [
       "stole",
       "was stolen",
@@ -60,7 +60,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "If she _____ hard, she will pass the exam.",
-    "explanation": "First Conditional: If + V1",
+    "explanation": "เงื่อนไขที่มีโอกาสเกิดจริงในอนาคตใช้ If + Present Simple, will + กริยารูปฐาน; she จึงใช้ studies.",
     "choices": [
       "studying",
       "will study",
@@ -74,7 +74,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "If I _____ rich, I would buy a house.",
-    "explanation": "Second Conditional: If + were",
+    "explanation": "สถานการณ์สมมติที่ตรงข้ามกับปัจจุบันใช้ If + past form, would + กริยารูปฐาน; were เป็นรูปสมมติมาตรฐานกับ I.",
     "choices": [
       "will be",
       "were",
@@ -88,7 +88,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "He has _____ in Bangkok for 5 years.",
-    "explanation": "Present Perfect",
+    "explanation": "has + past participle และ for 5 years บอกระยะเวลาต่อเนื่องจนถึงปัจจุบัน; lived เป็นรูปกริยาที่สาม.",
     "choices": [
       "lived",
       "living",
@@ -102,7 +102,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "I look forward to _____ from you.",
-    "explanation": "look forward to + V-ing",
+    "explanation": "to ใน look forward to เป็นบุพบท จึงตามด้วย gerund: hearing from you หมายถึงรอที่จะได้ข่าว.",
     "choices": [
       "hear",
       "heard",
@@ -116,7 +116,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "Neither John nor his friends _____ present.",
-    "explanation": "nor + พหูพจน์ใกล้ → are",
+    "explanation": "ในโครงสร้าง neither ... nor กริยามักสอดคล้องกับประธานที่อยู่ใกล้ที่สุด ในที่นี้ friends เป็นพหูพจน์ จึงใช้ are.",
     "choices": [
       "are",
       "be",
@@ -130,7 +130,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "The news _____ very surprising.",
-    "explanation": "news เป็นเอกพจน์",
+    "explanation": "news แม้ลงท้ายด้วย s แต่เป็นคำนามนับไม่ได้ที่ใช้กริยาเอกพจน์ จึงใช้ is.",
     "choices": [
       "are",
       "is",
@@ -186,7 +186,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "The book _____ on the table is mine.",
-    "explanation": "present participle ขยาย",
+    "explanation": "lying on the table เป็น participial phrase ขยาย book ในความหมายว่าหนังสือวางอยู่บนโต๊ะ ไม่ใช่กริยาหลักอีกตัว.",
     "choices": [
       "lay",
       "lying",
@@ -200,7 +200,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "He is used to _____ up early.",
-    "explanation": "be used to + V-ing",
+    "explanation": "be used to หมายถึงเคยชินกับสิ่งหนึ่ง; to เป็นบุพบทจึงใช้ getting ไม่ใช่ get.",
     "choices": [
       "getting",
       "got",
@@ -228,7 +228,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "She speaks English _____ than her brother.",
-    "explanation": "adverb เปรียบเทียบ",
+    "explanation": "speaks ต้องการคำวิเศษณ์ขยายการพูด และ than บ่งชี้การเปรียบเทียบ จึงใช้ more fluently.",
     "choices": [
       "more fluently",
       "more fluent",
@@ -299,7 +299,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "Despite _____ tired, he continued working.",
-    "explanation": "Despite + V-ing / noun",
+    "explanation": "Despite เป็นบุพบท ตามได้ด้วยคำนามหรือ gerund; being tired จึงทำหน้าที่เป็นกลุ่มคำบอกสภาพ.",
     "choices": [
       "be",
       "is",
@@ -327,7 +327,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Grammar",
     "question": "The more you practice, _____ you become.",
-    "explanation": "the more ... the better",
+    "explanation": "โครงสร้าง comparative correlative คือ the + comparative, the + comparative; ฝึกมากขึ้นย่อมเก่งขึ้น จึงใช้ the better.",
     "choices": [
       "the better",
       "best",
@@ -369,7 +369,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "The word \"sufficient\" is closest in meaning to _____.",
-    "explanation": "sufficient = enough",
+    "explanation": "sufficient หมายถึงมีมากพอสำหรับวัตถุประสงค์หนึ่ง จึงตรงกับ enough ไม่ได้หมายถึงเกินความต้องการ.",
     "choices": [
       "many",
       "little",
@@ -383,7 +383,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "At present the rate of growth is satisfactory, but _____ this will not be the case.",
-    "explanation": "eventually = ในที่สุด",
+    "explanation": "ประโยคเปรียบเทียบสภาพที่เป็นอยู่ตอนนี้กับผลในอนาคต; eventually แปลว่าในที่สุด สอดคล้องกับ will not be the case.",
     "choices": [
       "enthusiastically",
       "preferably",
@@ -396,22 +396,23 @@
     "id": "E029",
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
-    "question": "The study covers relevant material but does not tackle the real issues _____ enough.",
-    "explanation": "adequately = อย่างเพียงพอ",
+    "question": "The study covers relevant material but does not address the real issues _____.",
+    "explanation": "adequately หมายถึงอย่างเพียงพอ ขยายกริยา address; ประโยคกล่าวว่างานวิจัยครอบคลุมเนื้อหาแต่ยังจัดการประเด็นจริงไม่เพียงพอ.",
     "choices": [
       "outrageously",
       "disturbingly",
       "adequately",
       "vaguely"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "videoCompatible": false
   },
   {
     "id": "E030",
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "The new field worker will be working in close _____ with several others.",
-    "explanation": "collaboration = ความร่วมมือ",
+    "explanation": "in close collaboration with หมายถึงร่วมมืออย่างใกล้ชิดกับผู้อื่น สอดคล้องกับ working with several others.",
     "choices": [
       "discretion",
       "productivity",
@@ -425,7 +426,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "Many pictures from space are presently on _____ in the public library.",
-    "explanation": "on display = จัดแสดง",
+    "explanation": "on display เป็นวลีหมายถึงถูกนำมาจัดแสดง ส่วน on duty หมายถึงกำลังปฏิบัติหน้าที่.",
     "choices": [
       "account",
       "duty",
@@ -439,7 +440,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "I am not _____ that the proposal will lead to an improvement.",
-    "explanation": "convinced = มั่นใจ",
+    "explanation": "be convinced that หมายถึงเชื่อมั่นว่าข้อความเป็นจริง; ในที่นี้ผู้พูดยังไม่เชื่อว่าข้อเสนอจะก่อให้เกิดการปรับปรุง.",
     "choices": [
       "refrained",
       "intrusive",
@@ -467,14 +468,15 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "Please _____ the form and submit it by Friday.",
-    "explanation": "fill in the form หมายถึงกรอกแบบฟอร์ม โดย fill out ก็ใช้ได้ แต่ไม่ได้อยู่ในตัวเลือกฉบับแก้นี้",
+    "explanation": "fill in the form คือกรอกแบบฟอร์ม; fill out ก็ใช้ได้โดยเฉพาะภาษาอังกฤษแบบอเมริกัน แต่ไม่มีในตัวเลือกนี้.",
     "choices": [
       "fill on",
       "fill at",
-      "fill up",
+      "fill through",
       "fill in"
     ],
-    "answerIndex": 3
+    "answerIndex": 3,
+    "videoCompatible": false
   },
   {
     "id": "E035",
@@ -495,7 +497,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "She has a wide _____ of experience in teaching.",
-    "explanation": "a wide range of",
+    "explanation": "a wide range of experience หมายถึงประสบการณ์ที่หลากหลาย; range ใช้กับ wide ได้เป็นธรรมชาติ ในขณะที่ experience แบบนับไม่ได้ไม่ใช้ a number of.",
     "choices": [
       "amount",
       "number",
@@ -509,7 +511,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "The company will _____ a new product next month.",
-    "explanation": "launch = เปิดตัว",
+    "explanation": "launch a product เป็นสำนวนหมายถึงเปิดตัวสินค้าสู่ตลาด ไม่ใช่ lunch (อาหารกลางวัน) หรือคำที่คล้ายเสียง.",
     "choices": [
       "launch",
       "lunch",
@@ -523,7 +525,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "His speech had a strong _____ on the audience.",
-    "explanation": "effect = ผลกระทบ (noun)",
+    "explanation": "have an effect on หมายถึงมีผลต่อ; หลัง a strong ต้องใช้คำนาม effect ไม่ใช่กริยา affect.",
     "choices": [
       "effort",
       "affect",
@@ -566,7 +568,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "The word \"benevolent\" means _____.",
-    "explanation": "benevolent = ใจดี",
+    "explanation": "benevolent หมายถึงมีเมตตาและปรารถนาดีต่อผู้อื่น จึงใกล้เคียง kind.",
     "choices": [
       "angry",
       "kind",
@@ -594,7 +596,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "The _____ of the story is that honesty is the best policy.",
-    "explanation": "moral = ข้อคิด",
+    "explanation": "moral of the story คือข้อคิดหรือบทเรียนจากเรื่องเล่า; morale คือขวัญกำลังใจ mural คือภาพฝาผนัง mortal คือผู้ที่ต้องตาย.",
     "choices": [
       "morale",
       "mural",
@@ -608,7 +610,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "He gave a _____ explanation of the problem.",
-    "explanation": "detailed = ละเอียด",
+    "explanation": "ต้องใช้ adjective ขยาย explanation; detailed หมายถึงมีรายละเอียดมาก ส่วน details เป็นคำนาม.",
     "choices": [
       "details",
       "detailing",
@@ -622,7 +624,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "The opposite of \"expand\" is _____.",
-    "explanation": "contract = หดตัว",
+    "explanation": "expand คือขยายขนาดหรือขอบเขต ส่วน contract ในความหมายกริยาคือหดหรือย่อขนาด.",
     "choices": [
       "contract",
       "increase",
@@ -650,7 +652,7 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
     "question": "The word \"obsolete\" means _____.",
-    "explanation": "obsolete = ล้าสมัย",
+    "explanation": "obsolete สื่อว่าล้าสมัยจนไม่ใช้แล้วหรือไม่เหมาะกับการใช้งานปัจจุบัน จึงตรงกับ out of date.",
     "choices": [
       "useful",
       "modern",
@@ -677,15 +679,16 @@
     "id": "E049",
     "category": "ภาษาอังกฤษ",
     "subtopic": "Vocabulary",
-    "question": "The _____ for the job is a bachelor's degree.",
-    "explanation": "requirement = คุณสมบัติที่ต้องการ",
+    "question": "The minimum _____ for the job is a bachelor's degree.",
+    "explanation": "หลัง the และก่อน for the job ต้องการคำนาม requirement หมายถึงข้อกำหนดหรือคุณสมบัติที่จำเป็นสำหรับงาน.",
     "choices": [
       "required",
       "requiring",
       "requirement",
       "require"
     ],
-    "answerIndex": 2
+    "answerIndex": 2,
+    "videoCompatible": false
   },
   {
     "id": "E050",
@@ -706,11 +709,11 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Conversation",
     "question": "A: How are you today? B: _____",
-    "explanation": "How are you? ถามอาการหรือความเป็นอยู่ คำตอบ I'm fine, thank you. ตรงคำถาม ตัวอื่นตอบที่มา เวลา หรือสถานที่ทำงาน",
+    "explanation": "How are you? ถามอาการหรือความเป็นอยู่ จึงตอบ I’m fine, thank you. ข้ออื่นตอบสถานที่/เวลานัดหมาย.",
     "choices": [
-      "I'm from Bangkok.",
-      "I'll be there at nine.",
-      "I work at a bank.",
+      "I’m at the office today.",
+      "I’ll see you this afternoon.",
+      "It’s on the second floor.",
       "I'm fine, thank you."
     ],
     "answerIndex": 3,
@@ -721,12 +724,12 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Conversation",
     "question": "A: Would you like some coffee? B: _____",
-    "explanation": "Would you like…? เป็นการเสนอสิ่งของ Yes, please. เป็นคำตอบรับอย่างสุภาพ",
+    "explanation": "Would you like...? เป็นการเสนอเครื่องดื่ม Yes, please. คือคำตอบรับโดยตรง; ข้ออื่นเพียงบอกข้อมูลหรือเปลี่ยนเรื่อง.",
     "choices": [
-      "Would you like some tea?",
-      "I usually drink coffee before work.",
+      "I had some coffee earlier this morning.",
+      "The coffee shop opens at eight.",
       "Yes, please.",
-      "I bought some coffee yesterday."
+      "I prefer meeting in the afternoon."
     ],
     "answerIndex": 2,
     "videoCompatible": false
@@ -736,12 +739,12 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Conversation",
     "question": "A: What does your father do? B: _____",
-    "explanation": "What does your father do? ถามอาชีพ จึงตอบ He is a teacher. ไม่ใช่ที่อยู่ วิธีเดินทาง หรืออายุ",
+    "explanation": "What does your father do? ถามอาชีพ จึงต้องตอบว่าเป็นครู ไม่ใช่บอกการทำงานชั่วคราวหรือเวลาเริ่มงาน.",
     "choices": [
-      "He is at home now.",
+      "He works from home on Fridays.",
       "He is a teacher.",
-      "He goes to work by bus.",
-      "He is forty years old."
+      "He is visiting a client today.",
+      "He started work at nine."
     ],
     "answerIndex": 1,
     "videoCompatible": false
@@ -754,9 +757,9 @@
     "explanation": "Can you help me? เป็นคำขอความช่วยเหลือ Of course. ตอบรับได้ตรงและเป็นธรรมชาติ",
     "choices": [
       "Of course.",
-      "I helped you yesterday.",
-      "I'm looking for my keys.",
-      "Could you tell me your address?"
+      "I asked for help earlier.",
+      "Could you help me after lunch?",
+      "I finished the task yesterday."
     ],
     "answerIndex": 0,
     "videoCompatible": false
@@ -768,10 +771,10 @@
     "question": "A: I'm sorry I'm late. B: _____",
     "explanation": "That's all right. ใช้ตอบรับคำขอโทษ ส่วน You're welcome. ใช้ตอบคำขอบคุณ",
     "choices": [
-      "I'm afraid I didn't hear you.",
+      "Thank you for coming early.",
       "That's all right.",
-      "I'll arrive tomorrow.",
-      "You're welcome."
+      "I’m sorry I missed your call.",
+      "You’re welcome."
     ],
     "answerIndex": 1,
     "videoCompatible": false
@@ -1006,12 +1009,12 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Conversation",
     "question": "A: Could you tell me how to get to the station? B: _____",
-    "explanation": "คำถามขอเส้นทาง คำตอบจึงต้องบอกทิศทาง ไม่ใช่เวลาเปิด ระยะเวลาการเดินทาง หรือวิธีซื้อตั๋ว",
+    "explanation": "how to get to the station ถามเส้นทาง จึงตอบคำสั่งเดินตรงและเลี้ยวซ้าย ข้ออื่นระบุเวลาเปิด รถไฟ หรือตั๋ว.",
     "choices": [
-      "The station opens at six.",
-      "It takes about an hour by train.",
+      "The station is open until midnight.",
+      "The next train leaves at ten.",
       "Go straight and turn left at the traffic lights.",
-      "I bought my ticket online."
+      "Tickets are available at the counter."
     ],
     "answerIndex": 2,
     "videoCompatible": false
@@ -1023,10 +1026,10 @@
     "question": "A: Would you mind closing the door? B: _____",
     "explanation": "Would you mind…? ใช้ขอให้ทำบางสิ่ง Not at all. สื่อว่าไม่รังเกียจ พร้อมยืนยันว่าจะปิดประตู",
     "choices": [
-      "Yes, I closed it yesterday.",
+      "I closed it before the meeting.",
       "Not at all. I'll close it now.",
-      "The door is next to the window.",
-      "I usually leave at five."
+      "It is already open for the visitors.",
+      "The door near the window is locked."
     ],
     "answerIndex": 1,
     "videoCompatible": false
@@ -1036,12 +1039,12 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Conversation",
     "question": "A: I passed the examination! B: _____",
-    "explanation": "Congratulations! ใช้แสดงความยินดีเมื่อสอบผ่าน ตัวเลือกอื่นใช้กับการสูญเสีย ความไม่สำเร็จ หรือการเจ็บป่วย",
+    "explanation": "passed the examination คือสอบผ่านแล้ว ต้องแสดงความยินดี; ข้ออื่นอวยพรแก่ผู้ยังไม่สอบหรือปลอบใจเมื่อมีปัญหา.",
     "choices": [
-      "My condolences.",
+      "I hope the exam goes well.",
       "Congratulations!",
-      "Better luck next time.",
-      "I hope you recover soon."
+      "You can try again next time.",
+      "I’m sorry to hear that."
     ],
     "answerIndex": 1,
     "videoCompatible": false
@@ -1054,9 +1057,9 @@
     "explanation": "ตอบรับปัญหาการส่งไฟล์ผิดด้วยการขอให้ส่งไฟล์ที่ถูกต้อง เป็นคำตอบที่สอดคล้องที่สุด",
     "choices": [
       "Please send the correct one when you can.",
-      "I have already deleted my account.",
-      "Could you tell me the time of the next meeting?",
-      "I sent the final report last month."
+      "Please keep a copy of the earlier version.",
+      "The deadline was announced last week.",
+      "I’ll ask when the meeting starts."
     ],
     "answerIndex": 0,
     "videoCompatible": false
@@ -1081,11 +1084,11 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Conversation",
     "question": "A: How often do you exercise? B: _____",
-    "explanation": "How often ถามความถี่ จึงตอบ Three times a week. ตัวเลือกอื่นบอกสถานที่ ระยะทาง หรือเหตุผล",
+    "explanation": "How often ถามความถี่ จึงตอบ Three times a week; ข้ออื่นบอกระยะเวลา สถานที่ หรือเหตุผล.",
     "choices": [
-      "At the gym.",
-      "For three kilometers.",
-      "Because I want to stay healthy.",
+      "For half an hour.",
+      "At the sports centre.",
+      "Because it helps me relax.",
       "Three times a week."
     ],
     "answerIndex": 3,
@@ -1111,12 +1114,12 @@
     "category": "ภาษาอังกฤษ",
     "subtopic": "Conversation",
     "question": "A: What size would you like? B: _____",
-    "explanation": "What size ถามขนาด จึงตอบ A medium, please. ตัวอื่นตอบความถี่ วิธีจ่ายเงิน หรือสถานที่",
+    "explanation": "What size ถามขนาด จึงตอบ A medium, please; ข้ออื่นบอกวิธีชำระเงิน สี หรือเวลา.",
     "choices": [
-      "Twice a month.",
       "By credit card.",
+      "In navy blue.",
       "A medium, please.",
-      "At the front desk."
+      "At the end of the week."
     ],
     "answerIndex": 2,
     "videoCompatible": false
@@ -1129,9 +1132,9 @@
     "explanation": "ผู้พูดไม่เข้าใจคำแนะนำ จึงควรเสนออธิบายด้วยวิธีอื่น",
     "choices": [
       "Let me explain it another way.",
-      "I finished the assignment yesterday.",
-      "The meeting starts at ten.",
-      "I left my notebook at home."
+      "You submitted the form yesterday.",
+      "We will start the next exercise at ten.",
+      "The instructions were sent by email."
     ],
     "answerIndex": 0,
     "videoCompatible": false
@@ -1182,12 +1185,12 @@
     "id": "E083",
     "category": "ภาษาอังกฤษ",
     "subtopic": "Reading",
-    "question": "Read the passage: The Green Street Library will close its main entrance from 3 to 7 June for repairs. During this period, visitors should use the side entrance on Park Road. Opening hours will remain 9 a.m. to 6 p.m. Books may still be returned through the outdoor return box at any time.\nQuestion: What will remain unchanged?",
-    "explanation": "Opening hours will remain 9 a.m. to 6 p.m. ชี้ว่ายังใช้เวลาเดิม",
+    "question": "Read the passage: The Green Street Library will close its main entrance from 3 to 7 June for repairs. During this period, visitors should use the side entrance on Park Road. Opening hours will remain 9 a.m. to 6 p.m. Books may still be returned through the outdoor return box at any time.\nQuestion: Which scheduled aspect of library service will remain unchanged during the repairs?",
+    "explanation": "ข้อความระบุว่าเวลาทำการยังคง 9 a.m.–6 p.m. แม้ต้องเปลี่ยนทางเข้า; เงื่อนไขเรื่องเวลาเป็นข้อมูลที่ระบุชัดเจนว่าจะไม่เปลี่ยน.",
     "choices": [
-      "The main entrance.",
-      "The location of Park Road.",
-      "The repair period.",
+      "The entrance used by visitors.",
+      "The dates of the repairs.",
+      "The route into the building.",
       "The opening hours."
     ],
     "answerIndex": 3,
@@ -1197,7 +1200,8 @@
       "title": "Reading passage",
       "text": "The Green Street Library will close its main entrance from 3 to 7 June for repairs. During this period, visitors should use the side entrance on Park Road. Opening hours will remain 9 a.m. to 6 p.m. Books may still be returned through the outdoor return box at any time."
     },
-    "prompt": "What will remain unchanged?"
+    "prompt": "Which scheduled aspect of library service will remain unchanged during the repairs?",
+    "videoCompatible": false
   },
   {
     "id": "E084",
@@ -1207,9 +1211,9 @@
     "explanation": "return box ใช้คืนหนังสือได้ at any time",
     "choices": [
       "Use the outdoor return box.",
-      "Enter through the closed main entrance.",
-      "Wait until the library moves.",
-      "Give it to any person on the street."
+      "Wait until the next morning to return it at the desk.",
+      "Use the side entrance after closing time.",
+      "Leave the book at the main entrance."
     ],
     "answerIndex": 0,
     "stimulus": {
@@ -1218,7 +1222,8 @@
       "title": "Reading passage",
       "text": "The Green Street Library will close its main entrance from 3 to 7 June for repairs. During this period, visitors should use the side entrance on Park Road. Opening hours will remain 9 a.m. to 6 p.m. Books may still be returned through the outdoor return box at any time."
     },
-    "prompt": "How can a visitor return a book after 6 p.m.?"
+    "prompt": "How can a visitor return a book after 6 p.m.?",
+    "videoCompatible": false
   },
   {
     "id": "E085",
@@ -1248,10 +1253,10 @@
     "question": "Read the passage: Mina's team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route.\nQuestion: What was one benefit of the new route?",
     "explanation": "เวลาเฉลี่ยลดจาก 50 เป็น 40 นาที",
     "choices": [
-      "It used no fuel.",
+      "It reduced the total distance.",
       "It reduced average travel time.",
-      "It eliminated all delivery costs.",
-      "It shortened every trip to 3 minutes."
+      "It lowered the fuel costs.",
+      "It cut the number of delivery stops."
     ],
     "answerIndex": 1,
     "stimulus": {
@@ -1260,7 +1265,8 @@
       "title": "Reading passage",
       "text": "Mina's team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route."
     },
-    "prompt": "What was one benefit of the new route?"
+    "prompt": "What was one benefit of the new route?",
+    "videoCompatible": false
   },
   {
     "id": "E087",
@@ -1269,10 +1275,10 @@
     "question": "Read the passage: Mina's team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route.\nQuestion: What disadvantage is mentioned?",
     "explanation": "ระยะทางเพิ่ม 3 กิโลเมตร",
     "choices": [
-      "The team stopped delivering.",
+      "Fuel costs had already risen.",
       "The distance increased.",
-      "All vehicles broke down.",
-      "Travel time increased."
+      "Average travel time increased.",
+      "The number of trips doubled."
     ],
     "answerIndex": 1,
     "stimulus": {
@@ -1281,7 +1287,8 @@
       "title": "Reading passage",
       "text": "Mina's team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route."
     },
-    "prompt": "What disadvantage is mentioned?"
+    "prompt": "What disadvantage is mentioned?",
+    "videoCompatible": false
   },
   {
     "id": "E088",
@@ -1291,9 +1298,9 @@
     "explanation": "ระบุจะเปรียบเทียบ fuel costs ก่อนเลือกถาวร",
     "choices": [
       "Fuel costs.",
-      "Library membership.",
-      "The color of the packages only.",
-      "Employee shoe sizes."
+      "The number of delivery stops.",
+      "The number of staff required.",
+      "Customer satisfaction ratings."
     ],
     "answerIndex": 0,
     "stimulus": {
@@ -1302,7 +1309,8 @@
       "title": "Reading passage",
       "text": "Mina's team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route."
     },
-    "prompt": "What will the team examine next?"
+    "prompt": "What will the team examine next?",
+    "videoCompatible": false
   },
   {
     "id": "E089",
@@ -1311,10 +1319,10 @@
     "question": "Read the passage: Mina's team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route.\nQuestion: Which conclusion is supported by the passage?",
     "explanation": "ยังต้องเปรียบเทียบต้นทุนก่อนตัดสินใจ",
     "choices": [
-      "The trial lasted one year.",
+      "The new route has already been adopted.",
       "The route has not yet been chosen permanently.",
-      "The new route is permanently selected.",
-      "Fuel costs are known to be zero."
+      "The shorter route is cheaper to operate.",
+      "The original route has been permanently rejected."
     ],
     "answerIndex": 1,
     "stimulus": {
@@ -1323,7 +1331,8 @@
       "title": "Reading passage",
       "text": "Mina's team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route."
     },
-    "prompt": "Which conclusion is supported by the passage?"
+    "prompt": "Which conclusion is supported by the passage?",
+    "videoCompatible": false
   },
   {
     "id": "E090",
@@ -1332,9 +1341,9 @@
     "question": "Read the passage: Mina's team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route.\nQuestion: In the passage, \"permanent\" is closest in meaning to _____.",
     "explanation": "permanent ตรงข้ามกับการทดลองชั่วคราว",
     "choices": [
-      "not yet tested at all",
-      "moving every minute",
-      "temporary for a day",
+      "available only during the trial",
+      "subject to daily changes",
+      "intended to last for a short period",
       "intended to continue for a long time"
     ],
     "answerIndex": 3,
@@ -1344,7 +1353,8 @@
       "title": "Reading passage",
       "text": "Mina's team tested a new delivery route for one week. It reduced average travel time from 50 minutes to 40 minutes per trip, but it added 3 kilometers to the distance. The team will compare fuel costs before choosing a permanent route."
     },
-    "prompt": "In the passage, \"permanent\" is closest in meaning to _____."
+    "prompt": "In the passage, \"permanent\" is closest in meaning to _____.",
+    "videoCompatible": false
   },
   {
     "id": "E091",
@@ -1371,13 +1381,13 @@
     "id": "E092",
     "category": "ภาษาอังกฤษ",
     "subtopic": "Reading",
-    "question": "Read the passage: To join the Saturday workshop, participants must register online by Thursday and bring a laptop. The workshop is free, but lunch is not provided. People who need to borrow a laptop should contact the organizer before registering because only five loan laptops are available.\nQuestion: Which item should participants bring?",
+    "question": "Read the passage: To join the Saturday workshop, participants must register online by Thursday and bring a laptop. The workshop is free, but lunch is not provided. People who need to borrow a laptop should contact the organizer before registering because only five loan laptops are available.\nQuestion: Which item does the notice require participants to bring?",
     "explanation": "ประกาศระบุ bring a laptop",
     "choices": [
-      "A printer.",
-      "A library return box.",
+      "A printed registration form.",
+      "A notebook and pen.",
       "A laptop.",
-      "A delivery vehicle."
+      "A packed lunch."
     ],
     "answerIndex": 2,
     "stimulus": {
@@ -1386,7 +1396,8 @@
       "title": "Reading passage",
       "text": "To join the Saturday workshop, participants must register online by Thursday and bring a laptop. The workshop is free, but lunch is not provided. People who need to borrow a laptop should contact the organizer before registering because only five loan laptops are available."
     },
-    "prompt": "Which item should participants bring?"
+    "prompt": "Which item does the notice require participants to bring?",
+    "videoCompatible": false
   },
   {
     "id": "E093",
@@ -1396,9 +1407,9 @@
     "explanation": "ระบุ lunch is not provided",
     "choices": [
       "Lunch.",
-      "The workshop itself.",
-      "A contact person.",
-      "Online registration."
+      "Access to online registration.",
+      "A limited laptop loan option.",
+      "Admission to the workshop."
     ],
     "answerIndex": 0,
     "stimulus": {
@@ -1407,7 +1418,8 @@
       "title": "Reading passage",
       "text": "To join the Saturday workshop, participants must register online by Thursday and bring a laptop. The workshop is free, but lunch is not provided. People who need to borrow a laptop should contact the organizer before registering because only five loan laptops are available."
     },
-    "prompt": "What is NOT provided according to the notice?"
+    "prompt": "What is NOT provided according to the notice?",
+    "videoCompatible": false
   },
   {
     "id": "E094",
@@ -1416,10 +1428,10 @@
     "question": "Read the passage: To join the Saturday workshop, participants must register online by Thursday and bring a laptop. The workshop is free, but lunch is not provided. People who need to borrow a laptop should contact the organizer before registering because only five loan laptops are available.\nQuestion: Why should someone needing a loan laptop contact the organizer first?",
     "explanation": "มีเครื่องยืมเพียงห้าเครื่อง จึงต้องสอบถามก่อนสมัคร",
     "choices": [
-      "Registration is never required.",
-      "The workshop charges for every laptop permanently.",
+      "The organizer needs to collect a rental fee.",
+      "The online form is closed to laptop owners.",
       "Only a limited number are available.",
-      "All participants must buy a laptop there."
+      "Loan laptops are issued only after the workshop."
     ],
     "answerIndex": 2,
     "stimulus": {
@@ -1428,7 +1440,8 @@
       "title": "Reading passage",
       "text": "To join the Saturday workshop, participants must register online by Thursday and bring a laptop. The workshop is free, but lunch is not provided. People who need to borrow a laptop should contact the organizer before registering because only five loan laptops are available."
     },
-    "prompt": "Why should someone needing a loan laptop contact the organizer first?"
+    "prompt": "Why should someone needing a loan laptop contact the organizer first?",
+    "videoCompatible": false
   },
   {
     "id": "E095",
@@ -1438,9 +1451,9 @@
     "explanation": "ประกาศให้เงื่อนไขแก่ผู้ที่จะร่วมเวิร์กช็อป",
     "choices": [
       "People planning to attend the workshop.",
-      "Only road repair workers.",
-      "Book publishers seeking contracts.",
-      "Airline pilots on duty."
+      "Staff organizing the event.",
+      "People selling laptops to the organizer.",
+      "People applying to teach the workshop."
     ],
     "answerIndex": 0,
     "stimulus": {
@@ -1449,7 +1462,8 @@
       "title": "Reading passage",
       "text": "To join the Saturday workshop, participants must register online by Thursday and bring a laptop. The workshop is free, but lunch is not provided. People who need to borrow a laptop should contact the organizer before registering because only five loan laptops are available."
     },
-    "prompt": "Who is the intended audience of the notice?"
+    "prompt": "Who is the intended audience of the notice?",
+    "videoCompatible": false
   },
   {
     "id": "E096",
@@ -1459,9 +1473,9 @@
     "explanation": "ฉบับพิมพ์เก็บไว้รองรับลูกค้าที่ใช้รหัสไม่ได้",
     "choices": [
       "To help customers unable to use the QR code.",
-      "To stop all digital orders.",
-      "To prevent anyone seeing prices.",
-      "To give them only to staff."
+      "To advertise a separate printed menu.",
+      "To avoid changing prices digitally.",
+      "To make customers use the QR code for ordering."
     ],
     "answerIndex": 0,
     "stimulus": {
@@ -1470,7 +1484,8 @@
       "title": "Reading passage",
       "text": "A café replaced printed menus with a digital version accessible by a QR code. It kept several printed copies for customers who could not use the code. The owner said the change made price updates easier while allowing all customers to see the menu."
     },
-    "prompt": "Why did the café keep printed menus?"
+    "prompt": "Why did the café keep printed menus?",
+    "videoCompatible": false
   },
   {
     "id": "E097",
@@ -1480,9 +1495,9 @@
     "explanation": "owner กล่าวถึง price updates easier",
     "choices": [
       "Prices could be updated more easily.",
-      "Food became free.",
-      "The café no longer needed a menu.",
-      "Every customer needed a new phone."
+      "Printed menu production became faster.",
+      "Customers placed more orders each day.",
+      "Staff needed less time to prepare food."
     ],
     "answerIndex": 0,
     "stimulus": {
@@ -1491,19 +1506,20 @@
       "title": "Reading passage",
       "text": "A café replaced printed menus with a digital version accessible by a QR code. It kept several printed copies for customers who could not use the code. The owner said the change made price updates easier while allowing all customers to see the menu."
     },
-    "prompt": "What benefit did the owner mention?"
+    "prompt": "What benefit did the owner mention?",
+    "videoCompatible": false
   },
   {
     "id": "E098",
     "category": "ภาษาอังกฤษ",
     "subtopic": "Reading",
     "question": "Read the passage: A café replaced printed menus with a digital version accessible by a QR code. It kept several printed copies for customers who could not use the code. The owner said the change made price updates easier while allowing all customers to see the menu.\nQuestion: What does \"the change\" refer to?",
-    "explanation": "สรรพนามอ้างถึงการปรับรูปแบบเมนูที่อธิบายก่อนหน้า",
+    "explanation": "the change หมายถึงการนำเมนูดิจิทัลมาใช้พร้อมเก็บเมนูกระดาษบางส่วน ไม่ได้หมายความว่าเปลี่ยนราคาทุกรายการหรือระบบชำระเงิน.",
     "choices": [
       "Introducing a digital menu while retaining some printed copies.",
-      "Hiring only online customers.",
-      "Replacing all food with drinks.",
-      "Moving the café to another city."
+      "Changing the prices of all menu items.",
+      "Introducing online payment for every order.",
+      "Printing more copies of the original menu."
     ],
     "answerIndex": 0,
     "stimulus": {
@@ -1512,7 +1528,8 @@
       "title": "Reading passage",
       "text": "A café replaced printed menus with a digital version accessible by a QR code. It kept several printed copies for customers who could not use the code. The owner said the change made price updates easier while allowing all customers to see the menu."
     },
-    "prompt": "What does \"the change\" refer to?"
+    "prompt": "What does \"the change\" refer to?",
+    "videoCompatible": false
   },
   {
     "id": "E099",
@@ -1521,10 +1538,10 @@
     "question": "Read the passage: A café replaced printed menus with a digital version accessible by a QR code. It kept several printed copies for customers who could not use the code. The owner said the change made price updates easier while allowing all customers to see the menu.\nQuestion: Which statement is consistent with the passage?",
     "explanation": "มีทั้งเมนูดิจิทัลและฉบับพิมพ์สำหรับผู้ที่ต้องใช้",
     "choices": [
-      "Printed menus are unavailable.",
+      "All customers prefer digital menus.",
       "Customers have more than one way to view the menu.",
-      "All prices were reduced to zero.",
-      "Customers must use the QR code without exception."
+      "Printed menus carry lower prices.",
+      "The owner plans to remove the remaining printed menus."
     ],
     "answerIndex": 1,
     "stimulus": {
@@ -1533,7 +1550,8 @@
       "title": "Reading passage",
       "text": "A café replaced printed menus with a digital version accessible by a QR code. It kept several printed copies for customers who could not use the code. The owner said the change made price updates easier while allowing all customers to see the menu."
     },
-    "prompt": "Which statement is consistent with the passage?"
+    "prompt": "Which statement is consistent with the passage?",
+    "videoCompatible": false
   },
   {
     "id": "E100",
@@ -1543,9 +1561,9 @@
     "explanation": "ชื่อครอบคลุมการใช้เมนูสองรูปแบบและคำนึงถึงลูกค้าต่างกลุ่ม",
     "choices": [
       "A Flexible Approach to Café Menus",
-      "The End of All Printed Materials Everywhere",
-      "Why Customers Must Buy Smartphones",
-      "A Café with No Prices"
+      "Why Printed Menus Are Cheaper",
+      "The Café’s New Payment System",
+      "How QR Codes Increase Food Sales"
     ],
     "answerIndex": 0,
     "stimulus": {
@@ -1554,6 +1572,7 @@
       "title": "Reading passage",
       "text": "A café replaced printed menus with a digital version accessible by a QR code. It kept several printed copies for customers who could not use the code. The owner said the change made price updates easier while allowing all customers to see the menu."
     },
-    "prompt": "Which title best describes the passage?"
+    "prompt": "Which title best describes the passage?",
+    "videoCompatible": false
   }
 ]
