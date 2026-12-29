@@ -2764,6 +2764,7 @@
       <div id="explanation-yt" hidden style="margin-top:8px;">
         <a id="explanation-yt-link" class="btn-yt" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:#FF0000;color:#fff;text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:600;font-size:.9rem;"></a>
       </div>
+      <p id="explanation-video-note" hidden style="margin-top:8px;font-size:.85rem;color:#92400e;background:#fffbeb;padding:8px 10px;border-radius:8px;"></p>
       <div class="btn-row">
         <button class="btn btn-outline" id="btn-prev" onclick="prevQ()">ก่อนหน้า</button>
         <button class="btn btn-primary" id="btn-next" onclick="nextQ()">ถัดไป</button>
@@ -2964,6 +2965,22 @@ let questionsLoadPromise = null;
       const header = q.question.slice(0, parts[0].index).trim();
       const question = header + "\n" + ["1","2","3","4"].map(n => "(" + n + ") " + sentences[n]).join("\n");
       const choices = q.choices.map(remap);
+      // Mock-only distractors: make two pairs of distinct starts, and ensure
+      // the correct sequence shares each position with another choice.
+      // Preserve answer slot and the main RNG (so question IDs do not change).
+      if (/^T0(?:4[1-9]|[56][0-9]|70)$/.test(q.id)) {
+        const variants = [target.slice()];
+        const pairs = [[[0,1],[2,3]], [[0,2],[1,3]], [[0,3],[1,2]]];
+        const [first, second] = pairs[(Number(q.id.slice(1)) + Number(target[0])) % pairs.length];
+        const swap = (seq, [i,j]) => {
+          const out = seq.slice(); [out[i],out[j]] = [out[j],out[i]]; return out;
+        };
+        variants.push(swap(target, first), swap(target, second), swap(swap(target, first), second));
+        let wrong = 1;
+        for (let i = 0; i < choices.length; i++) {
+          choices[i] = variants[i === q.answerIndex ? 0 : wrong++].join("-");
+        }
+      }
       const explanation = q.explanation.replace(/\b[1-4](?:-[1-4]){3}\b/g, remap)
         .replace(/\(([1-4])\)/g, (_, n) => "(" + labels[n] + ")");
       return { ...q, question, choices, explanation, answerIndex: q.answerIndex,
@@ -4110,6 +4127,8 @@ let questionsLoadPromise = null;
           <button type="button" class="btn-ep-practice-all" onclick="startPractice('${practiceCatKey}', false)">ทำชุดเต็ม 100 ข้อ</button>
         </div>` : "";
 
+      // Keep the collection link format aligned with the per-question link.
+      const useWatchLink = ep.isLong || (isPhase1Subject(practiceCatKey) && typeof ep.ep === "number");
       // player content
       let playerHtml = "";
       if (ep.ready && ep.videoId) {
@@ -4124,7 +4143,7 @@ let questionsLoadPromise = null;
             </div>
           </div>
           <div class="ep-actions">
-            <a class="btn-yt" href="${ep.isLong ? `https://www.youtube.com/watch?v=${ep.videoId}` : `https://www.youtube.com/shorts/${ep.videoId}`}" target="_blank" rel="noopener">${ep.isLong ? "ดูบน YouTube" : "ดูบน YouTube Shorts"}</a>
+            <a class="btn-yt" href="${useWatchLink ? `https://www.youtube.com/watch?v=${ep.videoId}` : `https://www.youtube.com/shorts/${ep.videoId}`}" target="_blank" rel="noopener">${useWatchLink ? "ดูบน YouTube" : "ดูบน YouTube Shorts"}</a>
             <a class="btn-yt" href="https://www.youtube.com/@ก้าวแรกสู่ก.พ?sub_confirmation=1" target="_blank" rel="noopener" style="background:#FF0000;color:#fff;border-color:#FF0000">▶ กดติดตามช่อง</a>
           </div>
           ${practiceHtml}`;
@@ -4163,6 +4182,8 @@ let questionsLoadPromise = null;
         <div class="ep-player-card">
           <h3 ${headColor}>${cardHeading}</h3>
           <div class="ep-meta">${ep.title}${viewText}</div>
+          ${currentSolSubject === "math" && ["cX06IyqNmf0", "jHLXJdFsKXA"].includes(ep.videoId) ? '<p style="font-size:.9rem;color:#92400e;background:#fffbeb;padding:10px;border-radius:8px;" role="note">คลิปรวมมีตอนที่อยู่ระหว่างตรวจสอบ โปรดยึดโจทย์และคำอธิบายบนเว็บ ยังไม่ได้ยืนยันความตรงกันของคลิปรวม</p>' : ''}
+          ${phase1EpisodeNeedsReview(practiceCatKey, ep.ep) ? '<p style="font-size:.9rem;color:#92400e;background:#fffbeb;padding:10px;border-radius:8px;" role="note">คลิปเดิมมีบางข้อรอปรับปรุง โปรดยึดโจทย์และคำอธิบายบนเว็บ ตัวเลือกอาจเรียงต่างจากคลิป</p>' : ''}
           ${playerHtml}
         </div>
       `;
@@ -4287,6 +4308,19 @@ let questionsLoadPromise = null;
 
     // Subject Practice V2: the original bank order is retained for video EP numbering.
     const PRACTICE_BANK_REVISION = "quality-v2-subject-20261228";
+    function isPhase1Subject(category) {
+      return category === "คณิตศาสตร์" || category === "ภาษาไทย";
+    }
+    function phase1EpisodeNeedsReview(category, epNum) {
+      if (!isPhase1Subject(category) || !Number.isInteger(epNum) || epNum < 1 || epNum > 20) return false;
+      const source = allQuestions[category];
+      if (Array.isArray(source) && source.length === 100) {
+        return source.slice((epNum - 1) * 5, epNum * 5).some(q => q.videoCompatible === false);
+      }
+      // The clip library can open before asynchronous bank loading completes.
+      const fallback = category === "คณิตศาสตร์" ? [6, 9, 11, 12, 13, 14, 16, 17, 20] : [1, 7, 8];
+      return fallback.includes(epNum);
+    }
     function clonePracticeQuestion(q) {
       return { ...q, choices: [...q.choices], answerIndex: q.answerIndex };
     }
@@ -4506,6 +4540,10 @@ let questionsLoadPromise = null;
       // 06/12/2569: ผูกคลิปเฉลยด้วยลำดับเดิมของข้อ ไม่ใช้ลำดับหลังสลับข้อ
       const expYt = $("explanation-yt");
       const expYtLink = $("explanation-yt-link");
+      const expVideoNote = $("explanation-video-note");
+      const phase1Subject = isPhase1Subject(currentCategory);
+      expVideoNote.hidden = true;
+      expVideoNote.textContent = "";
       let clip = null;
       if (mode === "practice" && already && !reviewing && q.videoCompatible !== false) {
         if (currentCategory === "คณิตศาสตร์" || currentCategory === "ภาษาไทย") {
@@ -4530,13 +4568,25 @@ let questionsLoadPromise = null;
       }
       expYt.hidden = !clip;
       if (clip) {
-        expYtLink.href = (clip.isLong ? "https://www.youtube.com/watch?v=" : "https://www.youtube.com/shorts/") + clip.videoId;
+        expYtLink.href = (phase1Subject || clip.isLong ? "https://www.youtube.com/watch?v=" : "https://www.youtube.com/shorts/") + clip.videoId;
         expYtLink.textContent = clip.ep
-          ? ("▶ ดูคลิปเฉลยชุดนี้ (EP." + clip.ep + ")")
+          ? ((phase1Subject ? "▶ ดูคลิปประกอบ (EP." : "▶ ดูคลิปเฉลยชุดนี้ (EP.") + clip.ep + ")")
           : (currentCategory === "กฎหมาย" ? "▶ " + clip.customLabel : "▶ ดูคลิปสรุปอังกฤษ 4 พาร์ท + Mind Map");
       } else {
         expYtLink.removeAttribute("href");
         expYtLink.textContent = "";
+      }
+
+      if (phase1Subject && mode === "practice" && already && !reviewing) {
+        if (q.videoCompatible === false) {
+          expVideoNote.hidden = false;
+          expVideoNote.textContent = "คลิปเดิมของข้อนี้รอปรับปรุง ให้ยึดโจทย์และเฉลยบนเว็บ";
+        } else if (clip) {
+          expVideoNote.hidden = false;
+          expVideoNote.textContent = phase1EpisodeNeedsReview(currentCategory, clip.ep)
+            ? "คลิปเดิมมีบางข้อรอปรับปรุง ให้ยึดค่าคำตอบและวิธีคิดบนเว็บ ตัวเลือกอาจเรียงต่างจากคลิป"
+            : "ให้เทียบข้อความหรือค่าคำตอบ ไม่ใช่ตัวอักษร ก ข ค ง เพราะตัวเลือกอาจเรียงต่างจากคลิป";
+        }
       }
 
       $("btn-prev").disabled = currentIndex === 0;
