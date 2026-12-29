@@ -7,7 +7,7 @@ const part=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i+1);assert.ok(i>=0&
 const eps=name=>vm.runInNewContext(part("    const "+name+" = [","\n    ];")+"\n    ];\n"+name);
 const mathEps=eps("MATH_EPS"),thaiEps=eps("THAI_EPS");
 const elements={};function el(id){return elements[id] ||= {style:{},classList:{add(){},remove(){}},children:[],appendChild(x){this.children.push(x)},removeAttribute(k){delete this[k]},set textContent(v){this._text=v;this.children=[]},get textContent(){return this._text},set innerHTML(v){this.children=[]},get innerHTML(){return ''}}}
-const blocked={math:"M029 M045 M055 M056 M057 M058 M059 M060 M061 M062 M063 M064 M065 M066 M067 M068 M069 M070 M077 M081 M082 M083 M085 M096 M097".split(" "),thai:"T003 T032 T033 T034 T035 T036 T037 T038 T039 T040".split(" ")};
+const blocked={math:"M029 M045 M055 M056 M057 M058 M059 M060 M061 M062 M063 M064 M065 M066 M067 M068 M069 M070 M071 M074 M076 M077 M080 M081 M082 M083 M085 M096 M097".split(" "),thai:"T003 T021 T024 T031 T032 T033 T034 T035 T036 T037 T038 T039 T040 T041 T042 T043 T044 T045 T046 T047 T048 T049 T050 T051 T052 T053 T054 T055 T056 T057 T058 T059 T060 T061 T062 T063 T064 T065 T066 T067 T068 T069 T070 T071 T072 T073 T074".split(" ")};
 let confirmResponse=true,alerts=[],writes=[],screen='';
 const ctx=vm.createContext({allQuestions:bank,questionsLoaded:true,user:{uid:'test-only'},firebaseReady:true,mode:'practice',currentCategory:null,questions:[],currentIndex:0,answers:{},checked:{},score:0,mockSubmitted:false,practiceReturnScreen:'result',window:{_userProgress:{}},$:el,document:{createElement:()=>el(Symbol())},alert:s=>alerts.push(s),confirm:()=>confirmResponse,setReviewMode(v){ctx.window._reviewMode=v},stopTimer(){},showScreen(s){screen=s},updateScoreBar(){},MATH_EPS:mathEps,THAI_EPS:thaiEps,ENG_EPS:[],LAW_EPS:[],db:{collection(){return{doc(){return{async set(payload){writes.push(payload)}}}}}},firebase:{firestore:{FieldValue:{serverTimestamp:()=>0}}},console});
 vm.runInContext(part('    function shuffleInPlace(', '    function sample(')+part('    async function saveProgress()', '    async function loadUserProgress()')+part('    async function startEpPractice(', '    function startTimer(')+part('    function renderQuestion()', '    function selectChoice(')+part('    function selectChoice(', '    function nextQ(')+part('    async function startTopicPractice(', '    function buildPracticeTopicReport(')+'\nthis.revision=PRACTICE_BANK_REVISION;',ctx);
@@ -57,7 +57,7 @@ await ctx.startTopicPractice(0);assert.equal(ctx.currentIndex,0);assert.equal(ct
 const m87=bank['คณิตศาสตร์'].find(q=>q.id==='M087');
 assert.match(m87.question,/ในตัวเลือก/);
 assert.deepEqual(m87.choices.filter(x=>Number(x)%5===3&&Number(x)%3===1),['13']);
-console.log('PASS phase1: 200 per-question link states, 35 blocked (25 math/10 Thai), 165 active, warning flags, no stale href, shuffled and restored link identity');
+console.log('PASS phase2a: 200 per-question link states, 76 blocked (29 math/47 Thai), 124 active, warning flags, no stale href, shuffled and restored link identity');
 console.log('PASS 80 five-question EP slices and targeted topic practice do not overwrite full-subject progress');
 console.log('PASS all tests used isolated mock DOM and fake persistence only; not browser or real Firebase.');
 })().catch(e=>{console.error(e);process.exitCode=1});

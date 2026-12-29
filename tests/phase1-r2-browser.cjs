@@ -69,7 +69,7 @@ assert.ok(html.includes('apiKey:"YOUR_API_KEY"'));
     }
     return {count,hidden,visible,mocks};
    });
-   assert.deepEqual(r,{count:400,hidden:35,visible:165,mocks:20});
+   assert.deepEqual(r,{count:400,hidden:76,visible:124,mocks:20});
    assert.deepEqual(errors,[]);
    console.log('PASS browser guest/offline',viewport,r);
    await context.close();

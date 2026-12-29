@@ -17,5 +17,5 @@ for(const {subject,ep,html:markup} of context.renderAll()){
  }else other++;
  if(subject==='math'&&['cX06IyqNmf0','jHLXJdFsKXA'].includes(ep.videoId)){assert.match(markup,/คลิปรวมมีตอนที่อยู่ระหว่างตรวจสอบ/);compilations++;}
 }
-assert.equal(numeric,40);assert.equal(flagged,12);assert.equal(compilations,2);
+assert.equal(numeric,40);assert.equal(flagged,21);assert.equal(compilations,2);
 console.log('PASS rendered clip library: '+numeric+' numbered math/Thai EP links, '+flagged+' warning flags, '+compilations+' compilation warnings, '+other+' other links retain original format.');
