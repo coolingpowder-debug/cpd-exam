@@ -19,3 +19,19 @@ for(const {subject,ep,html:markup} of context.renderAll()){
 }
 assert.equal(numeric,40);assert.equal(flagged,21);assert.equal(compilations,2);
 console.log('PASS rendered clip library: '+numeric+' numbered math/Thai EP links, '+flagged+' warning flags, '+compilations+' compilation warnings, '+other+' other links retain original format.');
+
+// The pre-load and incomplete-bank fallback must match the fully loaded bank.
+let fallbackCount=0;
+for (const category of Object.keys(bank)) {
+ const expected=Array.from({length:20},(_,i)=>bank[category].slice(i*5,i*5+5).some(q=>q.videoCompatible===false));
+ for(const source of [undefined,[],bank[category].slice(0,5),bank[category]]) {
+   context.allQuestions={ [category]:source };
+   for(let i=0;i<20;i++)assert.equal(context.phase1EpisodeNeedsReview(category,i+1),expected[i],category+' EP '+(i+1));
+ }
+ fallbackCount+=expected.filter(Boolean).length;
+}
+assert.equal(fallbackCount,21);
+for(const n of [0,21,1.5,NaN])assert.equal(context.phase1EpisodeNeedsReview('คณิตศาสตร์',n),false);
+assert.equal(context.phase1EpisodeNeedsReview('ภาษาอังกฤษ',1),false);
+context.allQuestions=bank;
+console.log('PASS fallback parity: all 40 EP, before load, partial bank, and loaded; 21 warnings');
